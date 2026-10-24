@@ -7,6 +7,7 @@ import { FONT_DISPLAY, titleShadow, UI } from '../ui/theme';
 import { getRank } from '../lib/ranks';
 import type { Mission, StreakStatus } from '../lib/progress';
 import { formatNum, t } from '../i18n';
+import { useIosSideInsets } from '../hooks/useScreenDimensions';
 
 interface StartScreenProps {
   bestScore: number;
@@ -176,12 +177,13 @@ export const StartScreen: React.FC<StartScreenProps> = ({
   }, [enter, bob, pulse]);
 
   const rank = getRank(bestDistance);
+  const side = useIosSideInsets();
   const doneCount = missions.filter((m) => m.done).length;
 
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
       {/* Daily missions */}
-      <Animated.View style={[styles.missions, { opacity: enter }]}>
+      <Animated.View style={[styles.missions, { left: Math.max(SAFE_X, side.left), opacity: enter }]}>
         <View style={styles.missionsHeader}>
           <Text style={styles.missionsTitle}>{t('start.missions')}</Text>
           <Text style={styles.missionsCount}>
@@ -202,7 +204,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
           },
         ]}
       >
-        <View style={styles.topRight}>
+        <View style={[styles.topRight, { right: Math.max(SAFE_X, side.right) - 8 }]}>
           <IconButton icon="🎡" label={t('wheel.title')} onPress={onOpenWheel} badge={wheelBadge} />
           <IconButton icon="🏆" label={t('ach.title')} onPress={onOpenAchievements} badge={achievementBadge} />
           {onRate && <IconButton icon="⭐" label={t('rate.title')} onPress={onRate} />}

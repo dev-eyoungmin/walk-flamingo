@@ -2,7 +2,7 @@
   "expo": {
     "name": "Wobby",
     "slug": "wobbly-flamingo",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "orientation": "landscape",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -16,7 +16,7 @@
       "supportsTablet": true,
       "requireFullScreen": true,
       "bundleIdentifier": "com.wobbly.flamingo.game",
-      "buildNumber": "9",
+      "buildNumber": "10",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleLocalizations": [

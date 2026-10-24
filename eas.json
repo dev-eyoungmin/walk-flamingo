@@ -5,7 +5,10 @@
   },
   "build": {
     "production": {
-      "pnpm": "10.21.0"
+      "pnpm": "10.21.0",
+      "ios": {
+        "image": "macos-tahoe-26.6-xcode-27.1"
+      }
     },
     "apk": {
       "pnpm": "10.21.0",

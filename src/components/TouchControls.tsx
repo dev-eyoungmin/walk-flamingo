@@ -4,6 +4,7 @@ import { Canvas, Path, RoundedRect, Skia } from '@shopify/react-native-skia';
 import { t } from '../i18n';
 import { FONT_DISPLAY } from '../ui/theme';
 import * as Haptics from 'expo-haptics';
+import { useIosSideInsets } from '../hooks/useScreenDimensions';
 
 interface TouchControlsProps {
   width: number;
@@ -58,6 +59,7 @@ const Hint: React.FC<{ dir: 1 | -1; pressed: boolean }> = ({ dir, pressed }) => 
  */
 export const TouchControls: React.FC<TouchControlsProps> = ({ width, height, onInputChange, enabled, bottomInset = 0, flapButton = true, flapSeconds = 0, flapReady = true }) => {
   const [mask, setMask] = useState(0);
+  const side = useIosSideInsets();
   const maskRef = useRef(0);
 
   const apply = useCallback(
@@ -111,10 +113,10 @@ export const TouchControls: React.FC<TouchControlsProps> = ({ width, height, onI
       {enabled && (
         <>
           {flapButton && <View pointerEvents="none" style={[styles.flap, { left: width / 2 - 55, bottom: 10 + bottomInset, backgroundColor: flapReady ? '#5EE6C9' : '#43334D' }]}><Text style={styles.flapText}>{flapReady ? t('play.ready') : `${flapSeconds}s`}</Text><Text style={styles.flapLabel}>{t('play.flap')}</Text></View>}
-          <View style={[styles.hintWrap, { left: SAFE_X, bottom: 10 + bottomInset }]} pointerEvents="none">
+          <View style={[styles.hintWrap, { left: Math.max(SAFE_X, side.left), bottom: 10 + bottomInset }]} pointerEvents="none">
             <Hint dir={-1} pressed={(mask & 1) !== 0} />
           </View>
-          <View style={[styles.hintWrap, { right: SAFE_X, bottom: 10 + bottomInset }]} pointerEvents="none">
+          <View style={[styles.hintWrap, { right: Math.max(SAFE_X, side.right), bottom: 10 + bottomInset }]} pointerEvents="none">
             <Hint dir={1} pressed={(mask & 2) !== 0} />
           </View>
         </>

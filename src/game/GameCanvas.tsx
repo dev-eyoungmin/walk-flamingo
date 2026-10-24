@@ -13,6 +13,7 @@ import { ScreenEffectsRenderer, WorldEffectsRenderer } from './render/EffectsRen
 import { HudRenderer } from './render/HudRenderer';
 import { computePalette } from './render/palette';
 import { TouchControls } from '../components/TouchControls';
+import { useIosSideInsets } from '../hooks/useScreenDimensions';
 import {
   BIOMES,
   ENV_QUAKE,
@@ -311,6 +312,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     return [{ translateX: x }, { translateY: y }];
   });
 
+  // The HUD keeps one margin for both sides
+  const side = useIosSideInsets();
+  const sideInset = Math.max(side.left, side.right);
+
   return (
     <View style={{ width, height: canvasHeight }}>
       <Canvas style={{ width, height: canvasHeight }}>
@@ -330,7 +335,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           <WorldEffectsRenderer sim={sim} palette={palette} cfg={cfg} featherColor={skin.bodyLight} />
         </Group>
         <ScreenEffectsRenderer sim={sim} palette={palette} cfg={cfg} />
-        <HudRenderer sim={sim} cfg={cfg} bestScore={bestScore} showTutorial={showTutorial} />
+        <HudRenderer sim={sim} cfg={cfg} bestScore={bestScore} showTutorial={showTutorial} sideInset={sideInset} />
         <AdventureHud sim={sim} cfg={cfg} trace={ghostTrace} />
       </Canvas>
       <TouchControls width={width} height={height} onInputChange={setTouch} enabled={controlsEnabled} flapButton={flapButton} flapSeconds={flapSeconds} flapReady={flapReady} />

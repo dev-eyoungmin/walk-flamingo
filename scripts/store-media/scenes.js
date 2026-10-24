@@ -30,6 +30,12 @@ module.exports = {
   DEVICES: {
     iphone: { width: 956, height: 440, dsf: 3, folder: 'APP_IPHONE_67', canvas: [2868, 1320], caption: 262, frame: [2540, 1169] },
     ipad: { width: 1180, height: 885, dsf: 2, folder: 'APP_IPAD_PRO_3GEN_129', canvas: [2752, 2064], caption: 300, frame: [2400, 1800] },
+    // iPhone Duo inner (open) and outer (closed) displays. Both share the one APP_IPHONE_DUO set on App
+    // Store Connect, which holds 10 shots in all and matches files by name: the first `count` shots of
+    // each, and a prefix on the outer ones.
+    duo: { width: 951, height: 669, dsf: 3, folder: 'APP_IPHONE_DUO', count: 5, canvas: [2853, 2007], caption: 300, frame: [2460, 1731] },
+    // Laid out at 4/3 size and saved at 2034x1398 (scale)
+    duoOuter: { width: 678, height: 466, dsf: 3, folder: 'APP_IPHONE_DUO_OUTER', count: 5, prefix: 'outer-', canvas: [2712, 1864], caption: 262, frame: [2360, 1622], scale: 0.75 },
     // Google Play phone: laid out like the iPhone shots on a 16:9 canvas, saved at 1920x1080 (scale)
     android: { width: 900, height: 450, dsf: 3, canvas: [2880, 1620], caption: 262, frame: [2800, 1400], scale: 2 / 3 },
   },

@@ -13,6 +13,17 @@ export function useAndroidSafeInsets() {
   return { x: Math.max(insets.left, insets.right) };
 }
 
+/**
+ * iOS screens use fixed side margins that clear the rounded corners and the Dynamic Island, which
+ * phones report as the same inset on both sides. An inset on one side only is hardware those margins
+ * do not know about, like the camera beside the iPhone Duo's outer display or the status bar on its
+ * inner one, so the screens keep at least that much on that side.
+ */
+export function useIosSideInsets() {
+  const { left, right } = useSafeAreaInsets();
+  return Platform.OS === 'ios' && left !== right ? { left, right } : { left: 0, right: 0 };
+}
+
 /** Size of the area the app draws in (the window minus the Android safe-area padding). */
 export function useScreenDimensions() {
   const [dimensions, setDimensions] = useState(() => {

@@ -5,6 +5,8 @@
 //   node scripts/store-media/make.js ja th      only these
 //   node scripts/store-media/make.js --no-video screenshots only
 //   node scripts/store-media/make.js --ipad     13" iPad screenshots (no video)
+//   node scripts/store-media/make.js --duo      iPhone Duo inner display screenshots (no video)
+//   node scripts/store-media/make.js --duo-outer  iPhone Duo outer display screenshots (no video)
 //   node scripts/store-media/make.js --android  Google Play phone screenshots (store/google/)
 const fs = require('fs');
 const path = require('path');
@@ -20,7 +22,8 @@ const folder = (lang) => (lang === 'en' ? 'en-US' : lang);
 
 (async () => {
   const args = process.argv.slice(2);
-  const device = args.includes('--ipad') ? 'ipad' : args.includes('--android') ? 'android' : 'iphone';
+  const FLAGS = { '--ipad': 'ipad', '--duo': 'duo', '--duo-outer': 'duoOuter', '--android': 'android' };
+  const device = FLAGS[args.find((a) => FLAGS[a])] ?? 'iphone';
   const withVideo = device === 'iphone' && !args.includes('--no-video');
   const langs = args.filter((a) => !a.startsWith('--'));
   for (const lang of langs.length ? langs : Object.keys(CAPTIONS)) {
@@ -36,7 +39,8 @@ const folder = (lang) => (lang === 'en' ? 'en-US' : lang);
         : path.join(ROOT, 'store/apple/screenshot', folder(lang), DEVICES[device].folder);
     fs.rmSync(shotDir, { recursive: true, force: true });
     fs.mkdirSync(shotDir, { recursive: true });
-    for (const f of fs.readdirSync(out)) fs.copyFileSync(path.join(out, f), path.join(shotDir, f));
+    const { prefix = '', count } = DEVICES[device];
+    for (const f of fs.readdirSync(out).sort().slice(0, count)) fs.copyFileSync(path.join(out, f), path.join(shotDir, prefix + f));
     if (withVideo) {
       await video.capture(lang);
       const previewDir = path.join(ROOT, 'store/apple/preview', folder(lang));

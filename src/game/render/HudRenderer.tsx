@@ -81,6 +81,8 @@ interface Props {
   bestScore: number;
   /** Show onboarding hints (first few runs) */
   showTutorial?: boolean;
+  /** Larger one-sided iOS safe-area inset (see useIosSideInsets) */
+  sideInset?: number;
 }
 
 const INK = '#2B1630';
@@ -169,7 +171,7 @@ function bannerInfo(s: SimState): { text: string; color: string; arrow: number }
   return { text: '', color: '#000000', arrow: 0 };
 }
 
-export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, showTutorial = false }) => {
+export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, showTutorial = false, sideInset = 0 }) => {
   const typeface = useTypeface(DISPLAY_SOURCE);
   const fonts = useMemo(() => {
     if (!typeface) return null;
@@ -183,6 +185,7 @@ export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, s
   }, [typeface]);
 
   const { width: W, height: H, unit: U, storkX } = cfg;
+  const padX = Math.max(PAD_X, sideInset);
   const arrow = useMemo(() => arrowPath(11), []);
   const bigArrow = useMemo(() => arrowPath(U * 3), [U]);
 
@@ -204,7 +207,7 @@ export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, s
     const p = sim.value.comboPulse / ANIM.COMBO_PULSE;
     const b = sim.value.comboBreak / ANIM.COMBO_BREAK;
     const scale = 1 + p * 0.35;
-    const cx = PAD_X + 30;
+    const cx = padX + 30;
     const cy = 104;
     return [
       { translateX: cx + Math.sin(b * 30) * b * 4 },
@@ -232,7 +235,7 @@ export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, s
   // ── Distance & coins (top-right) ──
   const distText = useDerivedValue<string>(() => `${Math.floor(sim.value.meters)} m`);
   const distW = useDerivedValue(() => (fonts ? textWidth(fonts.lg, distText.value) : 0));
-  const distX = useDerivedValue(() => W - PAD_X - distW.value);
+  const distX = useDerivedValue(() => W - padX - distW.value);
   const distColor = useDerivedValue<string>(() => (sim.value.bestPassed ? '#FFE14D' : '#FFFFFF'));
 
   // ── Chasing the personal best: "42 m TO BEST" and a thin bar under the distance ──
@@ -253,11 +256,11 @@ export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, s
     return s.bestMeters > 0 ? distW.value * Math.min(1, s.meters / s.bestMeters) : 0;
   });
   const coinText = useDerivedValue<string>(() => formatNumber(sim.value.coins));
-  const coinTextX = useDerivedValue(() => (fonts ? W - PAD_X - textWidth(fonts.md, coinText.value) : 0));
+  const coinTextX = useDerivedValue(() => (fonts ? W - padX - textWidth(fonts.md, coinText.value) : 0));
   const coinIconX = useDerivedValue(() => coinTextX.value - 13);
 
   const slowText = useDerivedValue<string>(() => (sim.value.slowT > 0 ? fill(HUD.slowmo, { n: Math.ceil(sim.value.slowT) }) : ''));
-  const slowX = useDerivedValue(() => (fonts ? W - PAD_X - textWidth(fonts.sm, slowText.value) : 0));
+  const slowX = useDerivedValue(() => (fonts ? W - padX - textWidth(fonts.sm, slowText.value) : 0));
 
   // ── Balance meter (bottom-center) ──
   const meterW = Math.min(240, W * 0.3);
@@ -304,7 +307,7 @@ export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, s
   });
   const bannerChrome = useDerivedValue(() => (banner.value.arrow !== 0 ? 44 : 24) + 12);
   // Longest banner that fits between the stork's head and the right edge
-  const bannerMaxText = useDerivedValue(() => W - PAD_X * 0.5 - (storkX + 11 * U) - bannerChrome.value);
+  const bannerMaxText = useDerivedValue(() => W - padX * 0.5 - (storkX + 11 * U) - bannerChrome.value);
   const bannerScale = useDerivedValue(() => {
     if (!fonts) return 1;
     const w = textWidth(fonts.md, banner.value.text);
@@ -459,8 +462,8 @@ export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, s
     return Math.min(1, (4.5 - s.t) / 0.6);
   });
   const tutorialText = HUD.tutorial;
-  const tutorialFont = useMemo(() => (fonts ? fitFont(fonts.md, typeface, tutorialText, tutorialMaxW(cfg, PAD_X)) : null), [fonts, typeface, tutorialText, cfg]);
-  const tutorialX = useDerivedValue(() => (tutorialFont ? tutorialTextX(cfg, textWidth(tutorialFont, tutorialText), PAD_X) : 0));
+  const tutorialFont = useMemo(() => (fonts ? fitFont(fonts.md, typeface, tutorialText, tutorialMaxW(cfg, padX)) : null), [fonts, typeface, tutorialText, cfg, padX]);
+  const tutorialX = useDerivedValue(() => (tutorialFont ? tutorialTextX(cfg, textWidth(tutorialFont, tutorialText), padX) : 0));
   const tutorialBoxX = useDerivedValue(() => tutorialX.value - 14);
   // Interactive first-run steps: high up and centered so a leaning flamingo never hides them
   const TUT_STEP_Y = Math.max(84, H * 0.26);
@@ -474,7 +477,7 @@ export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, s
   });
   const tutStepOpacity = useDerivedValue(() => (sim.value.mode === MODE_PLAYING && tutStepText.value !== '' ? 1 : 0));
   const tutStepW = useDerivedValue(() => (fonts ? textWidth(fonts.md, tutStepText.value) : 0));
-  const tutStepX = useDerivedValue(() => Math.max(PAD_X + 14, W / 2 - tutStepW.value / 2));
+  const tutStepX = useDerivedValue(() => Math.max(padX + 14, W / 2 - tutStepW.value / 2));
   const tutStepBoxX = useDerivedValue(() => tutStepX.value - 14);
   const tutStepBoxW = useDerivedValue(() => tutStepW.value + 28);
   const tutHoldW = useDerivedValue(() => {
@@ -494,13 +497,13 @@ export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, s
     return st === TUT_HOLD_RIGHT || st === TUT_FLAP ? 1 : 0;
   });
   const tutLeftTransform = useDerivedValue(() => [
-    { translateX: PAD_X + 50 },
+    { translateX: padX + 50 },
     { translateY: H * 0.66 },
     { scaleX: -tutArrowPulse.value },
     { scaleY: tutArrowPulse.value },
   ]);
   const tutRightTransform = useDerivedValue(() => [
-    { translateX: W - PAD_X - 50 },
+    { translateX: W - padX - 50 },
     { translateY: H * 0.66 },
     { scaleX: tutArrowPulse.value },
     { scaleY: tutArrowPulse.value },
@@ -514,17 +517,17 @@ export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, s
   return (
     <Group opacity={visible}>
       {/* Score */}
-      <OutlinedText x={PAD_X} y={22} text={HUD.score} font={fonts.xs} color="rgba(255,255,255,0.9)" stroke={3} />
-      <OutlinedText x={PAD_X} y={56} text={scoreText} font={fonts.xl} color="#FFFFFF" stroke={5} />
-      <OutlinedText x={PAD_X} y={76} text={bestText} font={fonts.sm} color={bestColor} stroke={3} />
+      <OutlinedText x={padX} y={22} text={HUD.score} font={fonts.xs} color="rgba(255,255,255,0.9)" stroke={3} />
+      <OutlinedText x={padX} y={56} text={scoreText} font={fonts.xl} color="#FFFFFF" stroke={5} />
+      <OutlinedText x={padX} y={76} text={bestText} font={fonts.sm} color={bestColor} stroke={3} />
 
       {/* Combo */}
       <Group transform={comboScale}>
-        <RoundedRect x={PAD_X} y={88} width={62} height={30} r={10} color="rgba(43,22,48,0.55)" />
-        <OutlinedText x={PAD_X + 8} y={110} text={comboText} font={fonts.lg} color={comboColor} stroke={3} />
-        <Circle cx={PAD_X + 52} cy={100} r={4} color="#5EE6C9" opacity={centeredGlow} />
-        <RoundedRect x={PAD_X + 5} y={121} width={52} height={5} r={2.5} color="rgba(43,22,48,0.5)" />
-        <RoundedRect x={PAD_X + 5} y={121} width={comboProgress} height={5} r={2.5} color={comboColor} />
+        <RoundedRect x={padX} y={88} width={62} height={30} r={10} color="rgba(43,22,48,0.55)" />
+        <OutlinedText x={padX + 8} y={110} text={comboText} font={fonts.lg} color={comboColor} stroke={3} />
+        <Circle cx={padX + 52} cy={100} r={4} color="#5EE6C9" opacity={centeredGlow} />
+        <RoundedRect x={padX + 5} y={121} width={52} height={5} r={2.5} color="rgba(43,22,48,0.5)" />
+        <RoundedRect x={padX + 5} y={121} width={comboProgress} height={5} r={2.5} color={comboColor} />
       </Group>
 
       {/* Distance / coins / boosts */}
@@ -544,7 +547,7 @@ export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, s
         cfg={cfg}
         fonts={fonts}
         typeface={typeface}
-        padX={PAD_X}
+        padX={padX}
         meterX={meterX}
         meterY={meterY}
         showTutorial={showTutorial}

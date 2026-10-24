@@ -1,7 +1,7 @@
 {
   "configVersion": 0,
   "apple": {
-    "version": "1.4.0",
+    "version": "1.4.1",
     "copyright": "© 2026 Wobbly Games",
     "release": {
       "automaticRelease": true
@@ -27,7 +27,7 @@
           "easy",
           "fun"
         ],
-        "releaseNotes": "• New short adventures: walk, dodge or rescue babies against the clock\n• Choose a trait before each walk and race the ghost of your best walk\n• A daily lucky wheel and achievements with rewards\n• A livelier, more challenging start\n• Now on iPad",
+        "releaseNotes": "• Optimized for iPhone Duo: play full screen on both the inner and outer displays\n• Menus and controls stay clear of the camera",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "title": "Wobbly Flamingo: Balance Game",
@@ -52,6 +52,18 @@
             "store/apple/screenshot/en-US/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/en-US/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/en-US/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "subtitle": "Tilt, flap & walk a funny bird",
@@ -82,7 +94,7 @@
           "endlos",
           "Tier"
         ],
-        "releaseNotes": "• Neue kurze Abenteuer: laufen, ausweichen oder Babys retten – gegen die Uhr\n• Wähle vor jedem Spaziergang eine Eigenschaft und tritt gegen den Geist deines besten Laufs an\n• Ein tägliches Glücksrad und Erfolge mit Belohnungen\n• Ein lebendigerer, anspruchsvollerer Start\n• Jetzt auch auf dem iPad",
+        "releaseNotes": "• Optimiert für das iPhone Duo: Vollbild auf dem inneren und dem äußeren Display\n• Menüs und Steuerung bleiben frei von der Kamera",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -106,6 +118,18 @@
             "store/apple/screenshot/de/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/de/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/de/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/de/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/de/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/de/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/de/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/de/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/de/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/de/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/de/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/de/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/de/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
@@ -137,7 +161,7 @@
           "birds",
           "wobby"
         ],
-        "releaseNotes": "• New short adventures: walk, dodge or rescue babies against the clock\n• Choose a trait before each walk and race the ghost of your best walk\n• A daily lucky wheel and achievements with rewards\n• A livelier, more challenging start\n• Now on iPad",
+        "releaseNotes": "• Optimized for iPhone Duo: play full screen on both the inner and outer displays\n• Menus and controls stay clear of the camera",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -161,6 +185,18 @@
             "store/apple/screenshot/en-US/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/en-US/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/en-US/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
@@ -192,7 +228,7 @@
           "easy",
           "fun"
         ],
-        "releaseNotes": "• New short adventures: walk, dodge or rescue babies against the clock\n• Choose a trait before each walk and race the ghost of your best walk\n• A daily lucky wheel and achievements with rewards\n• A livelier, more challenging start\n• Now on iPad",
+        "releaseNotes": "• Optimized for iPhone Duo: play full screen on both the inner and outer displays\n• Menus and controls stay clear of the camera",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -216,6 +252,18 @@
             "store/apple/screenshot/en-US/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/en-US/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/en-US/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/en-US/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
@@ -245,7 +293,7 @@
           "un toque",
           "fácil"
         ],
-        "releaseNotes": "• Nuevas aventuras cortas: camina, esquiva o rescata crías contrarreloj\n• Elige un rasgo antes de cada paseo y compite contra el fantasma de tu mejor paseo\n• Una ruleta diaria y logros con recompensas\n• Un comienzo más animado y desafiante\n• Ya disponible en iPad",
+        "releaseNotes": "• Optimizado para iPhone Duo: juega a pantalla completa en la pantalla interior y exterior\n• Los menús y controles ya no quedan bajo la cámara",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -269,6 +317,18 @@
             "store/apple/screenshot/es/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/es/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/es/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/es/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
@@ -299,7 +359,7 @@
           "jump",
           "wobby"
         ],
-        "releaseNotes": "• Nuevas aventuras cortas: camina, esquiva o rescata crías contrarreloj\n• Elige un rasgo antes de cada paseo y compite contra el fantasma de tu mejor paseo\n• Una ruleta diaria y logros con recompensas\n• Un comienzo más animado y desafiante\n• Ya disponible en iPad",
+        "releaseNotes": "• Optimizado para iPhone Duo: juega a pantalla completa en la pantalla interior y exterior\n• Los menús y controles ya no quedan bajo la cámara",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -323,6 +383,18 @@
             "store/apple/screenshot/es/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/es/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/es/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/es/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/es/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
@@ -351,7 +423,7 @@
           "pencher",
           "sans fin"
         ],
-        "releaseNotes": "• Nouvelles aventures courtes : marche, esquive ou sauve des bébés contre la montre\n• Choisis un atout avant chaque balade et affronte le fantôme de ta meilleure balade\n• Une roue de la chance quotidienne et des succès avec récompenses\n• Un début plus animé et plus exigeant\n• Désormais sur iPad",
+        "releaseNotes": "• Optimisé pour l’iPhone Duo : plein écran sur l’écran intérieur comme extérieur\n• Les menus et commandes ne passent plus sous la caméra",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -375,6 +447,18 @@
             "store/apple/screenshot/fr/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/fr/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/fr/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/fr/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/fr/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/fr/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/fr/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/fr/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/fr/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/fr/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/fr/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/fr/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/fr/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
@@ -404,7 +488,7 @@
           "game seru",
           "asyik"
         ],
-        "releaseNotes": "• Petualangan singkat baru: berjalan, menghindar, atau selamatkan bayi sebelum waktu habis\n• Pilih sifat sebelum berjalan dan balapan dengan hantu jalan terbaikmu\n• Roda keberuntungan harian dan pencapaian berhadiah\n• Awal permainan yang lebih seru dan menantang\n• Kini tersedia di iPad",
+        "releaseNotes": "• Dioptimalkan untuk iPhone Duo: layar penuh di layar dalam maupun luar\n• Menu dan kontrol tidak lagi tertutup kamera",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -428,6 +512,18 @@
             "store/apple/screenshot/id/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/id/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/id/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/id/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/id/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/id/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/id/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/id/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/id/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/id/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/id/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/id/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/id/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
@@ -455,7 +551,7 @@
           "gioco",
           "rosa"
         ],
-        "releaseNotes": "• Nuove brevi avventure: cammina, schiva o salva i piccoli contro il tempo\n• Scegli un tratto prima di ogni passeggiata e sfida il fantasma della tua passeggiata migliore\n• Una ruota della fortuna giornaliera e obiettivi con premi\n• Un inizio più vivace e impegnativo\n• Ora anche su iPad",
+        "releaseNotes": "• Ottimizzato per iPhone Duo: gioca a schermo intero sul display interno ed esterno\n• Menu e comandi non finiscono più sotto la fotocamera",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -479,6 +575,18 @@
             "store/apple/screenshot/it/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/it/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/it/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/it/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/it/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/it/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/it/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/it/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/it/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/it/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/it/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/it/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/it/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
@@ -517,7 +625,7 @@
           "バード",
           "バランス感覚"
         ],
-        "releaseNotes": "• 新しいショートアドベンチャー：制限時間内に歩く・よける・ヒナを助ける\n• 歩く前に特性を選び、ベスト記録のゴーストと競争\n• 毎日のラッキールーレットと報酬つきの実績を追加\n• 序盤がにぎやかで歯ごたえのある展開に\n• iPadに対応",
+        "releaseNotes": "• iPhone Duoに最適化：内側・外側どちらのディスプレイでも全画面でプレイ\n• メニューと操作ボタンがカメラに重ならないように",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -541,6 +649,18 @@
             "store/apple/screenshot/ja/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/ja/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/ja/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/ja/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/ja/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/ja/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/ja/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/ja/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/ja/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/ja/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/ja/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/ja/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/ja/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
@@ -570,7 +690,7 @@
           "caminhar",
           "infinito"
         ],
-        "releaseNotes": "• Novas aventuras curtas: ande, desvie ou resgate filhotes contra o relógio\n• Escolha uma característica antes de cada caminhada e dispute com o fantasma da sua melhor caminhada\n• Uma roleta diária e conquistas com recompensas\n• Um começo mais animado e desafiador\n• Agora no iPad",
+        "releaseNotes": "• Otimizado para iPhone Duo: tela cheia nas telas interna e externa\n• Menus e controles não ficam mais sob a câmera",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -594,6 +714,18 @@
             "store/apple/screenshot/pt-BR/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/pt-BR/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/pt-BR/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/pt-BR/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/pt-BR/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/pt-BR/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/pt-BR/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/pt-BR/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/pt-BR/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/pt-BR/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/pt-BR/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/pt-BR/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/pt-BR/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
@@ -621,7 +753,7 @@
           "комбо",
           "розовый"
         ],
-        "releaseNotes": "• Новые короткие приключения: пройди, увернись или спаси птенцов на время\n• Выбирай черту перед прогулкой и соревнуйся с призраком своей лучшей прогулки\n• Ежедневное колесо удачи и достижения с наградами\n• Более живое и сложное начало\n• Теперь и на iPad",
+        "releaseNotes": "• Оптимизировано для iPhone Duo: полноэкранная игра на внутреннем и внешнем дисплее\n• Меню и кнопки больше не заходят под камеру",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -645,6 +777,18 @@
             "store/apple/screenshot/ru/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/ru/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/ru/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/ru/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/ru/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/ru/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/ru/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/ru/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/ru/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/ru/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/ru/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/ru/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/ru/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
@@ -675,7 +819,7 @@
           "ออฟไลน์",
           "สมดุล"
         ],
-        "releaseNotes": "• การผจญภัยสั้นแบบใหม่: เดิน หลบ หรือช่วยลูกนกให้ทันเวลา\n• เลือกคุณสมบัติก่อนออกเดิน แล้วแข่งกับเงาของการเดินที่ดีที่สุดของคุณ\n• วงล้อนำโชครายวันและความสำเร็จพร้อมรางวัล\n• ช่วงเริ่มต้นที่คึกคักและท้าทายยิ่งขึ้น\n• รองรับ iPad แล้ว",
+        "releaseNotes": "• ปรับให้เหมาะกับ iPhone Duo: เล่นเต็มจอได้ทั้งหน้าจอด้านในและด้านนอก\n• เมนูและปุ่มควบคุมไม่ถูกกล้องบังอีกต่อไป",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -699,6 +843,18 @@
             "store/apple/screenshot/th/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/th/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/th/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/th/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/th/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/th/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/th/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/th/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/th/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/th/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/th/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/th/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/th/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
@@ -726,7 +882,7 @@
           "trò chơi",
           "ngoại tuyến"
         ],
-        "releaseNotes": "• Chuyến phiêu lưu ngắn mới: đi bộ, né tránh hoặc giải cứu chim non trước khi hết giờ\n• Chọn đặc điểm trước mỗi lượt đi và đua với bóng ma của lượt đi tốt nhất\n• Vòng quay may mắn hằng ngày và thành tích có thưởng\n• Khởi đầu sôi động và thử thách hơn\n• Đã có trên iPad",
+        "releaseNotes": "• Tối ưu cho iPhone Duo: chơi toàn màn hình trên cả màn hình trong và ngoài\n• Menu và nút điều khiển không còn bị camera che",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -750,6 +906,18 @@
             "store/apple/screenshot/vi/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/vi/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/vi/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/vi/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/vi/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/vi/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/vi/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/vi/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/vi/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/vi/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/vi/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/vi/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/vi/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
@@ -797,7 +965,7 @@
           "平衡感",
           "休闲游戏"
         ],
-        "releaseNotes": "• 全新短篇冒险：限时行走、躲避或营救小宝宝\n• 每次出发前选择特性，与最佳成绩的幽灵比赛\n• 每日幸运转盘和带奖励的成就\n• 开局更热闹、更有挑战\n• 现已支持 iPad",
+        "releaseNotes": "• 针对 iPhone Duo 优化：内屏和外屏均可全屏游玩\n• 菜单和操作按钮不再被摄像头遮挡",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -821,6 +989,18 @@
             "store/apple/screenshot/zh-Hans/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/zh-Hans/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/zh-Hans/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/zh-Hans/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/zh-Hans/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/zh-Hans/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/zh-Hans/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/zh-Hans/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/zh-Hans/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/zh-Hans/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/zh-Hans/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/zh-Hans/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/zh-Hans/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
@@ -867,7 +1047,7 @@
           "平衡感",
           "休閒遊戲"
         ],
-        "releaseNotes": "• 全新短篇冒險：限時行走、閃避或救援小寶寶\n• 每次出發前選擇特性，與最佳紀錄的幽靈比賽\n• 每日幸運轉盤與附獎勵的成就\n• 開局更熱鬧、更具挑戰\n• 現已支援 iPad",
+        "releaseNotes": "• 針對 iPhone Duo 最佳化：內螢幕與外螢幕皆可全螢幕遊玩\n• 選單與操作按鈕不再被相機遮擋",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -891,6 +1071,18 @@
             "store/apple/screenshot/zh-Hant/APP_IPAD_PRO_3GEN_129/05-gull.jpg",
             "store/apple/screenshot/zh-Hant/APP_IPAD_PRO_3GEN_129/06-skins.jpg",
             "store/apple/screenshot/zh-Hant/APP_IPAD_PRO_3GEN_129/07-start.jpg"
+          ],
+          "APP_IPHONE_DUO": [
+            "store/apple/screenshot/zh-Hant/APP_IPHONE_DUO/00-hero.jpg",
+            "store/apple/screenshot/zh-Hant/APP_IPHONE_DUO/01-balance.jpg",
+            "store/apple/screenshot/zh-Hant/APP_IPHONE_DUO/02-crab.jpg",
+            "store/apple/screenshot/zh-Hant/APP_IPHONE_DUO/03-chicks.jpg",
+            "store/apple/screenshot/zh-Hant/APP_IPHONE_DUO/04-fever.jpg",
+            "store/apple/screenshot/zh-Hant/APP_IPHONE_DUO_OUTER/outer-00-hero.jpg",
+            "store/apple/screenshot/zh-Hant/APP_IPHONE_DUO_OUTER/outer-01-balance.jpg",
+            "store/apple/screenshot/zh-Hant/APP_IPHONE_DUO_OUTER/outer-02-crab.jpg",
+            "store/apple/screenshot/zh-Hant/APP_IPHONE_DUO_OUTER/outer-03-chicks.jpg",
+            "store/apple/screenshot/zh-Hant/APP_IPHONE_DUO_OUTER/outer-04-fever.jpg"
           ]
         },
         "previews": {
