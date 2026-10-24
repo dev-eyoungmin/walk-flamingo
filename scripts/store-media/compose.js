@@ -88,6 +88,37 @@ function heroHtml(lang, img, device) {
   </body></html>`;
 }
 
+/**
+ * App Store search results image (iOS 27): a 3840x2560 game scene with the App Store subtitle as a
+ * headline right of the flamingo (search already shows the icon and name beside it). Both stay
+ * inside Apple's 2168x1030 safe area in the middle; search shows the image about 365 pt wide.
+ */
+function searchHtml(lang, bg) {
+  const [family, weight] = FONT[FONT_FOR[lang]];
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${FONT_CSS}
+  html,body{margin:0;width:3840px;height:2560px;overflow:hidden}
+  body{background:url('file://${bg}') center/cover;position:relative}
+  .text{position:absolute;left:1960px;top:765px;width:1044px;height:1030px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .sub{font-family:${family};font-weight:${weight};font-size:170px;line-height:1.1;color:#fff;-webkit-text-stroke:26px #3A1535;paint-order:stroke fill;text-shadow:0 14px 0 #3A1535}
+  </style></head><body>
+  <div class="text"><div class="sub" id="t">${esc(subtitle(lang))}</div></div>
+  <script>document.fonts.ready.then(()=>{const t=document.getElementById('t');let s=170;while((t.scrollWidth>1044||t.getBoundingClientRect().height>580)&&s>70){s-=2;t.style.fontSize=s+'px';}document.body.dataset.ready='1'})</script>
+  </body></html>`;
+}
+
+/** Search results image for `lang` over the scene `bg` → `out` (a JPEG, so there is no alpha channel). */
+async function composeSearch(lang, bg, out) {
+  const browser = await playwright().chromium.launch({ executablePath: CHROME, headless: true, args: ['--allow-file-access-from-files'] });
+  const page = await (await browser.newContext({ viewport: { width: 3840, height: 2560 }, deviceScaleFactor: 1 })).newPage();
+  const tmp = path.join(WORK, `search-${process.pid}.html`);
+  fs.writeFileSync(tmp, searchHtml(lang, bg));
+  await page.goto('file://' + tmp);
+  await page.waitForFunction(() => document.body.dataset.ready === '1' && [...document.images].every((im) => im.complete && im.naturalWidth > 0));
+  await page.screenshot({ path: out, type: 'jpeg', quality: 93 });
+  fs.rmSync(tmp, { force: true });
+  await browser.close();
+}
+
 function overlayHtml(lang, caption) {
   const [family, weight] = FONT[FONT_FOR[lang]];
   return `<!doctype html><html><head><meta charset="utf-8"><style>${FONT_CSS}
@@ -140,4 +171,4 @@ async function compose(langs, device = 'iphone') {
   await browser.close();
 }
 
-module.exports = { compose };
+module.exports = { compose, composeSearch };

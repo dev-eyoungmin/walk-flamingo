@@ -16,6 +16,7 @@ node scripts/store-media/make.js --duo    # iPhone Duo inner display (APP_IPHONE
 node scripts/store-media/make.js --duo-outer  # iPhone Duo outer display (APP_IPHONE_DUO_OUTER folder, listed
                                               # under the same APP_IPHONE_DUO set in store.config.json)
 node scripts/store-media/make.js --android  # Google Play phone screenshots (1920x1080) into store/google/
+node scripts/store-media/creative.js       # iOS 27 product page header + search results image per language
 ```
 
 Needs `ffmpeg`, Chrome for Testing from Playwright (`npx playwright install chromium`; set
@@ -32,6 +33,9 @@ in `scripts/.font-cache` (run `scripts/subset-fonts.py` once to download them).
 - `captions.js` — one caption per scene and language.
 - `compose.js` — frames each shot under its caption, and builds `00-hero.jpg` first: icon, name and
   the App Store subtitle (from `store.config.json`) beside a game shot, for search results.
+- `creative.js` — the iOS 27 creative assets in `store/apple/creative/`: a 3840x1646 PNG header without
+  text and a 3840x2560 search results image per language. EAS Metadata does not handle them; they
+  go on each version localization in App Store Connect (Header and Search Results).
 - `bot.js` — the player. It never touches the simulation state, only the input.
 
 The preview videos are about 12 MB each and are not committed (see `.gitignore`); `eas
