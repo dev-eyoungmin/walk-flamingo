@@ -30,7 +30,7 @@ import { useProgress } from '../hooks/useProgress';
 import { useStore } from '../hooks/useStore';
 import { useGameCenter } from '../hooks/useGameCenter';
 import { INTERSTITIAL_EVERY_N_GAMES, INTERSTITIAL_MIN_INTERVAL_MS } from '../lib/adConfig';
-import { isWinterFest, winterStatus } from '../lib/season';
+import { isWinterFest, isWinterFestCourseDay, winterStatus } from '../lib/season';
 import { balloonsLeft, courseSeedForDay, doubleCoinsAmount, freeCoinsLeft, metersShortOfBest, streakStatus } from '../lib/progress';
 import { allAchievements, AchievementId, claimableCount } from '../lib/achievements';
 import { adSpinsLeft, nextSpin, SpinKind } from '../lib/wheel';
@@ -555,8 +555,17 @@ export const AppNavigator: React.FC = () => {
   }, [claimWinterTier, celebrate]);
 
   const runParams = useMemo(
-    () => ({ ...(run.courseSeed === null ? runParamsFor(progress.upgrades) : {}), winter: isWinterFest(new Date()), trait: run.trait, stage: run.stage, bestMeters: run.bestMeters, tutorial: run.tutorial, rookie: run.rookie }),
-    [progress.upgrades, run],
+    () => ({
+      ...(run.courseSeed === null ? runParamsFor(progress.upgrades) : {}),
+      // Today's course is the same for everyone, so its snowflakes follow the UTC course day
+      winter: run.courseSeed !== null ? isWinterFestCourseDay(courseDay()) : isWinterFest(new Date()),
+      trait: run.trait,
+      stage: run.stage,
+      bestMeters: run.bestMeters,
+      tutorial: run.tutorial,
+      rookie: run.rookie,
+    }),
+    [progress.upgrades, run, courseDay],
   );
   const upgradeBadge = anyUpgradeAffordable(progress.upgrades, progress.wallet);
   const achievementsReady = claimableCount(progress);
