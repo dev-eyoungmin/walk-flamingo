@@ -2,22 +2,23 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { GameStats } from '../game/GameCanvas';
-import { gcAuthenticate, gcAvailable, gcIsAuthenticated, gcShow, gcSubmit, LEADERBOARDS, scoresForRun } from '../lib/gameCenter';
+import { gcAuthenticate, gcAvailable, gcIsAuthenticated, gcSeedBestDistance, gcShow, gcSubmit, scoresForRun } from '../lib/gameCenter';
 import { t } from '../i18n';
-
-/** Set once the stored best distance has been posted after the first sign-in on this device. */
-const SEEDED_KEY = '@wobby_gc_seeded';
 
 /**
  * Game Center sign-in and leaderboards (iOS). Signs in once at launch; the first time that succeeds on
- * this device, the best distance recorded before Game Center existed is posted once.
+ * this device, the best distance recorded before Game Center existed is posted once. A failed post is
+ * retried after the next confirmed sign-in (a finished run or opening the leaderboards) or next launch.
  *
  * @param bestDistance the stored best distance, or null while it is still loading
  */
 export function useGameCenter(bestDistance: number | null) {
   const available = gcAvailable();
   const [authed, setAuthed] = useState(false);
+  // In flight or done this session; cleared again when the post failed so it can be retried
   const seeding = useRef(false);
+  // Bumped after a confirmed sign-in to retry a seed that failed earlier
+  const [seedRetry, setSeedRetry] = useState(0);
 
   useEffect(() => {
     if (!available) return;
@@ -29,23 +30,26 @@ export function useGameCenter(bestDistance: number | null) {
   useEffect(() => {
     if (!authed || bestDistance === null || seeding.current) return;
     seeding.current = true;
-    (async () => {
-      try {
-        if (await AsyncStorage.getItem(SEEDED_KEY)) return;
-        if (bestDistance > 0) await gcSubmit(LEADERBOARDS.distance, bestDistance);
-        await AsyncStorage.setItem(SEEDED_KEY, '1');
-      } catch {
-        // Try again next launch
-      }
-    })();
-  }, [authed, bestDistance]);
+    gcSeedBestDistance(bestDistance, AsyncStorage).then((done) => {
+      if (!done) seeding.current = false;
+    });
+  }, [authed, bestDistance, seedRetry]);
 
-  const submitRun = useCallback((stats: GameStats, daily: boolean) => {
-    // GameKit can sign the player in after launch (e.g. from Settings), so ask it rather than our state
-    if (!gcIsAuthenticated()) return;
+  // A confirmed sign-in: mark it and retry a seed that has not gone through yet
+  const signedIn = useCallback(() => {
     setAuthed(true);
-    for (const { id, value } of scoresForRun(stats, daily)) gcSubmit(id, value);
+    if (!seeding.current) setSeedRetry((n) => n + 1);
   }, []);
+
+  const submitRun = useCallback(
+    (stats: GameStats, daily: boolean) => {
+      // GameKit can sign the player in after launch (e.g. from Settings), so ask it rather than our state
+      if (!gcIsAuthenticated()) return;
+      signedIn();
+      for (const { id, value } of scoresForRun(stats, daily)) gcSubmit(id, value);
+    },
+    [signedIn],
+  );
 
   const open = useCallback((id?: string) => {
     if (!gcAvailable()) return;
@@ -55,10 +59,10 @@ export function useGameCenter(bestDistance: number | null) {
         Alert.alert(t('gc.signInTitle'), t('gc.signInBody'));
         return;
       }
-      setAuthed(true);
+      signedIn();
       await gcShow(id);
     })();
-  }, []);
+  }, [signedIn]);
 
   return { available, authed, submitRun, open };
 }

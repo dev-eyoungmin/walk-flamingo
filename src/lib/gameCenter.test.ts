@@ -83,7 +83,7 @@ describe('without the native module', () => {
     expect(mockRequireOptional).toHaveBeenCalledWith('GameCenter');
     expect(gc.gcAvailable()).toBe(false);
     await expect(gc.gcAuthenticate()).resolves.toBe(false);
-    await expect(gc.gcSubmit('wobby.best_distance', 10)).resolves.toBeUndefined();
+    await expect(gc.gcSubmit('wobby.best_distance', 10)).resolves.toBe(false);
     await expect(gc.gcShow()).resolves.toBeUndefined();
     await expect(gc.gcShow('wobby.daily_course')).resolves.toBeUndefined();
   });
@@ -103,7 +103,7 @@ describe('with the native module', () => {
     const gc = load();
     expect(gc.gcAvailable()).toBe(true);
     await expect(gc.gcAuthenticate()).resolves.toBe(true);
-    await gc.gcSubmit('wobby.best_distance', 42);
+    await expect(gc.gcSubmit('wobby.best_distance', 42)).resolves.toBe(true);
     expect(mod.submitScore).toHaveBeenCalledWith('wobby.best_distance', 42);
     await gc.gcShow('wobby.daily_course');
     expect(mod.showLeaderboard).toHaveBeenCalledWith('wobby.daily_course');
@@ -119,7 +119,7 @@ describe('with the native module', () => {
     mockRequireOptional.mockReturnValue(mod);
     const gc = load();
     await expect(gc.gcAuthenticate()).resolves.toBe(false);
-    await expect(gc.gcSubmit('wobby.best_distance', 1)).resolves.toBeUndefined();
+    await expect(gc.gcSubmit('wobby.best_distance', 1)).resolves.toBe(false);
     await expect(gc.gcShow()).resolves.toBeUndefined();
   });
 
@@ -129,5 +129,72 @@ describe('with the native module', () => {
     const gc = load();
     expect(gc.gcAvailable()).toBe(false);
     await expect(gc.gcAuthenticate()).resolves.toBe(false);
+  });
+});
+
+describe('gcSeedBestDistance', () => {
+  const memory = (initial: Record<string, string> = {}) => {
+    const data: Record<string, string> = { ...initial };
+    return {
+      data,
+      getItem: jest.fn(async (k: string) => data[k] ?? null),
+      setItem: jest.fn(async (k: string, v: string) => {
+        data[k] = v;
+      }),
+    };
+  };
+  const withNative = (submit: () => Promise<void>) => {
+    const mod = {
+      authenticate: jest.fn(async () => true),
+      isAuthenticated: jest.fn(() => true),
+      submitScore: jest.fn(submit),
+      showLeaderboard: jest.fn(async () => undefined),
+    };
+    mockRequireOptional.mockReturnValue(mod);
+    return { mod, gc: load() };
+  };
+
+  it('posts the best distance once and records it', async () => {
+    const { mod, gc } = withNative(async () => undefined);
+    const store = memory();
+    await expect(gc.gcSeedBestDistance(321, store)).resolves.toBe(true);
+    expect(mod.submitScore).toHaveBeenCalledWith('wobby.best_distance', 321);
+    expect(store.data[gc.GC_SEEDED_KEY]).toBe('1');
+    await expect(gc.gcSeedBestDistance(321, store)).resolves.toBe(true);
+    expect(mod.submitScore).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not record the seed when the submission fails, so it is retried', async () => {
+    const { mod, gc } = withNative(async () => {
+      throw new Error('offline');
+    });
+    const store = memory();
+    await expect(gc.gcSeedBestDistance(321, store)).resolves.toBe(false);
+    expect(store.setItem).not.toHaveBeenCalled();
+    mod.submitScore.mockImplementation(async () => undefined);
+    await expect(gc.gcSeedBestDistance(321, store)).resolves.toBe(true);
+    expect(store.data[gc.GC_SEEDED_KEY]).toBe('1');
+  });
+
+  it('does not record the seed without Game Center', async () => {
+    const gc = load();
+    const store = memory();
+    await expect(gc.gcSeedBestDistance(321, store)).resolves.toBe(false);
+    expect(store.setItem).not.toHaveBeenCalled();
+  });
+
+  it('records a zero best without submitting', async () => {
+    const { mod, gc } = withNative(async () => undefined);
+    const store = memory();
+    await expect(gc.gcSeedBestDistance(0, store)).resolves.toBe(true);
+    expect(mod.submitScore).not.toHaveBeenCalled();
+    expect(store.data[gc.GC_SEEDED_KEY]).toBe('1');
+  });
+
+  it('reports failure when storage throws', async () => {
+    const { gc } = withNative(async () => undefined);
+    const store = memory();
+    store.getItem.mockRejectedValue(new Error('disk'));
+    await expect(gc.gcSeedBestDistance(321, store)).resolves.toBe(false);
   });
 });

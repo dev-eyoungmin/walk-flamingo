@@ -31,12 +31,39 @@ export async function gcAuthenticate(): Promise<boolean> {
   }
 }
 
-export async function gcSubmit(id: string, value: number): Promise<void> {
-  if (!native) return;
+/** Posts a score; resolves whether it went through (false when unavailable or on error, never throws). */
+export async function gcSubmit(id: string, value: number): Promise<boolean> {
+  if (!native) return false;
   try {
     await native.submitScore(id, value);
+    return true;
   } catch {
     // A missed submission is never worth interrupting the game for
+    return false;
+  }
+}
+
+/** Set once the stored best distance has been posted after the first sign-in on this device. */
+export const GC_SEEDED_KEY = '@wobby_gc_seeded';
+
+interface SeedStorage {
+  getItem(key: string): Promise<string | null>;
+  setItem(key: string, value: string): Promise<void>;
+}
+
+/**
+ * Posts the best distance recorded before Game Center existed, once per device. The seed is only
+ * marked done after a successful submit (or when there is nothing to post). Resolves true when it is
+ * done, now or earlier; false when it should be tried again later.
+ */
+export async function gcSeedBestDistance(best: number, storage: SeedStorage): Promise<boolean> {
+  try {
+    if (await storage.getItem(GC_SEEDED_KEY)) return true;
+    if (best > 0 && !(await gcSubmit(LEADERBOARDS.distance, best))) return false;
+    await storage.setItem(GC_SEEDED_KEY, '1');
+    return true;
+  } catch {
+    return false;
   }
 }
 
