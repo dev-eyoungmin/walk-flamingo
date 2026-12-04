@@ -27,4 +27,10 @@ export const v15 = {
   'winter.reward.coins': '{n} coins',
   'winter.reward.frost': 'Frost skin',
   'over.flakes': '+{n} snowflakes',
+  // The button draws its own play triangle (the display fonts have no glyph for U+25B6)
+  'replay.button': 'REPLAY',
+  'replay.tag': 'REPLAY',
+  'replay.share': 'SHARE',
+  'replay.back': 'BACK',
+  'replay.cardDaily': 'Daily course {day}',
 } as const;

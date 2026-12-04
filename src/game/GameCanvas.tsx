@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Platform, View } from 'react-native';
-import { Canvas, Group } from '@shopify/react-native-skia';
+import { Canvas, Group, SkImage, useCanvasRef } from '@shopify/react-native-skia';
 import { runOnJS, runOnUI, useDerivedValue, useFrameCallback, useSharedValue } from 'react-native-reanimated';
 import { AdventureHud, AdventureWorld } from './render/AdventureRenderer';
 import { BackgroundRenderer } from './render/BackgroundRenderer';
@@ -26,6 +26,7 @@ import {
 import { FX_CHICK_JOIN } from './sim/fx';
 import { createSimState, RunParams, SimState } from './sim/state';
 import { advanceSim, resumeSim } from './sim/step';
+import { beginPlayback, createReplayBuffer, endPlayback, freezeIndex, recordFrame, REPLAY, snapshotSim } from './sim/replay';
 import { generateTerrainRatios, makeSimConfig, SimConfig } from './sim/terrain';
 import type { SkinPalette } from '../lib/skins';
 
@@ -94,6 +95,34 @@ interface GameCanvasProps {
   runParams?: Omit<RunParams, 'shield' | 'slowmo' | 'scrollX'>;
   onGameOver: (stats: GameStats) => void;
   onFx: (code: number, value: number) => void;
+  /** The fall replay reached its freeze frame */
+  onReplayFrozen?: () => void;
+}
+
+/** Imperative controls for the fall replay (used by the game-over flow). */
+export interface GameCanvasApi {
+  /** Plays the last seconds before the fall in slow motion; false when there is nothing to show */
+  startReplay(): boolean;
+  /** Stops the replay and puts back the exact post-game state */
+  endReplay(): void;
+  /** The current canvas as an image */
+  snapshot(): SkImage | null;
+}
+
+/** Replay playback on the UI thread: clock, shown frame, freeze frame and the state to restore. */
+interface Playback {
+  on: number;
+  clock: number;
+  idx: number;
+  freeze: number;
+  frozenSent: number;
+  frames: SimState[];
+  saved: SimState | null;
+}
+
+function idlePlayback(): Playback {
+  'worklet';
+  return { on: 0, clock: 0, idx: -1, freeze: 0, frozenSent: 0, frames: [], saved: null };
 }
 
 function seededRandom(seed: number) {
@@ -107,7 +136,7 @@ function seededRandom(seed: number) {
   };
 }
 
-export const GameCanvas: React.FC<GameCanvasProps> = ({
+export const GameCanvas = forwardRef<GameCanvasApi, GameCanvasProps>(function GameCanvas({
   width,
   height,
   canvasHeight = height,
@@ -127,7 +156,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   runParams,
   onGameOver,
   onFx,
-}) => {
+  onReplayFrozen,
+}, ref) {
   const terrainRatios = useMemo(
     () => generateTerrainRatios(courseSeed ? seededRandom(courseSeed) : Math.random),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -140,6 +170,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   const sim = useSharedValue<SimState>(initialState);
   const input = useSharedValue(0);
   const pulseAt = useSharedValue(0);
+  // Fall replay: recorded frames of the current run, and the playback state
+  const recorder = useSharedValue(createReplayBuffer());
+  const playback = useSharedValue<Playback>(idlePlayback());
+  const canvasRef = useCanvasRef();
   const [flapSeconds, setFlapSeconds] = useState(0);
   const [flapReady, setFlapReady] = useState(true);
   const updateFlapUi = useCallback((cooldown: number) => {
@@ -153,8 +187,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   // Callbacks from the UI thread go through refs so the frame callback never needs re-creating
   const onFxRef = useRef(onFx);
   const onGameOverRef = useRef(onGameOver);
+  const onReplayFrozenRef = useRef(onReplayFrozen);
   onFxRef.current = onFx;
   onGameOverRef.current = onGameOver;
+  onReplayFrozenRef.current = onReplayFrozen;
+
+  // JS-side replay bookkeeping: frames recorded when the game over arrived, and whether one is playing
+  const replayFrames = useRef(0);
+  const replaying = useRef(false);
 
   const handleFxBatch = useCallback((batch: number[]) => {
     for (let i = 0; i < batch.length; i += 2) {
@@ -162,14 +202,36 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       onFxRef.current(batch[i], batch[i + 1]);
     }
   }, []);
-  const handleGameOver = useCallback((stats: GameStats) => onGameOverRef.current(stats), []);
+  const handleGameOver = useCallback((stats: GameStats, frames: number) => {
+    replayFrames.current = frames;
+    onGameOverRef.current(stats);
+  }, []);
+  const handleReplayFrozen = useCallback(() => {
+    if (replaying.current) onReplayFrozenRef.current?.();
+  }, []);
 
   useFrameCallback((info) => {
     'worklet';
     const dt = info.timeSincePreviousFrame == null ? 1 / 60 : info.timeSincePreviousFrame / 1000;
+    // Replay: show recorded frames instead of stepping; no fx, no game over
+    const pb = playback.value;
+    if (pb.on === 1) {
+      pb.clock += Math.min(dt, 0.1) * REPLAY.SPEED;
+      const idx = Math.min(Math.floor(pb.clock * REPLAY.FPS), pb.freeze);
+      if (idx !== pb.idx) {
+        pb.idx = idx;
+        sim.value = snapshotSim(pb.frames[idx]);
+      }
+      if (idx === pb.freeze && pb.frozenSent === 0) {
+        pb.frozenSent = 1;
+        runOnJS(handleReplayFrozen)();
+      }
+      return;
+    }
     const s = sim.value;
     s.input = input.value;
     advanceSim(s, cfgSV.value, dt);
+    recordFrame(recorder.value, s);
     pulseAt.value += dt;
     if (s.mode === MODE_PLAYING && pulseAt.value >= 0.25) {
       pulseAt.value = 0;
@@ -214,7 +276,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     }
     sim.modify(undefined, true);
     if (fx) runOnJS(handleFxBatch)(fx);
-    if (over) runOnJS(handleGameOver)(over);
+    if (over) runOnJS(handleGameOver)(over, recorder.value.len);
   });
 
   // Start a new run whenever runId changes (terrain for that run is already in cfg)
@@ -225,6 +287,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     const first = lastRunId.current === null;
     lastRunId.current = runId;
     setChicksMounted(0);
+    replayFrames.current = 0;
+    replaying.current = false;
     if (first && runMode === 'attract') return;
     const mode = runMode === 'playing' ? MODE_PLAYING : MODE_ATTRACT;
     const seed = courseSeed ? courseSeed >>> 0 : (Date.now() ^ Math.imul(runId + 1, 2654435761)) >>> 0;
@@ -235,8 +299,12 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     };
     runOnUI((c: SimConfig, m: number, sd: number, keep: boolean, p: RunParams) => {
       'worklet';
-      const prevScroll = sim.value.scrollX;
-      sim.value = createSimState(c, m, sd, { ...p, scrollX: keep ? prevScroll : 0 });
+      // A replay never outlives its run; scroll continues from the live state, not a replay frame
+      const pb = playback.value;
+      const live = pb.on === 1 && pb.saved ? pb.saved : sim.value;
+      playback.value = idlePlayback();
+      recorder.value = createReplayBuffer();
+      sim.value = createSimState(c, m, sd, { ...p, scrollX: keep ? live.scrollX : 0 });
     })(cfg, mode, seed, keepScroll, params);
     // Only runId and cfg drive restarts; the other props are read at the moment of the restart
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -246,12 +314,52 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   useEffect(() => {
     if (lastResumeId.current === resumeId) return;
     lastResumeId.current = resumeId;
+    replayFrames.current = 0;
+    replaying.current = false;
     runOnUI(() => {
       'worklet';
+      // Resume the real post-game state even if a replay was still showing
+      const pb = playback.value;
+      if (pb.on === 1 && pb.saved) sim.value = endPlayback(pb.saved);
+      playback.value = idlePlayback();
+      recorder.value = createReplayBuffer();
       resumeSim(sim.value);
       sim.modify(undefined, true);
     })();
-  }, [resumeId, sim]);
+  }, [resumeId, sim, playback, recorder]);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      startReplay: () => {
+        if (replaying.current || replayFrames.current <= 0) return false;
+        replaying.current = true;
+        runOnUI(() => {
+          'worklet';
+          const { saved, frames } = beginPlayback(recorder.value, sim.value);
+          if (frames.length === 0) {
+            // Nothing recorded: hold the current picture so SHARE/BACK still appear
+            runOnJS(handleReplayFrozen)();
+            return;
+          }
+          playback.value = { on: 1, clock: 0, idx: -1, freeze: freezeIndex(frames), frozenSent: 0, frames, saved };
+        })();
+        return true;
+      },
+      endReplay: () => {
+        if (!replaying.current) return;
+        replaying.current = false;
+        runOnUI(() => {
+          'worklet';
+          const pb = playback.value;
+          if (pb.on === 1 && pb.saved) sim.value = endPlayback(pb.saved);
+          playback.value = idlePlayback();
+        })();
+      },
+      snapshot: () => canvasRef.current?.makeImageSnapshot() ?? null,
+    }),
+    [sim, playback, recorder, canvasRef, handleReplayFrozen],
+  );
 
   // Touch + keyboard input share one bitmask: 1 left, 2 right, 4 flap
   const touchMask = useRef(0);
@@ -321,7 +429,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
   return (
     <View style={{ width, height: canvasHeight }}>
-      <Canvas style={{ width, height: canvasHeight }}>
+      <Canvas ref={canvasRef} style={{ width, height: canvasHeight }}>
         <Group transform={shake}>
           <BackgroundRenderer sim={sim} palette={palette} width={width} height={height} />
           <GroundRenderer sim={sim} palette={palette} cfg={cfg} />
@@ -344,4 +452,4 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       <TouchControls width={width} height={height} onInputChange={setTouch} enabled={controlsEnabled} flapButton={flapButton} flapSeconds={flapSeconds} flapReady={flapReady} />
     </View>
   );
-};
+});

@@ -32,6 +32,8 @@ interface GameOverScreenProps {
   onOpenUpgrades: () => void;
   upgradeBadge: boolean;
   onShare: () => void;
+  /** Plays the fall replay (absent when the game canvas can't replay) */
+  onReplay?: () => void;
   /** Meters short of the personal best when the run ended close to it (0 = not close) */
   metersShort: number;
   /** The best distance this run was chasing */
@@ -77,6 +79,7 @@ export const GameOverScreen: React.FC<GameOverScreenProps> = ({
   onOpenUpgrades,
   upgradeBadge,
   onShare,
+  onReplay,
   metersShort,
   bestMeters,
   doubleCoins,
@@ -244,8 +247,11 @@ export const GameOverScreen: React.FC<GameOverScreenProps> = ({
               >
                 <GameButton label={t('over.retry')} size="lg" onPress={onRetry} style={styles.fullWidth} />
               </Animated.View>
-              {daily && (
-                <GameButton label={t('over.share')} size="sm" color={UI.sky} shade={UI.skyDark} onPress={onShare} style={[styles.fullWidth, styles.gap]} />
+              {(daily || onReplay) && (
+                <View style={[styles.row, styles.gap]}>
+                  {daily && <GameButton label={t('over.share')} size="sm" color={UI.sky} shade={UI.skyDark} onPress={onShare} style={styles.half} />}
+                  {onReplay && <GameButton label={t('replay.button')} play size="sm" color={UI.slate} shade={UI.slateDark} onPress={onReplay} style={styles.half} />}
+                </View>
               )}
               <GameButton label={t('over.home')} size="sm" color={UI.slate} shade={UI.slateDark} onPress={onHome} style={[styles.fullWidth, styles.gap]} />
 

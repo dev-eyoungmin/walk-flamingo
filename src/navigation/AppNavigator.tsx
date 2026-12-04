@@ -2,9 +2,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, Linking, Share, StyleSheet, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useTypeface } from '@shopify/react-native-skia';
 import { RunSetup, WalkPlan } from '../components/RunSetup';
 import { DailyGhost, validGhost } from '../lib/ghost';
-import { GameScreen } from '../screens/GameScreen';
+import { BANNER_HEIGHT, GameScreen } from '../screens/GameScreen';
 import { StartScreen } from '../screens/StartScreen';
 import { GameOverScreen, RunSummary } from '../screens/GameOverScreen';
 import { SkinPreview } from '../components/SkinPreview';
@@ -13,7 +14,8 @@ import { LanguagePicker } from '../components/LanguagePicker';
 import { ShopModal } from '../components/ShopModal';
 import { LuckyWheel, SpinResult } from '../components/LuckyWheel';
 import { AchievementsModal } from '../components/AchievementsModal';
-import type { BoostType, GameStats, RunMode } from '../game/GameCanvas';
+import { ReplayOverlay } from '../components/ReplayOverlay';
+import type { BoostType, GameCanvasApi, GameStats, RunMode } from '../game/GameCanvas';
 import { useHighScore } from '../hooks/useHighScore';
 import { useScreenDimensions } from '../hooks/useScreenDimensions';
 import { useRewardedAd } from '../hooks/useRewardedAd';
@@ -38,6 +40,8 @@ import { rentableSkins, SKIN_PRICES } from '../lib/skins';
 import { accessoriesFromSkins, AccessoryId, resolveAccessory, WornAccessory } from '../lib/accessories';
 import { REVIEW_URL, STORE_URL } from '../lib/storeLinks';
 import { formatNum, t } from '../i18n';
+import { DISPLAY_SOURCE } from '../i18n/fonts';
+import { composeShareCard, shareImage } from '../lib/shareCard';
 import { REMOVE_ADS_ID } from '../lib/shop';
 
 /** New players see the flap tutorial during their first few runs. */
@@ -110,6 +114,12 @@ export const AppNavigator: React.FC = () => {
   const [metersShort, setMetersShort] = useState(0);
   // Best score at the start of the run, so the HUD can announce when it is beaten
   const [runBestScore, setRunBestScore] = useState(0);
+  // Fall replay over the game-over screen: off, playing, or held on the freeze frame
+  const [replay, setReplay] = useState<'off' | 'playing' | 'frozen'>('off');
+  const canvasApi = useRef<GameCanvasApi>(null);
+  const sharingCard = useRef(false);
+  // The share card draws with the HUD's display font
+  const cardTypeface = useTypeface(DISPLAY_SOURCE);
 
   const { bestScore, bestDistance, submitRun, loaded } = useHighScore();
   const { showAd: showRewarded } = useRewardedAd();
@@ -180,6 +190,10 @@ export const AppNavigator: React.FC = () => {
       if ([1,2,3].includes(saved.trait) && [0,1,2,3].includes(saved.stage) && typeof saved.flapButton === 'boolean') setPlan(saved);
     }).catch(() => undefined);
   }, []);
+
+  useEffect(() => {
+    if (screen !== 'gameover') setReplay('off');
+  }, [screen]);
 
   // Missions and today's course roll over at midnight even if the app stays open
   useEffect(() => {
@@ -371,6 +385,42 @@ export const AppNavigator: React.FC = () => {
     }).catch(() => undefined);
   }, [lastStats, summary]);
 
+  const handleReplay = useCallback(() => {
+    if (canvasApi.current?.startReplay()) setReplay('playing');
+  }, []);
+
+  const handleReplayFrozen = useCallback(() => setReplay((r) => (r === 'playing' ? 'frozen' : r)), []);
+
+  // BACK puts the post-game state back, so CONTINUE still resumes the real run
+  const handleReplayBack = useCallback(() => {
+    canvasApi.current?.endReplay();
+    setReplay('off');
+  }, []);
+
+  const handleReplayShare = useCallback(async () => {
+    const frame = canvasApi.current?.snapshot();
+    if (!frame || !lastStats || sharingCard.current) return;
+    sharingCard.current = true;
+    try {
+      const card = composeShareCard(
+        frame,
+        {
+          score: formatNum(lastStats.score),
+          meters: lastStats.meters,
+          rank: getRank(lastStats.meters).name,
+          daily: summary?.daily ? t('replay.cardDaily', { day: summary.daily.day }) : null,
+          title: 'Wobby',
+        },
+        cardTypeface,
+      );
+      await shareImage(card);
+    } catch (e) {
+      console.warn('[Replay] Share failed:', e);
+    } finally {
+      sharingCard.current = false;
+    }
+  }, [lastStats, summary, cardTypeface]);
+
   const handleBuySkin = useCallback(
     (skinId: string) => {
       // Achievement and event skins have no price and are never for sale
@@ -511,6 +561,7 @@ export const AppNavigator: React.FC = () => {
   return (
     <View style={styles.container}>
       <GameScreen
+        ref={canvasApi}
         width={width}
         height={height}
         showBanner={screen !== 'start' && !adsRemoved}
@@ -530,6 +581,7 @@ export const AppNavigator: React.FC = () => {
         runParams={runParams}
         onGameOver={handleGameOver}
         onFx={handleFx}
+        onReplayFrozen={handleReplayFrozen}
       />
 
       {screen === 'start' && (
@@ -558,7 +610,7 @@ export const AppNavigator: React.FC = () => {
         />
       )}
 
-      {screen === 'gameover' && lastStats && summary && (
+      {screen === 'gameover' && replay === 'off' && lastStats && summary && (
         <GameOverScreen
           stats={lastStats}
           summary={summary}
@@ -573,6 +625,7 @@ export const AppNavigator: React.FC = () => {
           onOpenUpgrades={() => setShowUpgrades(true)}
           upgradeBadge={upgradeBadge}
           onShare={handleShare}
+          onReplay={canvasApi.current ? handleReplay : undefined}
           metersShort={metersShort}
           bestMeters={run.bestMeters}
           doubleCoins={doubledCoins || doubleCoinsAmount(summary.coinsEarned)}
@@ -583,6 +636,13 @@ export const AppNavigator: React.FC = () => {
           offerNoAds={offerNoAds && !adsRemoved && !!store.products[REMOVE_ADS_ID]}
           onOpenShop={openShop}
         />
+      )}
+
+      {screen === 'gameover' && replay !== 'off' && (
+        // Over the play area only: the banner below stays uncovered
+        <View style={[styles.replay, { width, height: height - BANNER_HEIGHT }]} pointerEvents="box-none">
+          <ReplayOverlay frozen={replay === 'frozen'} onShare={handleReplayShare} onBack={handleReplayBack} />
+        </View>
       )}
 
       {showSetup && <RunSetup initial={plan} onStart={handlePlan} onClose={() => setShowSetup(false)} />}
@@ -658,5 +718,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#000',
+  },
+  replay: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
   },
 });

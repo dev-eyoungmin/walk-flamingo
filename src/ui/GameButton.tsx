@@ -18,6 +18,8 @@ interface GameButtonProps {
   badge?: boolean;
   /** Price button: a coin icon before the label (the label is just the number) */
   coin?: boolean;
+  /** A play triangle before the label (drawn: the display fonts have no '▶') */
+  play?: boolean;
 }
 
 const SIZES = {
@@ -37,6 +39,7 @@ export const GameButton: React.FC<GameButtonProps> = ({
   disabled = false,
   badge = false,
   coin = false,
+  play = false,
 }) => {
   const s = SIZES[size];
   return (
@@ -70,6 +73,9 @@ export const GameButton: React.FC<GameButtonProps> = ({
         <View style={styles.coin}>
           <CoinGlyph size={s.font * 0.95} />
         </View>
+      )}
+      {play && (
+        <View style={[styles.play, styles.playIcon, { borderLeftWidth: s.font * 0.55, borderTopWidth: s.font * 0.34, borderBottomWidth: s.font * 0.34 }]} />
       )}
       <Text style={[styles.label, { fontSize: s.font }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
         {label}
@@ -111,6 +117,9 @@ const styles = StyleSheet.create({
   },
   coin: {
     marginRight: 5,
+  },
+  playIcon: {
+    marginRight: 7,
   },
   badge: {
     position: 'absolute',

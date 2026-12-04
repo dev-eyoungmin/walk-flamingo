@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { GameCanvas, GameStats, BoostType, RunMode } from '../game/GameCanvas';
+import { GameCanvas, GameCanvasApi, GameStats, BoostType, RunMode } from '../game/GameCanvas';
 import type { RunParams } from '../game/sim/state';
 import { IS_EXPO_GO, BANNER_AD_UNIT_ID } from '../lib/adConfig';
 import type { SkinPalette } from '../lib/skins';
@@ -42,14 +42,15 @@ interface GameScreenProps {
   runParams?: Omit<RunParams, 'shield' | 'slowmo' | 'scrollX'>;
   onGameOver: (stats: GameStats) => void;
   onFx: (code: number, value: number) => void;
+  onReplayFrozen?: () => void;
 }
 
-export const GameScreen: React.FC<GameScreenProps> = ({ width, height, showBanner, ...canvasProps }) => {
+export const GameScreen = forwardRef<GameCanvasApi, GameScreenProps>(function GameScreen({ width, height, showBanner, ...canvasProps }, ref) {
   const bannerAvailable = showBanner && BannerAd && BANNER_AD_UNIT_ID;
 
   return (
     <View style={[styles.container, { width, height }]}>
-      <GameCanvas width={width} height={height - BANNER_HEIGHT} canvasHeight={height} {...canvasProps} />
+      <GameCanvas ref={ref} width={width} height={height - BANNER_HEIGHT} canvasHeight={height} {...canvasProps} />
 
       {bannerAvailable ? (
         <View style={styles.banner}>
@@ -63,7 +64,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({ width, height, showBanne
       ) : null}
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   container: {
