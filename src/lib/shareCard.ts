@@ -1,6 +1,7 @@
 import { SkFont, SkImage, Skia, SkTypeface } from '@shopify/react-native-skia';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
+import { focusCropRect } from './cardCrop';
 
 export interface ShareCardInfo {
   /** Formatted score */
@@ -19,6 +20,17 @@ const CARD_H = 630;
 const BAND_H = 176;
 const PAD = 48;
 const INK = '#2B1630';
+/** Share of the frame height shown around the flamingo */
+const CROP_HEIGHT_SHARE = 0.55;
+
+/** A canvas snapshot with the flamingo's focus point (canvas points) and the canvas size (points). */
+export interface CardFrame {
+  image: SkImage;
+  focusX: number;
+  focusY: number;
+  width: number;
+  height: number;
+}
 
 function paintOf(color: string) {
   const p = Skia.Paint();
@@ -35,23 +47,21 @@ function fitted(typeface: SkTypeface | null, size: number, text: string, maxW: n
 }
 
 /**
- * Share image (1200×630): the replay's freeze frame cover-fitted, a bottom band with the score,
+ * Share image (1200×630): the replay's freeze frame cropped around the flamingo, a bottom band with the score,
  * distance and rank, the app name and, for daily runs, the course day.
  */
-export function composeShareCard(frame: SkImage, info: ShareCardInfo, typeface: SkTypeface | null): SkImage {
+export function composeShareCard(frame: CardFrame, info: ShareCardInfo, typeface: SkTypeface | null): SkImage {
   const surface = Skia.Surface.Make(CARD_W, CARD_H);
   if (!surface) throw new Error('share card: no surface');
   const canvas = surface.getCanvas();
   // Canvas snapshots can be GPU textures; the card surface is a CPU raster
-  const img = frame.makeNonTextureImage();
+  const img = frame.image.makeNonTextureImage();
 
-  // Frame, cover-fitted
-  const iw = img.width();
-  const ih = img.height();
-  const scale = Math.max(CARD_W / iw, CARD_H / ih);
-  const sw = CARD_W / scale;
-  const sh = CARD_H / scale;
-  canvas.drawImageRect(img, Skia.XYWHRect((iw - sw) / 2, (ih - sh) / 2, sw, sh), Skia.XYWHRect(0, 0, CARD_W, CARD_H), paintOf('#FFFFFF'));
+  // Crop around the flamingo into the area above the band
+  const ratio = img.width() / frame.width;
+  const visH = CARD_H - BAND_H;
+  const r = focusCropRect(img.width(), img.height(), frame.focusX * ratio, frame.focusY * ratio, CARD_W / visH, CROP_HEIGHT_SHARE);
+  canvas.drawImageRect(img, Skia.XYWHRect(r.x, r.y, r.w, r.h), Skia.XYWHRect(0, 0, CARD_W, visH), paintOf('#FFFFFF'));
 
   // Bottom band
   const bandY = CARD_H - BAND_H;

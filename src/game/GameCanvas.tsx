@@ -107,8 +107,8 @@ export interface GameCanvasApi {
   skipToFreeze(): void;
   /** Stops the replay and puts back the exact post-game state */
   endReplay(): void;
-  /** The current canvas as an image */
-  snapshot(): SkImage | null;
+  /** The current canvas as an image (pixels) with the flamingo's focus point and the canvas size (points) */
+  snapshot(): { image: SkImage; focusX: number; focusY: number; width: number; height: number } | null;
 }
 
 /** Replay playback on the UI thread: clock, shown frame, freeze frame and the state to restore. */
@@ -371,9 +371,20 @@ export const GameCanvas = forwardRef<GameCanvasApi, GameCanvasProps>(function Ga
           playback.value = idlePlayback();
         })();
       },
-      snapshot: () => canvasRef.current?.makeImageSnapshot() ?? null,
+      snapshot: () => {
+        const image = canvasRef.current?.makeImageSnapshot();
+        if (!image) return null;
+        const s = sim.value;
+        return {
+          image,
+          focusX: cfg.storkX,
+          focusY: s.feetY - s.camY - 10 * cfg.unit,
+          width,
+          height: canvasHeight,
+        };
+      },
     }),
-    [sim, playback, recorder, canvasRef, handleReplayFrozen],
+    [sim, playback, recorder, canvasRef, handleReplayFrozen, cfg, width, canvasHeight],
   );
 
   // Touch + keyboard input share one bitmask: 1 left, 2 right, 4 flap

@@ -14,7 +14,7 @@ interface ReplayOverlayProps {
   onSkip: () => void;
 }
 
-const BAR_H = 34;
+const BAR_H = 16;
 
 /**
  * Cinematic frame over the fall replay: letterbox bars, a pulsing REPLAY tag and BACK; SHARE joins
