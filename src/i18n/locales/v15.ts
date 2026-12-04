@@ -19,4 +19,12 @@ export const v15 = {
   'acc.headphones': 'Headphones',
   'acc.tophat': 'Top Hat',
   'acc.partyhat': 'Party Hat',
+  'winter.title': 'WINTER FEST',
+  'winter.progress': '{n}/{need}',
+  'winter.claim': 'CLAIM',
+  'winter.done': 'All rewards claimed',
+  'winter.reward.santa': 'Santa Hat',
+  'winter.reward.coins': '{n} coins',
+  'winter.reward.frost': 'Frost skin',
+  'over.flakes': '+{n} snowflakes',
 } as const;

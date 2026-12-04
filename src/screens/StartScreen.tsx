@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Platform, Pressable, useWindowDimensions, StyleSheet, Text, View } from 'react-native';
 import { GameButton } from '../ui/GameButton';
+import { WinterCard } from '../components/WinterCard';
+import type { winterStatus } from '../lib/season';
 import { MissionList } from '../ui/MissionList';
 import { WalletChip } from '../ui/WalletChip';
 import { FONT_DISPLAY, titleShadow, UI } from '../ui/theme';
@@ -25,6 +27,8 @@ interface StartScreenProps {
   streak: StreakStatus;
   /** Claim today's gift; `doubled` after watching an ad */
   onClaimStreak: (doubled: boolean) => void;
+  winter: ReturnType<typeof winterStatus>;
+  onClaimWinter: () => void;
   onOpenShop: () => void;
   onOpenWheel: () => void;
   onOpenAchievements: () => void;
@@ -143,6 +147,8 @@ export const StartScreen: React.FC<StartScreenProps> = ({
   upgradeBadge,
   streak,
   onClaimStreak,
+  winter,
+  onClaimWinter,
   onOpenShop,
   onOpenWheel,
   onOpenAchievements,
@@ -178,6 +184,9 @@ export const StartScreen: React.FC<StartScreenProps> = ({
 
   const rank = getRank(bestDistance);
   const side = useIosSideInsets();
+  // Short landscape screens have no room for a third card in the left column
+  const { height } = useWindowDimensions();
+  const narrow = height < 400;
   const doneCount = missions.filter((m) => m.done).length;
 
   return (
@@ -192,7 +201,13 @@ export const StartScreen: React.FC<StartScreenProps> = ({
         </View>
         <MissionList missions={missions} compact />
         <StreakCard streak={streak} onClaim={onClaimStreak} />
+        {!narrow && <WinterCard status={winter} onClaim={onClaimWinter} />}
       </Animated.View>
+      {narrow && (
+        <View style={{ position: 'absolute', left: Math.max(SAFE_X, side.left), bottom: 12 }} pointerEvents="box-none">
+          <WinterCard status={winter} onClaim={onClaimWinter} compact />
+        </View>
+      )}
 
       <Animated.View
         pointerEvents="box-none"

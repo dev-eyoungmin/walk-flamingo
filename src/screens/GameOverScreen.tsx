@@ -191,6 +191,8 @@ export const GameOverScreen: React.FC<GameOverScreenProps> = ({
                 </Text>
               </View>
 
+              {!!stats.flakes && stats.flakes > 0 && <Text style={styles.flakes}>❄️ {t('over.flakes', { n: stats.flakes })}</Text>}
+
               <View style={styles.rankRow}>
                 <Text style={styles.rankEmoji}>{rank.emoji}</Text>
                 <View style={{ flex: 1 }}>
@@ -324,6 +326,12 @@ const styles = StyleSheet.create({
     fontFamily: FONT_DISPLAY,
     fontSize: 18,
     color: UI.gold,
+  },
+  flakes: {
+    fontFamily: FONT_DISPLAY,
+    fontSize: 14,
+    color: '#BDEBFF',
+    marginBottom: 4,
   },
   coinsWallet: {
     fontSize: 11,

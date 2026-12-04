@@ -27,6 +27,7 @@ import { useReviewPrompt } from '../hooks/useReviewPrompt';
 import { useProgress } from '../hooks/useProgress';
 import { useStore } from '../hooks/useStore';
 import { INTERSTITIAL_EVERY_N_GAMES, INTERSTITIAL_MIN_INTERVAL_MS } from '../lib/adConfig';
+import { isWinterFest, winterStatus } from '../lib/season';
 import { balloonsLeft, courseSeedForDay, doubleCoinsAmount, freeCoinsLeft, metersShortOfBest, streakStatus } from '../lib/progress';
 import { allAchievements, AchievementId, claimableCount } from '../lib/achievements';
 import { adSpinsLeft, nextSpin, SpinKind } from '../lib/wheel';
@@ -128,6 +129,8 @@ export const AppNavigator: React.FC = () => {
     spin,
     claimAchievements,
     refreshDay,
+    claimWinterTier,
+    courseDay,
     loaded: progressLoaded,
   } = useProgress();
   const { activeSkin, selectSkin, worn, setWorn, loaded: skinLoaded } = useSkin(progress.ownedSkins);
@@ -240,8 +243,9 @@ export const AppNavigator: React.FC = () => {
 
   // Everyone gets the same course today; it always starts from the beginning
   const handleDaily = useCallback(async () => {
-    const today = refreshDay();
-    const seed = courseSeedForDay(today.day);
+    refreshDay();
+    // The course day is UTC so the seed, the daily record and the ghost all match
+    const seed = courseSeedForDay(courseDay());
     setGhost(null);
     try {
       const raw = await AsyncStorage.getItem('@wobby_daily_ghost_v2');
@@ -249,7 +253,7 @@ export const AppNavigator: React.FC = () => {
       if (validGhost(value, seed)) setGhost(value);
     } catch { /* A corrupt ghost never prevents playing. */ }
     beginPlaying({ newTerrain: true, courseSeed: seed });
-  }, [refreshDay, beginPlaying]);
+  }, [refreshDay, courseDay, beginPlaying]);
 
   const handleGameOver = useCallback(
     async (stats: GameStats) => {
@@ -490,8 +494,12 @@ export const AppNavigator: React.FC = () => {
     [buyUpgrade, playSfx],
   );
 
+  const handleClaimWinter = useCallback(() => {
+    if (claimWinterTier() > 0) celebrate();
+  }, [claimWinterTier, celebrate]);
+
   const runParams = useMemo(
-    () => ({ ...(run.courseSeed === null ? runParamsFor(progress.upgrades) : {}), trait: run.trait, stage: run.stage, bestMeters: run.bestMeters, tutorial: run.tutorial, rookie: run.rookie }),
+    () => ({ ...(run.courseSeed === null ? runParamsFor(progress.upgrades) : {}), winter: isWinterFest(new Date()), trait: run.trait, stage: run.stage, bestMeters: run.bestMeters, tutorial: run.tutorial, rookie: run.rookie }),
     [progress.upgrades, run],
   );
   const upgradeBadge = anyUpgradeAffordable(progress.upgrades, progress.wallet);
@@ -539,6 +547,8 @@ export const AppNavigator: React.FC = () => {
           upgradeBadge={upgradeBadge}
           streak={streakStatus(progress, new Date())}
           onClaimStreak={handleClaimStreak}
+          winter={winterStatus(progress, new Date())}
+          onClaimWinter={handleClaimWinter}
           onOpenShop={openShop}
           onOpenWheel={() => setShowWheel(true)}
           onOpenAchievements={() => setShowAchievements(true)}
