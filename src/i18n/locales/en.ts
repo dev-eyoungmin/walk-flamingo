@@ -1,3 +1,4 @@
+import { v15 } from './v15';
 import { gameplay } from './gameplay';
 /**
  * English strings: the source of truth for every translation key.
@@ -5,6 +6,7 @@ import { gameplay } from './gameplay';
  */
 export const en = {
   ...gameplay,
+  ...v15,
   // Start screen
   'start.missions': "TODAY'S MISSIONS",
   'start.subtitle': 'THE WOBBLY FLAMINGO',

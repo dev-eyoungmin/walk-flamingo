@@ -1,8 +1,10 @@
+import { v15 } from './v15';
 import { gameplay } from './gameplay';
 import type { Strings } from './en';
 
 export const vi: Strings = {
   ...gameplay,
+  ...v15,
   // Start screen
   'start.missions': 'NHIỆM VỤ HÔM NAY',
   'start.subtitle': 'CHÚ HỒNG HẠC LẮC LƯ',

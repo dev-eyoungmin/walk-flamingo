@@ -33,6 +33,8 @@ export type RunMode = 'attract' | 'playing';
 export type BoostType = 'shield' | 'slowmo' | null;
 
 export interface GameStats {
+  /** Winter Fest snowflake tokens collected */
+  flakes?: number;
   perfects?: number;
   golds?: number;
   rescued?: number;

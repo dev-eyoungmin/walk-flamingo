@@ -250,6 +250,8 @@ export interface RunParams {
   feverDuration?: number;
   itemGapMult?: number;
   rookie?: number;
+  /** Winter Fest: snowfall and snowflake tokens */
+  winter?: boolean;
 }
 export const FX_CAPACITY = 32;
 

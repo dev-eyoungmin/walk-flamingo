@@ -1,8 +1,10 @@
+import { v15 } from './v15';
 import { gameplay } from './gameplay';
 import type { Strings } from './en';
 
 export const zhHant: Strings = {
   ...gameplay,
+  ...v15,
   // Start screen
   'start.missions': '今日任務',
   'start.subtitle': '搖搖晃晃的紅鶴',
