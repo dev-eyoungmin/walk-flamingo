@@ -3,6 +3,8 @@ import type { SimState } from './state';
 
 /** Fall replay: frames recorded per second, seconds kept, playback speed (slow motion). */
 export const REPLAY = { FPS: 30, SECONDS: 3.5, SPEED: 0.35 } as const;
+/** Share of the fall to hold on: early enough that the tumbling flamingo hasn't dropped out of frame yet */
+export const FREEZE_FALL_SHARE = 0.15;
 
 /** Frames kept in the ring buffer. */
 const MAX_FRAMES = Math.ceil(REPLAY.FPS * REPLAY.SECONDS);
@@ -72,7 +74,7 @@ export function orderedFrames(buf: ReplayBuffer): SimState[] {
 /** The frame to hold on: the first one well into the fall, otherwise the last one. */
 export function freezeIndex(frames: SimState[]): number {
   'worklet';
-  const at = 0.35 * PHYSICS.FALL_DURATION;
+  const at = FREEZE_FALL_SHARE * PHYSICS.FALL_DURATION;
   for (let i = 0; i < frames.length; i++) {
     if (frames[i].mode === MODE_FALLING && frames[i].fallT >= at) return i;
   }

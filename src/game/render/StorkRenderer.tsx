@@ -7,6 +7,12 @@ import { STORK } from '../sim/storkGeometry';
 import { DEFAULT_SKIN, SkinPalette } from '../../lib/skins';
 
 /** The subset of simulation state the stork needs. SimState satisfies it; previews can fake it. */
+/** How far the flamingo has dropped (px) while falling off the course. */
+export function fallDrop(mode: number, fallT: number): number {
+  'worklet';
+  return mode === MODE_FALLING || mode === MODE_OVER ? fallT * fallT * 420 : 0;
+}
+
 export interface StorkPose {
   mode: number;
   t: number;
@@ -224,9 +230,7 @@ export const StorkRenderer: React.FC<Props> = React.memo(({ pose, unit: U, x, sk
   // ── Transforms ──
   const root = useDerivedValue(() => {
     const p = pose.value;
-    const falling = p.mode === MODE_FALLING || p.mode === MODE_OVER;
-    const drop = falling ? p.fallT * p.fallT * 420 : 0;
-    return [{ translateX: x + (p.offsetX ?? 0) }, { translateY: p.feetY - p.camY + drop }, { rotate: p.angle }];
+    return [{ translateX: x + (p.offsetX ?? 0) }, { translateY: p.feetY - p.camY + fallDrop(p.mode, p.fallT) }, { rotate: p.angle }];
   });
 
   const walk = useDerivedValue(() => pose.value.walkPhase * TAU);

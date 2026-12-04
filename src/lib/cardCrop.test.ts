@@ -3,12 +3,12 @@ import { focusCropRect } from './cardCrop';
 const ASPECT = 1200 / (630 - 176);
 
 describe('focusCropRect', () => {
-  it('centers on the focus horizontally and puts it at 60% of the height', () => {
+  it('centers on the focus horizontally and centers it vertically', () => {
     const r = focusCropRect(2622, 1206, 1300, 700, ASPECT, 0.55);
     expect(r.h).toBeCloseTo(1206 * 0.55);
     expect(r.w / r.h).toBeCloseTo(ASPECT);
     expect(r.x + r.w / 2).toBeCloseTo(1300);
-    expect(r.y + r.h * 0.6).toBeCloseTo(700);
+    expect(r.y + r.h * 0.5).toBeCloseTo(700);
   });
 
   it('clamps at the left and bottom edges and keeps the focus inside', () => {

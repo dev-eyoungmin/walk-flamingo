@@ -5,7 +5,7 @@ import { runOnJS, runOnUI, useDerivedValue, useFrameCallback, useSharedValue } f
 import { AdventureHud, AdventureWorld } from './render/AdventureRenderer';
 import { BackgroundRenderer } from './render/BackgroundRenderer';
 import { GroundRenderer } from './render/GroundRenderer';
-import { StorkRenderer } from './render/StorkRenderer';
+import { fallDrop, StorkRenderer } from './render/StorkRenderer';
 import { BestFlagRenderer, CoinRenderer, GullRenderer, ItemsRenderer, ObstacleRenderer } from './render/WorldObjectsRenderer';
 import { HUD } from './render/hudStrings';
 import { ChicksRenderer, StorkExtrasRenderer } from './render/CompanionRenderer';
@@ -375,10 +375,12 @@ export const GameCanvas = forwardRef<GameCanvasApi, GameCanvasProps>(function Ga
         const image = canvasRef.current?.makeImageSnapshot();
         if (!image) return null;
         const s = sim.value;
+        // Middle of the body along its tilt, so a fallen flamingo (lying near the ground) stays centered
+        const bodyMid = 15 * cfg.unit;
         return {
           image,
-          focusX: cfg.storkX,
-          focusY: s.feetY - s.camY - 10 * cfg.unit,
+          focusX: cfg.storkX + Math.sin(s.angle) * bodyMid,
+          focusY: s.feetY - s.camY + fallDrop(s.mode, s.fallT) - Math.cos(s.angle) * bodyMid,
           width,
           height: canvasHeight,
         };

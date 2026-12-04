@@ -1,6 +1,6 @@
 /**
  * Source rect (in image pixels) with aspect `outAspect` (w / h) whose height is `heightShare` of the
- * image height, centered on `focusX` with `focusY` at 60% of the rect height. The rect is clamped
+ * image height, centered on `focusX` with `focusY` at the middle of the rect. The rect is clamped
  * inside the image, so the focus point stays inside it.
  */
 export function focusCropRect(
@@ -22,6 +22,6 @@ export function focusCropRect(
     w = h * outAspect;
   }
   const x = Math.min(Math.max(focusX - w / 2, 0), imgW - w);
-  const y = Math.min(Math.max(focusY - h * 0.6, 0), imgH - h);
+  const y = Math.min(Math.max(focusY - h * 0.5, 0), imgH - h);
   return { x, y, w, h };
 }

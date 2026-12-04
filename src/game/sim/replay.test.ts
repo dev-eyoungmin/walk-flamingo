@@ -3,6 +3,7 @@ import {
   beginPlayback,
   createReplayBuffer,
   endPlayback,
+  FREEZE_FALL_SHARE,
   freezeIndex,
   orderedFrames,
   recordFrame,
@@ -126,12 +127,12 @@ describe('fall replay', () => {
   });
 
   it('freezeIndex picks the mid-fall frame', () => {
-    const mid = 0.35 * PHYSICS.FALL_DURATION;
+    const mid = FREEZE_FALL_SHARE * PHYSICS.FALL_DURATION;
     const frame = (mode: number, fallT: number): SimState => ({ ...createSimState(cfg, mode, 1), fallT });
     const frames = [
       frame(MODE_PLAYING, 0),
       frame(MODE_PLAYING, 0),
-      frame(MODE_FALLING, 0.1),
+      frame(MODE_FALLING, 0.05),
       frame(MODE_FALLING, mid - 0.01),
       frame(MODE_FALLING, mid + 0.01),
       frame(MODE_FALLING, 0.6),
