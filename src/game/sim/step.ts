@@ -52,7 +52,7 @@ import {
 } from './constants';
 import { avoidanceWindow, regionalForce, spawnGold, updateAdventure } from './adventure';
 import { gullForce, updateEvents, updateObstacle } from './events';
-import { pullCoins, updateBiome, updateChicks, updateFever, updateFlap, updateItems, updateLap } from './features';
+import { lapAtMeters, pullCoins, updateBiome, updateChicks, updateFever, updateFlap, updateItems, updateLap } from './features';
 import {
   FX_COIN,
   FX_COMBO_UP,
@@ -632,7 +632,8 @@ export function stepSim(s: SimState, cfg: SimConfig, dt: number): void {
     spawnFlake(s, cfg, !obstacleBusy && !tutorial && !inGrace);
     updateCoins(s, cfg, dt, !obstacleBusy && !tutorial);
     updateItems(s, cfg, dt, !obstacleBusy && !tutorial);
-    updateBiome(s);
+    // A new lap also wraps the zone: only the lap is announced with sound
+    updateBiome(s, lapAtMeters(s.meters) > s.lap);
     updateLap(s);
     s.wild += ((s.lap >= 1 ? 1 : 0) - s.wild) * approach(dt, LAP.WILD_FADE);
     updateEvents(s, cfg, dt, effD, inGrace);

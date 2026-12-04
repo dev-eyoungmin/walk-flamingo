@@ -9,7 +9,7 @@ import {
   STAGE_IDLE,
   STAGE_WARNING,
 } from './constants';
-import { FX_LAP } from './fx';
+import { FX_BIOME, FX_LAP } from './fx';
 import { scoreMult } from './helpers';
 import { createSimState, SimState } from './state';
 import { advanceSim, stepSim } from './step';
@@ -54,6 +54,43 @@ describe('laps', () => {
     expect(s.popKind).toBe(POPUP_LAP);
     expect(s.popValue).toBe(2);
     expect(fx).toContain(FX_LAP);
+  });
+
+  it('crossing 440 m sounds the lap only, not the zone change as well', () => {
+    const s = createSimState(cfg, MODE_PLAYING, 11);
+    s.meters = 438;
+    s.lastMilestone = 300;
+    s.rankIdx = 4;
+    s.biome = 3;
+    let guard = 0;
+    let codes: number[] = [];
+    while (s.lap === 0 && guard++ < 120 * 10) {
+      codes = [];
+      step(s);
+      drainCodes(s, codes);
+    }
+    // The step that raised the lap also wrapped the zone back to the meadow
+    expect(s.lap).toBe(1);
+    expect(s.biome).toBe(0);
+    expect(codes).toContain(FX_LAP);
+    expect(codes).not.toContain(FX_BIOME);
+    expect(s.popKind).toBe(POPUP_LAP);
+  });
+
+  it('a zone change inside a lap still sounds', () => {
+    const s = createSimState(cfg, MODE_PLAYING, 11);
+    s.meters = 108;
+    s.lastMilestone = 100;
+    let guard = 0;
+    const codes: number[] = [];
+    while (s.biome === 0 && guard++ < 120 * 10) {
+      step(s);
+      drainCodes(s, codes);
+    }
+    expect(s.biome).toBe(1);
+    expect(s.lap).toBe(0);
+    expect(codes).toContain(FX_BIOME);
+    expect(codes).not.toContain(FX_LAP);
   });
 
   it('lap bonus scales score multiplier', () => {

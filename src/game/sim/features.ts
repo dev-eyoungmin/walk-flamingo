@@ -212,7 +212,11 @@ export function biomeAtMeters(meters: number): number {
   return Math.floor(Math.max(0, meters) / BIOMES.LENGTH_M) % BIOMES.COUNT;
 }
 
-export function updateBiome(s: SimState): void {
+/**
+ * Zone change popup, cheer and sound. `quiet` drops only the sound: a lap starting in the same step
+ * wins with its own popup and sound, so the two never play together.
+ */
+export function updateBiome(s: SimState, quiet = false): void {
   'worklet';
   const b = biomeAtMeters(s.meters);
   if (b !== s.biome) {
@@ -221,14 +225,19 @@ export function updateBiome(s: SimState): void {
     s.popValue = b;
     s.popT = ANIM.POPUP;
     emote(s, ANIM.HAPPY, ANIM.CHEER * 0.6);
-    pushFx(s, FX_BIOME, b);
+    if (!quiet) pushFx(s, FX_BIOME, b);
   }
+}
+
+export function lapAtMeters(meters: number): number {
+  'worklet';
+  return Math.floor(Math.max(0, meters) / LAP.LENGTH_M);
 }
 
 /** Every LAP.LENGTH_M the zones repeat in their wild variant: lap popup, sound and a cheer. */
 export function updateLap(s: SimState): void {
   'worklet';
-  const lap = Math.floor(Math.max(0, s.meters) / LAP.LENGTH_M);
+  const lap = lapAtMeters(s.meters);
   if (lap > s.lap) {
     s.lap = lap;
     s.popKind = POPUP_LAP;
