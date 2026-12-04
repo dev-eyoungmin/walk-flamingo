@@ -1,10 +1,8 @@
-import { v15 } from './v15';
 import { gameplay } from './gameplay';
 import type { Strings } from './en';
 
 export const id: Strings = {
   ...gameplay,
-  ...v15,
   // Start screen
   'start.missions': 'MISI HARI INI',
   'start.subtitle': 'FLAMINGO GOYANG',
@@ -279,4 +277,42 @@ export const id: Strings = {
   'play.tipBalance': 'Lepas lebih awal; lawan arah sebelum terlalu miring.',
   'play.tipFlap': 'Kepakkan sayap saat hampir jatuh untuk pulih dan dapat SEMPURNA.',
   'play.tipClear': 'Coba petualangan lain atau kalahkan hantu harianmu.',
+
+  // Winter Fest, wild-walk lap, accessories, replay and Game Center (1.5)
+  'hud.lap': 'PUTARAN {n}',
+  'hud.lapLabel': 'JALAN LIAR',
+  'skin.frost': 'Embun Beku',
+  'skins.tabSkins': 'SKIN',
+  'skins.tabAccessories': 'AKSESORI',
+  'skins.none': 'Tidak ada',
+  'skins.signature': 'Bawaan skin',
+  'skins.comesWith': 'Bawaan skin {skin}',
+  'skins.winterOnly': 'Hadiah Festival Musim Dingin',
+  'acc.crown': 'Mahkota',
+  'acc.scarf': 'Syal',
+  'acc.shades': 'Kacamata Hitam',
+  'acc.flower': 'Bunga',
+  'acc.bow': 'Pita',
+  'acc.santa': 'Topi Santa',
+  'acc.beanie': 'Kupluk',
+  'acc.headphones': 'Headphone',
+  'acc.tophat': 'Topi Tinggi',
+  'acc.partyhat': 'Topi Pesta',
+  'winter.title': 'FESTIVAL MUSIM DINGIN',
+  'winter.progress': '{n}/{need}',
+  'winter.claim': 'KLAIM',
+  'winter.done': 'Semua hadiah sudah diklaim',
+  'winter.reward.santa': 'Topi Santa',
+  'winter.reward.coins': '{n} koin',
+  'winter.reward.frost': 'Skin Embun Beku',
+  'over.flakes': '+{n} kepingan salju',
+  'replay.button': 'REPLAY',
+  'replay.tag': 'REPLAY',
+  'replay.share': 'BAGIKAN',
+  'replay.back': 'KEMBALI',
+  'replay.cardDaily': 'Rute harian {day}',
+  'gc.ranking': 'PERINGKAT',
+  'gc.today': 'Peringkat hari ini',
+  'gc.signInTitle': 'Game Center',
+  'gc.signInBody': 'Masuk ke Game Center di Pengaturan untuk melihat peringkat.',
 };

@@ -1,10 +1,8 @@
-import { v15 } from './v15';
 import { gameplay } from './gameplay';
 import type { Strings } from './en';
 
 export const vi: Strings = {
   ...gameplay,
-  ...v15,
   // Start screen
   'start.missions': 'NHIỆM VỤ HÔM NAY',
   'start.subtitle': 'CHÚ HỒNG HẠC LẮC LƯ',
@@ -279,4 +277,42 @@ export const vi: Strings = {
   'play.tipBalance': 'Thả sớm; lái ngược trước khi nghiêng quá.',
   'play.tipFlap': 'Vỗ cánh khi sắp ngã để lấy lại thăng bằng và được HOÀN HẢO.',
   'play.tipClear': 'Thử phiêu lưu khác hoặc vượt bóng ma hôm nay.',
+
+  // Winter Fest, wild-walk lap, accessories, replay and Game Center (1.5)
+  'hud.lap': 'VÒNG {n}',
+  'hud.lapLabel': 'ĐI DẠO HOANG DÃ',
+  'skin.frost': 'Băng Giá',
+  'skins.tabSkins': 'SKIN',
+  'skins.tabAccessories': 'PHỤ KIỆN',
+  'skins.none': 'Không',
+  'skins.signature': 'Theo skin',
+  'skins.comesWith': 'Đi kèm skin {skin}',
+  'skins.winterOnly': 'Thưởng Lễ hội Mùa đông',
+  'acc.crown': 'Vương Miện',
+  'acc.scarf': 'Khăn Quàng',
+  'acc.shades': 'Kính Râm',
+  'acc.flower': 'Bông Hoa',
+  'acc.bow': 'Nơ',
+  'acc.santa': 'Mũ Ông Già Noel',
+  'acc.beanie': 'Mũ Len',
+  'acc.headphones': 'Tai Nghe',
+  'acc.tophat': 'Mũ Chóp Cao',
+  'acc.partyhat': 'Mũ Tiệc',
+  'winter.title': 'LỄ HỘI MÙA ĐÔNG',
+  'winter.progress': '{n}/{need}',
+  'winter.claim': 'NHẬN',
+  'winter.done': 'Đã nhận hết phần thưởng',
+  'winter.reward.santa': 'Mũ Ông Già Noel',
+  'winter.reward.coins': '{n} xu',
+  'winter.reward.frost': 'Skin Băng Giá',
+  'over.flakes': '+{n} bông tuyết',
+  'replay.button': 'XEM LẠI',
+  'replay.tag': 'XEM LẠI',
+  'replay.share': 'CHIA SẺ',
+  'replay.back': 'QUAY LẠI',
+  'replay.cardDaily': 'Đường hằng ngày {day}',
+  'gc.ranking': 'XẾP HẠNG',
+  'gc.today': 'Xếp hạng hôm nay',
+  'gc.signInTitle': 'Game Center',
+  'gc.signInBody': 'Hãy đăng nhập Game Center trong Cài đặt để xem bảng xếp hạng.',
 };

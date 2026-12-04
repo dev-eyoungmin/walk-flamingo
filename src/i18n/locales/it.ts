@@ -1,10 +1,8 @@
-import { v15 } from './v15';
 import { gameplay } from './gameplay';
 import type { Strings } from './en';
 
 export const it: Strings = {
   ...gameplay,
-  ...v15,
   // Start screen
   'start.missions': 'MISSIONI DI OGGI',
   'start.subtitle': 'IL FENICOTTERO TRABALLANTE',
@@ -279,4 +277,42 @@ export const it: Strings = {
   'play.tipBalance': 'Rilascia presto; controsterza prima di piegarti troppo.',
   'play.tipFlap': 'Sbatti le ali vicino alla caduta per riprenderti e fare PERFETTO.',
   'play.tipClear': 'Prova un’altra avventura o batti il fantasma di oggi.',
+
+  // Winter Fest, wild-walk lap, accessories, replay and Game Center (1.5)
+  'hud.lap': 'GIRO {n}',
+  'hud.lapLabel': 'PASSEGGIATA SELVAGGIA',
+  'skin.frost': 'Brina',
+  'skins.tabSkins': 'SKIN',
+  'skins.tabAccessories': 'ACCESSORI',
+  'skins.none': 'Nessuno',
+  'skins.signature': 'Della skin',
+  'skins.comesWith': 'Incluso con la skin {skin}',
+  'skins.winterOnly': 'Premio del Festival d’inverno',
+  'acc.crown': 'Corona',
+  'acc.scarf': 'Sciarpa',
+  'acc.shades': 'Occhiali da sole',
+  'acc.flower': 'Fiore',
+  'acc.bow': 'Fiocco',
+  'acc.santa': 'Cappello di Babbo Natale',
+  'acc.beanie': 'Berretto',
+  'acc.headphones': 'Cuffie',
+  'acc.tophat': 'Cilindro',
+  'acc.partyhat': 'Cappellino da festa',
+  'winter.title': 'FESTIVAL D’INVERNO',
+  'winter.progress': '{n}/{need}',
+  'winter.claim': 'RITIRA',
+  'winter.done': 'Tutti i premi ritirati',
+  'winter.reward.santa': 'Cappello di Babbo Natale',
+  'winter.reward.coins': '{n} monete',
+  'winter.reward.frost': 'Skin Brina',
+  'over.flakes': '+{n} fiocchi di neve',
+  'replay.button': 'REPLAY',
+  'replay.tag': 'REPLAY',
+  'replay.share': 'CONDIVIDI',
+  'replay.back': 'INDIETRO',
+  'replay.cardDaily': 'Percorso del giorno {day}',
+  'gc.ranking': 'CLASSIFICA',
+  'gc.today': 'Classifica di oggi',
+  'gc.signInTitle': 'Game Center',
+  'gc.signInBody': 'Accedi a Game Center in Impostazioni per vedere le classifiche.',
 };

@@ -1,10 +1,8 @@
-import { v15 } from './v15';
 import { gameplay } from './gameplay';
 import type { Strings } from './en';
 
 export const es: Strings = {
   ...gameplay,
-  ...v15,
   // Start screen
   'start.missions': 'MISIONES DE HOY',
   'start.subtitle': 'EL FLAMENCO TAMBALEANTE',
@@ -279,4 +277,42 @@ export const es: Strings = {
   'play.tipBalance': 'Suelta pronto; contragira antes de inclinarte demasiado.',
   'play.tipFlap': 'Aletea al borde de la caída para recuperarte y lograr PERFECTO.',
   'play.tipClear': 'Prueba otra aventura o supera a tu fantasma diario.',
+
+  // Winter Fest, wild-walk lap, accessories, replay and Game Center (1.5)
+  'hud.lap': 'VUELTA {n}',
+  'hud.lapLabel': 'PASEO SALVAJE',
+  'skin.frost': 'Escarcha',
+  'skins.tabSkins': 'ASPECTOS',
+  'skins.tabAccessories': 'ACCESORIOS',
+  'skins.none': 'Ninguno',
+  'skins.signature': 'Del aspecto',
+  'skins.comesWith': 'Viene con {skin}',
+  'skins.winterOnly': 'Premio del Festival de Invierno',
+  'acc.crown': 'Corona',
+  'acc.scarf': 'Bufanda',
+  'acc.shades': 'Gafas de sol',
+  'acc.flower': 'Flor',
+  'acc.bow': 'Lazo',
+  'acc.santa': 'Gorro de Papá Noel',
+  'acc.beanie': 'Gorro de lana',
+  'acc.headphones': 'Auriculares',
+  'acc.tophat': 'Chistera',
+  'acc.partyhat': 'Gorro de fiesta',
+  'winter.title': 'FESTIVAL DE INVIERNO',
+  'winter.progress': '{n}/{need}',
+  'winter.claim': 'RECLAMAR',
+  'winter.done': 'Todos los premios reclamados',
+  'winter.reward.santa': 'Gorro de Papá Noel',
+  'winter.reward.coins': '{n} monedas',
+  'winter.reward.frost': 'Aspecto Escarcha',
+  'over.flakes': '+{n} copos de nieve',
+  'replay.button': 'REPETICIÓN',
+  'replay.tag': 'REPETICIÓN',
+  'replay.share': 'COMPARTIR',
+  'replay.back': 'VOLVER',
+  'replay.cardDaily': 'Ruta diaria {day}',
+  'gc.ranking': 'RANKING',
+  'gc.today': 'Ranking de hoy',
+  'gc.signInTitle': 'Game Center',
+  'gc.signInBody': 'Inicia sesión en Game Center en Ajustes para ver los rankings.',
 };

@@ -1,10 +1,8 @@
-import { v15 } from './v15';
 import { gameplay } from './gameplay';
 import type { Strings } from './en';
 
 export const th: Strings = {
   ...gameplay,
-  ...v15,
   // Start screen
   'start.missions': 'ภารกิจวันนี้',
   'start.subtitle': 'ฟลามิงโกเดินเซ',
@@ -279,4 +277,42 @@ export const th: Strings = {
   'play.tipBalance': 'ปล่อยเร็วหน่อย แก้ทางก่อนเอียงมากเกินไป',
   'play.tipFlap': 'กระพือปีกตอนใกล้ล้มเพื่อทรงตัวและได้เพอร์เฟกต์',
   'play.tipClear': 'ลองการผจญภัยอื่น หรือเอาชนะผีประจำวัน',
+
+  // Winter Fest, wild-walk lap, accessories, replay and Game Center (1.5)
+  'hud.lap': 'รอบ {n}',
+  'hud.lapLabel': 'เดินสุดป่วน',
+  'skin.frost': 'น้ำแข็ง',
+  'skins.tabSkins': 'สกิน',
+  'skins.tabAccessories': 'เครื่องประดับ',
+  'skins.none': 'ไม่ใส่',
+  'skins.signature': 'ตามสกิน',
+  'skins.comesWith': 'มากับสกิน {skin}',
+  'skins.winterOnly': 'รางวัลเทศกาลฤดูหนาว',
+  'acc.crown': 'มงกุฎ',
+  'acc.scarf': 'ผ้าพันคอ',
+  'acc.shades': 'แว่นกันแดด',
+  'acc.flower': 'ดอกไม้',
+  'acc.bow': 'โบว์',
+  'acc.santa': 'หมวกซานต้า',
+  'acc.beanie': 'หมวกไหมพรม',
+  'acc.headphones': 'หูฟัง',
+  'acc.tophat': 'หมวกทรงสูง',
+  'acc.partyhat': 'หมวกปาร์ตี้',
+  'winter.title': 'เทศกาลฤดูหนาว',
+  'winter.progress': '{n}/{need}',
+  'winter.claim': 'รับ',
+  'winter.done': 'รับรางวัลครบแล้ว',
+  'winter.reward.santa': 'หมวกซานต้า',
+  'winter.reward.coins': '{n} เหรียญ',
+  'winter.reward.frost': 'สกินน้ำแข็ง',
+  'over.flakes': '+{n} เกล็ดหิมะ',
+  'replay.button': 'รีเพลย์',
+  'replay.tag': 'รีเพลย์',
+  'replay.share': 'แชร์',
+  'replay.back': 'กลับ',
+  'replay.cardDaily': 'ด่านรายวัน {day}',
+  'gc.ranking': 'อันดับ',
+  'gc.today': 'อันดับวันนี้',
+  'gc.signInTitle': 'Game Center',
+  'gc.signInBody': 'ลงชื่อเข้าใช้ Game Center ในการตั้งค่าเพื่อดูอันดับ',
 };

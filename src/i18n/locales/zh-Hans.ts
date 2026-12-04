@@ -1,10 +1,8 @@
-import { v15 } from './v15';
 import { gameplay } from './gameplay';
 import type { Strings } from './en';
 
 export const zhHans: Strings = {
   ...gameplay,
-  ...v15,
   // Start screen
   'start.missions': '今日任务',
   'start.subtitle': '摇摇晃晃的火烈鸟',
@@ -279,4 +277,42 @@ export const zhHans: Strings = {
   'play.tipBalance': '早点松手,倾斜过头前反向操作。',
   'play.tipFlap': '快摔倒时拍翅即可恢复并获得完美。',
   'play.tipClear': '试试其他冒险,或挑战今日幽灵。',
+
+  // Winter Fest, wild-walk lap, accessories, replay and Game Center (1.5)
+  'hud.lap': '第 {n} 圈',
+  'hud.lapLabel': '狂野散步',
+  'skin.frost': '冰霜',
+  'skins.tabSkins': '皮肤',
+  'skins.tabAccessories': '配饰',
+  'skins.none': '无',
+  'skins.signature': '皮肤自带',
+  'skins.comesWith': '{skin}皮肤自带',
+  'skins.winterOnly': '冬日庆典奖励',
+  'acc.crown': '王冠',
+  'acc.scarf': '围巾',
+  'acc.shades': '墨镜',
+  'acc.flower': '小花',
+  'acc.bow': '蝴蝶结',
+  'acc.santa': '圣诞帽',
+  'acc.beanie': '毛线帽',
+  'acc.headphones': '耳机',
+  'acc.tophat': '礼帽',
+  'acc.partyhat': '派对帽',
+  'winter.title': '冬日庆典',
+  'winter.progress': '{n}/{need}',
+  'winter.claim': '领取',
+  'winter.done': '奖励已全部领取',
+  'winter.reward.santa': '圣诞帽',
+  'winter.reward.coins': '{n} 金币',
+  'winter.reward.frost': '冰霜皮肤',
+  'over.flakes': '雪花 +{n}',
+  'replay.button': '回放',
+  'replay.tag': '回放',
+  'replay.share': '分享',
+  'replay.back': '返回',
+  'replay.cardDaily': '每日赛道 {day}',
+  'gc.ranking': '排行榜',
+  'gc.today': '今日排行榜',
+  'gc.signInTitle': 'Game Center',
+  'gc.signInBody': '请在“设置”中登录 Game Center 以查看排行榜。',
 };

@@ -1,10 +1,8 @@
-import { v15 } from './v15';
 import { gameplay } from './gameplay';
 import type { Strings } from './en';
 
 export const ptBR: Strings = {
   ...gameplay,
-  ...v15,
   // Start screen
   'start.missions': 'MISSÕES DE HOJE',
   'start.subtitle': 'O FLAMINGO BAMBOLEANTE',
@@ -279,4 +277,42 @@ export const ptBR: Strings = {
   'play.tipBalance': 'Solte cedo; corrija antes de inclinar demais.',
   'play.tipFlap': 'Bata as asas perto da queda para se recuperar e ganhar PERFEITO.',
   'play.tipClear': 'Tente outra aventura ou vença seu fantasma do dia.',
+
+  // Winter Fest, wild-walk lap, accessories, replay and Game Center (1.5)
+  'hud.lap': 'VOLTA {n}',
+  'hud.lapLabel': 'PASSEIO SELVAGEM',
+  'skin.frost': 'Geada',
+  'skins.tabSkins': 'SKINS',
+  'skins.tabAccessories': 'ACESSÓRIOS',
+  'skins.none': 'Nenhum',
+  'skins.signature': 'Padrão da skin',
+  'skins.comesWith': 'Vem com a skin {skin}',
+  'skins.winterOnly': 'Prêmio do Festival de Inverno',
+  'acc.crown': 'Coroa',
+  'acc.scarf': 'Cachecol',
+  'acc.shades': 'Óculos escuros',
+  'acc.flower': 'Flor',
+  'acc.bow': 'Laço',
+  'acc.santa': 'Gorro de Papai Noel',
+  'acc.beanie': 'Touca',
+  'acc.headphones': 'Fones de ouvido',
+  'acc.tophat': 'Cartola',
+  'acc.partyhat': 'Chapéu de festa',
+  'winter.title': 'FESTIVAL DE INVERNO',
+  'winter.progress': '{n}/{need}',
+  'winter.claim': 'PEGAR',
+  'winter.done': 'Todos os prêmios resgatados',
+  'winter.reward.santa': 'Gorro de Papai Noel',
+  'winter.reward.coins': '{n} moedas',
+  'winter.reward.frost': 'Skin Geada',
+  'over.flakes': '+{n} flocos de neve',
+  'replay.button': 'REPLAY',
+  'replay.tag': 'REPLAY',
+  'replay.share': 'COMPARTILHAR',
+  'replay.back': 'VOLTAR',
+  'replay.cardDaily': 'Percurso diário {day}',
+  'gc.ranking': 'RANKING',
+  'gc.today': 'Ranking de hoje',
+  'gc.signInTitle': 'Game Center',
+  'gc.signInBody': 'Entre no Game Center nos Ajustes para ver os rankings.',
 };

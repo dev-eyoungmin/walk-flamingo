@@ -1,10 +1,8 @@
-import { v15 } from './v15';
 import { gameplay } from './gameplay';
 import type { Strings } from './en';
 
 export const ru: Strings = {
   ...gameplay,
-  ...v15,
   // Start screen
   'start.missions': 'ЗАДАНИЯ ДНЯ',
   'start.subtitle': 'ШАТКИЙ ФЛАМИНГО',
@@ -279,4 +277,42 @@ export const ru: Strings = {
   'play.tipBalance': 'Отпускай раньше; выравнивай, пока не накренился.',
   'play.tipFlap': 'Взмахни у края падения, чтобы спастись и получить ИДЕАЛЬНО.',
   'play.tipClear': 'Попробуй другое приключение или обгони призрака дня.',
+
+  // Winter Fest, wild-walk lap, accessories, replay and Game Center (1.5)
+  'hud.lap': 'КРУГ {n}',
+  'hud.lapLabel': 'ДИКАЯ ПРОГУЛКА',
+  'skin.frost': 'Иней',
+  'skins.tabSkins': 'СКИНЫ',
+  'skins.tabAccessories': 'АКСЕССУАРЫ',
+  'skins.none': 'Нет',
+  'skins.signature': 'Как у скина',
+  'skins.comesWith': 'Входит в скин «{skin}»',
+  'skins.winterOnly': 'Награда Зимнего фестиваля',
+  'acc.crown': 'Корона',
+  'acc.scarf': 'Шарф',
+  'acc.shades': 'Тёмные очки',
+  'acc.flower': 'Цветок',
+  'acc.bow': 'Бантик',
+  'acc.santa': 'Колпак Санты',
+  'acc.beanie': 'Шапка',
+  'acc.headphones': 'Наушники',
+  'acc.tophat': 'Цилиндр',
+  'acc.partyhat': 'Праздничный колпак',
+  'winter.title': 'ЗИМНИЙ ФЕСТИВАЛЬ',
+  'winter.progress': '{n}/{need}',
+  'winter.claim': 'ЗАБРАТЬ',
+  'winter.done': 'Все награды получены',
+  'winter.reward.santa': 'Колпак Санты',
+  'winter.reward.coins': '{n} монет',
+  'winter.reward.frost': 'Скин «Иней»',
+  'over.flakes': 'Снежинки: +{n}',
+  'replay.button': 'ПОВТОР',
+  'replay.tag': 'ПОВТОР',
+  'replay.share': 'ПОДЕЛИТЬСЯ',
+  'replay.back': 'НАЗАД',
+  'replay.cardDaily': 'Трасса дня {day}',
+  'gc.ranking': 'РЕЙТИНГ',
+  'gc.today': 'Рейтинг дня',
+  'gc.signInTitle': 'Game Center',
+  'gc.signInBody': 'Войди в Game Center в Настройках, чтобы видеть рейтинги.',
 };

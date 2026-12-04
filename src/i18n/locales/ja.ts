@@ -1,10 +1,8 @@
-import { v15 } from './v15';
 import { gameplay } from './gameplay';
 import type { Strings } from './en';
 
 export const ja: Strings = {
   ...gameplay,
-  ...v15,
   // Start screen
   'start.missions': '今日のミッション',
   'start.subtitle': 'ゆらゆらフラミンゴ',
@@ -279,4 +277,42 @@ export const ja: Strings = {
   'play.tipBalance': '早めに離して、傾きすぎる前に逆に操作しよう。',
   'play.tipFlap': '倒れそうな時に羽ばたくと立て直してパーフェクト。',
   'play.tipClear': '別のアドベンチャーか、今日のゴーストに挑戦しよう。',
+
+  // Winter Fest, wild-walk lap, accessories, replay and Game Center (1.5)
+  'hud.lap': '{n}周目',
+  'hud.lapLabel': 'ワイルド散歩',
+  'skin.frost': 'フロスト',
+  'skins.tabSkins': 'スキン',
+  'skins.tabAccessories': 'アクセサリー',
+  'skins.none': 'なし',
+  'skins.signature': 'スキン標準',
+  'skins.comesWith': '{skin}スキンに付属',
+  'skins.winterOnly': 'ウィンターフェスの報酬',
+  'acc.crown': '王冠',
+  'acc.scarf': 'マフラー',
+  'acc.shades': 'サングラス',
+  'acc.flower': 'お花',
+  'acc.bow': 'リボン',
+  'acc.santa': 'サンタ帽',
+  'acc.beanie': 'ニット帽',
+  'acc.headphones': 'ヘッドホン',
+  'acc.tophat': 'シルクハット',
+  'acc.partyhat': 'パーティー帽',
+  'winter.title': 'ウィンターフェス',
+  'winter.progress': '{n}/{need}',
+  'winter.claim': '受け取る',
+  'winter.done': '報酬をぜんぶ受け取ったよ',
+  'winter.reward.santa': 'サンタ帽',
+  'winter.reward.coins': 'コイン{n}枚',
+  'winter.reward.frost': 'フロストスキン',
+  'over.flakes': '雪の結晶 +{n}',
+  'replay.button': 'リプレイ',
+  'replay.tag': 'リプレイ',
+  'replay.share': 'シェア',
+  'replay.back': '戻る',
+  'replay.cardDaily': 'デイリーコース {day}',
+  'gc.ranking': 'ランキング',
+  'gc.today': '今日のランキング',
+  'gc.signInTitle': 'Game Center',
+  'gc.signInBody': 'ランキングを見るには、設定アプリでGame Centerにサインインしてください。',
 };

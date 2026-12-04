@@ -1,4 +1,4 @@
-/** English copy for the 1.5 features. Spread into every locale until translated (see plan Task 8). */
+/** English copy for the 1.5 features, spread into `en`. Every other locale translates each key itself. */
 export const v15 = {
   'hud.lap': 'LAP {n}',
   'hud.lapLabel': 'WILD WALK',

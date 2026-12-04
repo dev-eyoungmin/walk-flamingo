@@ -1,10 +1,8 @@
-import { v15 } from './v15';
 import { gameplay } from './gameplay';
 import type { Strings } from './en';
 
 export const de: Strings = {
   ...gameplay,
-  ...v15,
   // Start screen
   'start.missions': 'HEUTIGE MISSIONEN',
   'start.subtitle': 'DER WACKEL-FLAMINGO',
@@ -279,4 +277,42 @@ export const de: Strings = {
   'play.tipBalance': 'Früh loslassen; gegensteuern, bevor du zu weit kippst.',
   'play.tipFlap': 'Flattere kurz vor dem Sturz, um dich zu fangen und PERFEKT zu holen.',
   'play.tipClear': 'Probier ein anderes Abenteuer oder schlag deinen Tagesgeist.',
+
+  // Winter Fest, wild-walk lap, accessories, replay and Game Center (1.5)
+  'hud.lap': 'RUNDE {n}',
+  'hud.lapLabel': 'WILDER LAUF',
+  'skin.frost': 'Frost',
+  'skins.tabSkins': 'SKINS',
+  'skins.tabAccessories': 'ACCESSOIRES',
+  'skins.none': 'Keins',
+  'skins.signature': 'Skin-Standard',
+  'skins.comesWith': 'Gehört zum Skin {skin}',
+  'skins.winterOnly': 'Winterfest-Belohnung',
+  'acc.crown': 'Krone',
+  'acc.scarf': 'Schal',
+  'acc.shades': 'Sonnenbrille',
+  'acc.flower': 'Blume',
+  'acc.bow': 'Schleife',
+  'acc.santa': 'Weihnachtsmütze',
+  'acc.beanie': 'Strickmütze',
+  'acc.headphones': 'Kopfhörer',
+  'acc.tophat': 'Zylinder',
+  'acc.partyhat': 'Partyhut',
+  'winter.title': 'WINTERFEST',
+  'winter.progress': '{n}/{need}',
+  'winter.claim': 'HOLEN',
+  'winter.done': 'Alle Belohnungen abgeholt',
+  'winter.reward.santa': 'Weihnachtsmütze',
+  'winter.reward.coins': '{n} Münzen',
+  'winter.reward.frost': 'Skin Frost',
+  'over.flakes': '+{n} Schneeflocken',
+  'replay.button': 'REPLAY',
+  'replay.tag': 'REPLAY',
+  'replay.share': 'TEILEN',
+  'replay.back': 'ZURÜCK',
+  'replay.cardDaily': 'Tagesstrecke {day}',
+  'gc.ranking': 'RANGLISTE',
+  'gc.today': 'Heutige Rangliste',
+  'gc.signInTitle': 'Game Center',
+  'gc.signInBody': 'Melde dich in den Einstellungen bei Game Center an, um die Ranglisten zu sehen.',
 };

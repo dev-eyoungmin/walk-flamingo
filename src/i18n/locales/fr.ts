@@ -1,10 +1,8 @@
-import { v15 } from './v15';
 import { gameplay } from './gameplay';
 import type { Strings } from './en';
 
 export const fr: Strings = {
   ...gameplay,
-  ...v15,
   // Start screen
   'start.missions': 'MISSIONS DU JOUR',
   'start.subtitle': 'LE FLAMANT BANCAL',
@@ -279,4 +277,42 @@ export const fr: Strings = {
   'play.tipBalance': 'Relâche tôt et contre-braque avant de trop pencher.',
   'play.tipFlap': 'Bats des ailes au bord de la chute pour te rattraper et faire PARFAIT.',
   'play.tipClear': 'Essaie une autre aventure ou bats ton fantôme du jour.',
+
+  // Winter Fest, wild-walk lap, accessories, replay and Game Center (1.5)
+  'hud.lap': 'TOUR {n}',
+  'hud.lapLabel': 'BALADE SAUVAGE',
+  'skin.frost': 'Givre',
+  'skins.tabSkins': 'TENUES',
+  'skins.tabAccessories': 'ACCESSOIRES',
+  'skins.none': 'Aucun',
+  'skins.signature': 'Assorti à la tenue',
+  'skins.comesWith': 'Fourni avec la tenue {skin}',
+  'skins.winterOnly': 'Récompense du Festival d’hiver',
+  'acc.crown': 'Couronne',
+  'acc.scarf': 'Écharpe',
+  'acc.shades': 'Lunettes de soleil',
+  'acc.flower': 'Fleur',
+  'acc.bow': 'Nœud',
+  'acc.santa': 'Bonnet de Noël',
+  'acc.beanie': 'Bonnet',
+  'acc.headphones': 'Casque audio',
+  'acc.tophat': 'Haut-de-forme',
+  'acc.partyhat': 'Chapeau de fête',
+  'winter.title': 'FESTIVAL D’HIVER',
+  'winter.progress': '{n}/{need}',
+  'winter.claim': 'PRENDRE',
+  'winter.done': 'Toutes les récompenses récupérées',
+  'winter.reward.santa': 'Bonnet de Noël',
+  'winter.reward.coins': '{n} pièces',
+  'winter.reward.frost': 'Tenue Givre',
+  'over.flakes': '+{n} flocons',
+  'replay.button': 'REPLAY',
+  'replay.tag': 'REPLAY',
+  'replay.share': 'PARTAGER',
+  'replay.back': 'RETOUR',
+  'replay.cardDaily': 'Parcours du jour {day}',
+  'gc.ranking': 'CLASSEMENT',
+  'gc.today': 'Classement du jour',
+  'gc.signInTitle': 'Game Center',
+  'gc.signInBody': 'Connecte-toi à Game Center dans Réglages pour voir les classements.',
 };
