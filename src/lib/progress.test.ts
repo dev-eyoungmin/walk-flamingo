@@ -1,6 +1,9 @@
 import type { GameStats } from '../game/GameCanvas';
 import {
   applyRun,
+  courseDayKey,
+  migrateProgress,
+  purchaseAccessory,
   courseSeedForDay,
   dayKey,
   emptyProgress,
@@ -140,5 +143,55 @@ describe('run log', () => {
     const summary = summarizeRunLog(data.runLog);
     expect(summary.runs).toBe(40);
     expect(summary.causes[0].count).toBeGreaterThan(0);
+  });
+});
+
+describe('v4 meta', () => {
+  it('migrates v3 saves to v4 and grants signature accessories', () => {
+    const v3 = { ...emptyProgress(day1), version: 3, wallet: 500, ownedSkins: ['default', 'midnight'] } as Record<string, unknown>;
+    delete v3.ownedAccessories;
+    delete v3.winter;
+    const m = migrateProgress(v3, day1);
+    expect(m.version).toBe(4);
+    expect(m.wallet).toBe(500);
+    expect(m.ownedAccessories).toContain('shades');
+    expect(m.winter).toEqual({ flakes: 0, claimed: 0 });
+  });
+
+  it('purchaseAccessory deducts the price and refuses invalid buys', () => {
+    const data = { ...emptyProgress(day1), wallet: 300 };
+    const bought = purchaseAccessory(data, 'beanie')!;
+    expect(bought.wallet).toBe(50);
+    expect(bought.ownedAccessories).toContain('beanie');
+    expect(purchaseAccessory(bought, 'beanie')).toBeNull();
+    expect(purchaseAccessory(data, 'santa')).toBeNull();
+    expect(purchaseAccessory(data, 'tophat')).toBeNull();
+  });
+
+  it('applyRun adds flakes during the event, minus previous on continue', () => {
+    const now = new Date(2026, 11, 10, 12);
+    const data = emptyProgress(now);
+    const first = applyRun(data, stats({ flakes: 5 }), { daily: false, now });
+    expect(first.data.winter.flakes).toBe(5);
+    const cont = applyRun(first.data, stats({ flakes: 8 }), { daily: false, now, previous: stats({ flakes: 5 }) });
+    expect(cont.data.winter.flakes).toBe(8);
+  });
+
+  it('ignores flakes outside the window and keeps claimed items', () => {
+    const data = emptyProgress(day1);
+    const r = applyRun(data, stats({ flakes: 9 }), { daily: false, now: day1 });
+    expect(r.data.winter.flakes).toBe(0);
+    const owned = { ...data, ownedAccessories: ['santa'], winter: { flakes: 20, claimed: 1 } };
+    const r2 = applyRun(owned, stats({ flakes: 9 }), { daily: false, now: day1 });
+    expect(r2.data.ownedAccessories).toContain('santa');
+    expect(r2.data.winter).toEqual({ flakes: 20, claimed: 1 });
+  });
+
+  it('daily record keys off the UTC day while missions key off the local day', () => {
+    const now = new Date('2026-12-05T23:30:00-05:00');
+    const d = ensureDay(emptyProgress(new Date(2026, 8, 1)), now);
+    expect(courseDayKey(now)).toBe('2026-12-06');
+    expect(d.daily.day).toBe('2026-12-06');
+    expect(d.day).toBe(dayKey(now));
   });
 });

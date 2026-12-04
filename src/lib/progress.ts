@@ -4,6 +4,8 @@
  */
 import type { GameStats } from '../game/GameCanvas';
 import { t, TKey } from '../i18n';
+import { ACCESSORIES, accessoriesFromSkins, AccessoryId } from './accessories';
+import { isWinterFest } from './season';
 import { BEST } from '../game/sim/constants';
 import { NO_UPGRADES, upgradeCost, UpgradeId, UpgradeLevels, upgradeValue } from './upgrades';
 
@@ -89,7 +91,7 @@ export interface TodayCounters {
 }
 
 export interface ProgressData {
-  version: 3;
+  version: 4;
   wallet: number;
   lifetimeCoins: number;
   ownedSkins: string[];
@@ -112,6 +114,10 @@ export interface ProgressData {
   bonusBalloons: number;
   /** Longest daily-gift streak reached */
   bestStreak: number;
+  /** Added in v4 */
+  ownedAccessories: string[];
+  /** Winter Fest snowflake track */
+  winter: { flakes: number; claimed: number };
 }
 
 export const NO_TOTALS: RunTotals = {
@@ -228,7 +234,7 @@ export function missionsForDay(day: string): Mission[] {
 export function emptyProgress(now: Date): ProgressData {
   const day = dayKey(now);
   return {
-    version: 3,
+    version: 4,
     wallet: 0,
     lifetimeCoins: 0,
     ownedSkins: ['default'],
@@ -245,6 +251,8 @@ export function emptyProgress(now: Date): ProgressData {
     today: { ...NO_TODAY },
     bonusBalloons: 0,
     bestStreak: 0,
+    ownedAccessories: [],
+    winter: { flakes: 0, claimed: 0 },
   };
 }
 
@@ -260,7 +268,7 @@ export function migrateProgress(raw: unknown, now: Date): ProgressData {
   const fresh = emptyProgress(now);
   if (!raw || typeof raw !== 'object') return fresh;
   const d = raw as Partial<Omit<ProgressData, 'version'>> & { version?: number };
-  if (d.version !== 1 && d.version !== 2 && d.version !== 3) return fresh;
+  if (d.version !== 1 && d.version !== 2 && d.version !== 3 && d.version !== 4) return fresh;
   const up = (d.upgrades ?? {}) as Partial<UpgradeLevels>;
   const tot = (d.totals ?? {}) as Partial<RunTotals>;
   const today = (d.today ?? {}) as Partial<TodayCounters>;
@@ -268,20 +276,30 @@ export function migrateProgress(raw: unknown, now: Date): ProgressData {
     (Object.keys(NO_TOTALS) as (keyof RunTotals)[]).map((k) => [k, num(tot[k], 0)]),
   ) as unknown as RunTotals;
   // Saves from before v3 still count towards the distance achievements
-  if (d.version !== 3 && Array.isArray(d.runLog)) {
+  if (d.version !== 3 && d.version !== 4 && Array.isArray(d.runLog)) {
     totals.bestMeters = Math.max(totals.bestMeters, ...d.runLog.map((r) => num(r?.meters, 0)));
   }
   const achievements: Record<string, number> = {};
   if (d.achievements && typeof d.achievements === 'object') {
     for (const [k, v] of Object.entries(d.achievements)) if (typeof v === 'number' && v > 0) achievements[k] = v;
   }
+  const ownedSkins = Array.isArray(d.ownedSkins) ? d.ownedSkins : fresh.ownedSkins;
+  const w = (d.winter ?? {}) as Partial<ProgressData['winter']>;
+  const ownedAccessories = [
+    ...new Set([
+      ...(Array.isArray(d.ownedAccessories) ? d.ownedAccessories : []),
+      ...accessoriesFromSkins(ownedSkins),
+    ]),
+  ];
   return {
     ...fresh,
     ...d,
-    version: 3,
+    version: 4,
     wallet: num(d.wallet, 0),
     lifetimeCoins: num(d.lifetimeCoins, 0),
-    ownedSkins: Array.isArray(d.ownedSkins) ? d.ownedSkins : fresh.ownedSkins,
+    ownedSkins,
+    ownedAccessories,
+    winter: { flakes: num(w.flakes, 0), claimed: num(w.claimed, 0) },
     runs: num(d.runs, 0),
     missions: Array.isArray(d.missions) ? d.missions : fresh.missions,
     daily: d.daily && typeof d.daily === 'object' ? d.daily : fresh.daily,
@@ -310,18 +328,23 @@ export function migrateProgress(raw: unknown, now: Date): ProgressData {
   };
 }
 
-/** Roll missions and today's course record over to a new day if needed. */
+/** UTC calendar day of the shared daily course (same seed for everyone worldwide). */
+export function courseDayKey(now: Date): string {
+  return now.toISOString().slice(0, 10);
+}
+
+/** Roll missions/counters over on the local day change and the course record on the UTC day change. */
 export function ensureDay(data: ProgressData, now: Date): ProgressData {
   const day = dayKey(now);
-  if (data.day === day) return data;
-  return {
-    ...data,
-    day,
-    missions: missionsForDay(day),
-    daily: { day, best: 0, bestMeters: 0, attempts: 0, top: [] },
-    balloonsUsed: 0,
-    today: { ...NO_TODAY },
-  };
+  const courseDay = courseDayKey(now);
+  let next = data;
+  if (next.day !== day) {
+    next = { ...next, day, missions: missionsForDay(day), balloonsUsed: 0, today: { ...NO_TODAY } };
+  }
+  if (next.daily.day !== courseDay) {
+    next = { ...next, daily: { day: courseDay, best: 0, bestMeters: 0, attempts: 0, top: [] } };
+  }
+  return next;
 }
 
 function runValue(kind: MissionKind, stats: GameStats, daily: boolean): number {
@@ -392,6 +415,8 @@ export function applyRun(
     return next;
   });
 
+  const flakeGain = isWinterFest(opts.now) ? Math.max(0, (stats.flakes ?? 0) - (prev?.flakes ?? 0)) : 0;
+  const winter = { ...data.winter, flakes: data.winter.flakes + flakeGain };
   let daily = data.daily;
   let newDailyBest = false;
   if (opts.daily) {
@@ -452,6 +477,7 @@ export function applyRun(
       runs: data.runs + (prev ? 0 : 1),
       missions,
       daily,
+      winter,
       runLog: [...log, entry].slice(-RUN_LOG_MAX),
       totals,
     },
@@ -460,6 +486,13 @@ export function applyRun(
     missionCoins,
     newDailyBest,
   };
+}
+
+/** Spend coins on a priced accessory. Null when unpriced, owned or unaffordable. */
+export function purchaseAccessory(data: ProgressData, id: AccessoryId): ProgressData | null {
+  const price = ACCESSORIES.find((a) => a.id === id)?.price;
+  if (price == null || data.ownedAccessories.includes(id) || data.wallet < price) return null;
+  return { ...data, wallet: data.wallet - price, ownedAccessories: [...data.ownedAccessories, id] };
 }
 
 /** Spend coins on a skin. Returns null when it's already owned or the player can't afford it. */

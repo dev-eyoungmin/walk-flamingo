@@ -53,7 +53,7 @@ describe('saved progress v3', () => {
     delete v2.totals;
     delete v2.today;
     const data = migrateProgress(v2, day1);
-    expect(data.version).toBe(3);
+    expect(data.version).toBe(4);
     expect(data.wallet).toBe(500);
     expect(data.totals.bestMeters).toBe(240);
     expect(data.today).toEqual({ freeSpinUsed: false, adSpins: 0, adCoins: 0, giftDoubled: false });

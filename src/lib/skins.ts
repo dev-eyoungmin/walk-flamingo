@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { AccessoryId } from './accessories';
 
 export interface SkinPalette {
   id: string;
@@ -14,7 +15,7 @@ export interface SkinPalette {
   accessory?: SkinAccessory;
 }
 
-export type SkinAccessory = 'crown' | 'scarf' | 'shades' | 'flower' | 'bow';
+export type SkinAccessory = AccessoryId;
 
 export const SKINS: SkinPalette[] = [
   { id: 'default',  name: 'Pink',     body: '#FF7A9A', bodyLight: '#FFA0B8', legs: '#E86A6A', legsDark: '#D05A5A', wing: '#E8658A', neck: '#FF7A9A', cheek: '#FF5070' },
@@ -26,6 +27,7 @@ export const SKINS: SkinPalette[] = [
   // Achievement rewards (not for sale, see ACHIEVEMENT_SKINS)
   { id: 'neon',     name: 'Neon',     body: '#3DF5D0', bodyLight: '#A6FFF0', legs: '#1FC9A8', legsDark: '#139C82', wing: '#00D9FF', neck: '#3DF5D0', cheek: '#FF4FD8', accessory: 'shades' },
   { id: 'shadow',   name: 'Shadow',   body: '#4A4466', bodyLight: '#6E6690', legs: '#2E2945', legsDark: '#1C182C', wing: '#8A78C8', neck: '#4A4466', cheek: '#FF4D7A', accessory: 'crown' },
+  { id: 'frost',    name: 'Frost',    body: '#EAF6FF', bodyLight: '#FFFFFF', legs: '#8EC9F0', legsDark: '#5BA8DB', wing: '#9AD3F5', neck: '#EAF6FF', cheek: '#7FB8FF' },
 ];
 
 export const DEFAULT_SKIN = SKINS[0];
@@ -65,6 +67,9 @@ export const SKIN_PRICES: Record<string, number> = {
   midnight: 450,
   golden: 600,
 };
+
+/** Skins only available through an event (not sold, not rentable) */
+export const EVENT_SKINS: Record<string, 'winter'> = { frost: 'winter' };
 
 /** Skins sold in the shop that the player doesn't own yet (candidates for a wheel rental). */
 export function rentableSkins(owned: string[]): string[] {

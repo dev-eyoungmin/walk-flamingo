@@ -2,16 +2,20 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { GameStats } from '../game/GameCanvas';
 import { AchievementId, ACHIEVEMENTS, claimAchievement } from '../lib/achievements';
+import type { AccessoryId } from '../lib/accessories';
+import { claimWinter } from '../lib/season';
 import { SpinKind, spinWheel, WheelPrize } from '../lib/wheel';
 import {
   addCoins,
   applyRun,
   claimStreak,
+  courseDayKey,
   courseSeedForDay,
   emptyProgress,
   ensureDay,
   migrateProgress,
   ProgressData,
+  purchaseAccessory,
   purchaseSkin,
   purchaseUpgrade,
   RunResult,
@@ -76,6 +80,26 @@ export function useProgress() {
     },
     [commit],
   );
+
+  const buyAccessory = useCallback(
+    (id: AccessoryId): boolean => {
+      const next = purchaseAccessory(dataRef.current, id);
+      if (!next) return false;
+      commit(next);
+      return true;
+    },
+    [commit],
+  );
+
+  /** Claims the next ready Winter Fest tier; returns the tier claimed (0 = nothing ready). */
+  const claimWinterTier = useCallback((): number => {
+    const result = claimWinter(dataRef.current, new Date());
+    if (!result) return 0;
+    commit(result.data);
+    return result.tier;
+  }, [commit]);
+
+  const courseDay = useCallback((): string => courseDayKey(new Date()), []);
 
   const buyUpgrade = useCallback(
     (id: UpgradeId): boolean => {
@@ -147,13 +171,16 @@ export function useProgress() {
     [commit],
   );
 
-  const todaySeed = courseSeedForDay(data.day);
+  const todaySeed = courseSeedForDay(data.daily.day);
 
   return {
     progress: data,
     loaded,
     recordRun,
     buySkin,
+    buyAccessory,
+    claimWinterTier,
+    courseDay,
     buyUpgrade,
     consumeBalloon,
     claimDailyGift,
