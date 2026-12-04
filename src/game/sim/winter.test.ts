@@ -1,4 +1,4 @@
-import { COIN, COIN_KIND_FLAKE, MODE_PLAYING, SIM_STEP, WINTER } from './constants';
+import { COIN, COIN_KIND_FLAKE, MODE_ATTRACT, MODE_PLAYING, SIM_STEP, WINTER } from './constants';
 import { pullCoins } from './features';
 import { FX_FLAKE } from './fx';
 import { partWorld, scoreMult } from './helpers';
@@ -33,6 +33,17 @@ describe('winter snowflake tokens', () => {
       if (s.mode !== MODE_PLAYING) break;
     }
     expect(s.meters).toBeGreaterThan(WINTER.FIRST_M + WINTER.GAP_M);
+    expect(s.flakes).toBe(0);
+  });
+
+  it('the title screen shows the snowfall but never spawns flakes', () => {
+    const s = createSimState(cfg, MODE_ATTRACT, 3, { winter: true });
+    expect(s.winter).toBe(1);
+    for (let t = 0; t < 60; t += DT) {
+      advanceSim(s, cfg, DT);
+      expect(flakeSlot(s)).toBe(-1);
+    }
+    expect(s.mode).toBe(MODE_ATTRACT);
     expect(s.flakes).toBe(0);
   });
 

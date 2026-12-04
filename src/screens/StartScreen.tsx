@@ -134,6 +134,8 @@ const StreakCard: React.FC<{ streak: StreakStatus; onClaim: (doubled: boolean) =
 };
 
 const SAFE_X = Platform.OS === 'ios' ? 48 : 16;
+/** Window heights below this (every phone in landscape) show the Winter Fest card as a chip. */
+const COMPACT_WINTER_BELOW = 500;
 
 export const StartScreen: React.FC<StartScreenProps> = ({
   bestScore,
@@ -187,9 +189,11 @@ export const StartScreen: React.FC<StartScreenProps> = ({
 
   const rank = getRank(bestDistance);
   const side = useIosSideInsets();
-  // Short landscape screens have no room for a third card in the left column
+  // Phones in landscape (short windows) have no room for a third card in the left column: the full
+  // Winter Fest card would run past its bottom, so they get the chip in the free corner below instead.
+  // Only iPads keep the full card.
   const { height } = useWindowDimensions();
-  const narrow = height < 400;
+  const compactWinter = height < COMPACT_WINTER_BELOW;
   const doneCount = missions.filter((m) => m.done).length;
 
   return (
@@ -204,9 +208,10 @@ export const StartScreen: React.FC<StartScreenProps> = ({
         </View>
         <MissionList missions={missions} compact />
         <StreakCard streak={streak} onClaim={onClaimStreak} />
-        {!narrow && <WinterCard status={winter} onClaim={onClaimWinter} />}
+        {!compactWinter && <WinterCard status={winter} onClaim={onClaimWinter} />}
       </Animated.View>
-      {narrow && (
+      {compactWinter && (
+        // Bottom-left: below the mission panel, left of the PLAY column; the popover opens upward over it
         <View style={{ position: 'absolute', left: Math.max(SAFE_X, side.left), bottom: 12 }} pointerEvents="box-none">
           <WinterCard status={winter} onClaim={onClaimWinter} compact />
         </View>

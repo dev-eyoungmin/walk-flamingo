@@ -166,7 +166,10 @@ export const GameCanvas = forwardRef<GameCanvasApi, GameCanvasProps>(function Ga
     [terrainKey, courseSeed],
   );
   const cfg = useMemo(() => makeSimConfig(width, height, terrainRatios), [width, height, terrainRatios]);
-  const [initialState] = useState(() => createSimState(cfg, MODE_ATTRACT, Date.now() & 0x7fffffff));
+  // The first title screen is this state (no run restart), so it takes the festive snowfall here
+  const [initialState] = useState(() =>
+    createSimState(cfg, MODE_ATTRACT, Date.now() & 0x7fffffff, { winter: runParams?.winter }),
+  );
 
   const cfgSV = useSharedValue<SimConfig>(cfg);
   const sim = useSharedValue<SimState>(initialState);
@@ -295,7 +298,8 @@ export const GameCanvas = forwardRef<GameCanvasApi, GameCanvasProps>(function Ga
     const mode = runMode === 'playing' ? MODE_PLAYING : MODE_ATTRACT;
     const seed = courseSeed ? courseSeed >>> 0 : (Date.now() ^ Math.imul(runId + 1, 2654435761)) >>> 0;
     const params: RunParams = {
-      ...(mode === MODE_PLAYING ? runParams : null),
+      // The title screen only takes the festive snowfall from the run params
+      ...(mode === MODE_PLAYING ? runParams : { winter: runParams?.winter }),
       shield: boost === 'shield',
       slowmo: boost === 'slowmo',
     };
