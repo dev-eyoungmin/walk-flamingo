@@ -17,6 +17,9 @@
       "requireFullScreen": true,
       "bundleIdentifier": "com.wobbly.flamingo.game",
       "buildNumber": "11",
+      "entitlements": {
+        "com.apple.developer.game-center": true
+      },
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleLocalizations": [

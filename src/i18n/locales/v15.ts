@@ -33,4 +33,9 @@ export const v15 = {
   'replay.share': 'SHARE',
   'replay.back': 'BACK',
   'replay.cardDaily': 'Daily course {day}',
+  'gc.ranking': 'RANKING',
+  // The screen appends ' ›' itself: several display fonts have no glyph for U+203A
+  'gc.today': "Today's ranking",
+  'gc.signInTitle': 'Game Center',
+  'gc.signInBody': 'Sign in to Game Center in Settings to see rankings.',
 } as const;

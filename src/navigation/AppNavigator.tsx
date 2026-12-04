@@ -28,6 +28,7 @@ import { useGameFeedback } from '../hooks/useGameFeedback';
 import { useReviewPrompt } from '../hooks/useReviewPrompt';
 import { useProgress } from '../hooks/useProgress';
 import { useStore } from '../hooks/useStore';
+import { useGameCenter } from '../hooks/useGameCenter';
 import { INTERSTITIAL_EVERY_N_GAMES, INTERSTITIAL_MIN_INTERVAL_MS } from '../lib/adConfig';
 import { isWinterFest, winterStatus } from '../lib/season';
 import { balloonsLeft, courseSeedForDay, doubleCoinsAmount, freeCoinsLeft, metersShortOfBest, streakStatus } from '../lib/progress';
@@ -43,6 +44,7 @@ import { formatNum, t } from '../i18n';
 import { DISPLAY_SOURCE } from '../i18n/fonts';
 import { composeShareCard, shareImage } from '../lib/shareCard';
 import { REMOVE_ADS_ID } from '../lib/shop';
+import { LEADERBOARDS } from '../lib/gameCenter';
 
 /** New players see the flap tutorial during their first few runs. */
 const TUTORIAL_RUNS = 5;
@@ -163,6 +165,8 @@ export const AppNavigator: React.FC = () => {
   }, [playSfx]);
   const store = useStore({ onCoins: grantCoins, onSuccess: celebrate });
   const { adsRemoved } = store;
+  const gameCenter = useGameCenter(loaded ? bestDistance : null);
+  const { submitRun: submitToGameCenter } = gameCenter;
 
   const gamesSinceAd = useRef(0);
   const lastAdAt = useRef(0);
@@ -300,6 +304,7 @@ export const AppNavigator: React.FC = () => {
       setSummary(next);
 
       const records = await submitRun({ score: stats.score, meters: stats.meters });
+      submitToGameCenter(stats, daily);
       setIsNewBest(records.newScore);
       setMetersShort(records.newDistance ? 0 : metersShortOfBest(stats.meters, run.bestMeters));
       const show = () => setScreen('gameover');
@@ -331,6 +336,7 @@ export const AppNavigator: React.FC = () => {
       run.bestMeters,
       recordRun,
       submitRun,
+      submitToGameCenter,
       isFirstPlay,
       consumeFirstPlay,
       showInterstitial,
@@ -593,6 +599,7 @@ export const AppNavigator: React.FC = () => {
           dailyBest={progress.daily.best}
           onPlay={handlePlay}
           onDaily={handleDaily}
+          onRanking={gameCenter.available ? () => gameCenter.open() : undefined}
           onOpenSkins={() => setShowSkins(true)}
           onOpenUpgrades={() => setShowUpgrades(true)}
           onOpenLanguage={() => setShowLanguage(true)}
@@ -635,6 +642,7 @@ export const AppNavigator: React.FC = () => {
           onOpenAchievements={() => setShowAchievements(true)}
           offerNoAds={offerNoAds && !adsRemoved && !!store.products[REMOVE_ADS_ID]}
           onOpenShop={openShop}
+          onDailyRanking={gameCenter.available ? () => gameCenter.open(LEADERBOARDS.daily) : undefined}
         />
       )}
 

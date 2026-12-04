@@ -19,6 +19,8 @@ interface StartScreenProps {
   dailyBest: number;
   onPlay: () => void;
   onDaily: () => void;
+  /** Opens the Game Center leaderboards; absent where Game Center isn't available */
+  onRanking?: () => void;
   onOpenSkins: () => void;
   onOpenUpgrades: () => void;
   onOpenLanguage: () => void;
@@ -141,6 +143,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({
   dailyBest,
   onPlay,
   onDaily,
+  onRanking,
   onOpenSkins,
   onOpenUpgrades,
   onOpenLanguage,
@@ -259,9 +262,24 @@ export const StartScreen: React.FC<StartScreenProps> = ({
           <GameButton label={t('common.upgrades')} size="sm" color={UI.mint} shade={UI.mintDark} onPress={onOpenUpgrades} badge={upgradeBadge} />
           <GameButton label={t('common.skins')} size="sm" color={UI.purple} shade={UI.purpleDark} onPress={onOpenSkins} />
         </View>
-        <Text style={styles.dailyNote}>
-          {dailyBest > 0 ? t('start.dailyNoteBest', { n: formatNum(dailyBest) }) : t('start.dailyNote')}
-        </Text>
+        <View style={styles.dailyNoteRow}>
+          <Text style={styles.dailyNote}>
+            {dailyBest > 0 ? t('start.dailyNoteBest', { n: formatNum(dailyBest) }) : t('start.dailyNote')}
+          </Text>
+          {onRanking && (
+            <Pressable
+              onPress={onRanking}
+              accessibilityRole="button"
+              accessibilityLabel={t('gc.ranking')}
+              hitSlop={8}
+              style={({ pressed }) => [styles.ranking, pressed && { opacity: 0.7 }]}
+            >
+              <Text style={styles.rankingText} numberOfLines={1}>
+                🏅 {t('gc.ranking')}
+              </Text>
+            </Pressable>
+          )}
+        </View>
       </Animated.View>
     </View>
   );
@@ -454,8 +472,29 @@ const styles = StyleSheet.create({
     color: UI.textDim,
     textAlign: 'center',
   },
-  dailyNote: {
+  dailyNoteRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 8,
     marginTop: 8,
+  },
+  ranking: {
+    backgroundColor: 'rgba(43,22,48,0.6)',
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,201,60,0.8)',
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
+  rankingText: {
+    fontFamily: FONT_DISPLAY,
+    fontSize: 13,
+    color: UI.gold,
+    letterSpacing: 0.5,
+  },
+  dailyNote: {
     fontSize: 11,
     color: UI.text,
     textAlign: 'center',

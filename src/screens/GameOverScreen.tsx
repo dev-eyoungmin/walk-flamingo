@@ -49,6 +49,8 @@ interface GameOverScreenProps {
   /** Offer Remove Ads (an interstitial just played) */
   offerNoAds: boolean;
   onOpenShop: () => void;
+  /** Opens today's Game Center leaderboard; absent where Game Center isn't available */
+  onDailyRanking?: () => void;
 }
 
 const INPUT_LOCK_MS = 700;
@@ -89,6 +91,7 @@ export const GameOverScreen: React.FC<GameOverScreenProps> = ({
   onOpenAchievements,
   offerNoAds,
   onOpenShop,
+  onDailyRanking,
 }) => {
   const tip = stats.stageWon ? t('play.tipClear') : stats.fallEvent === 12 ? t('play.tipIce') : [10, 13, 14, 22].includes(stats.fallEvent) ? t('play.tipWind') : stats.fallAfterHit ? t('play.tipHit') : stats.flaps === 0 ? t('play.tipFlap') : t('play.tipBalance');
   const close = metersShort > 0 && !isNewBest;
@@ -234,6 +237,13 @@ export const GameOverScreen: React.FC<GameOverScreenProps> = ({
                   <Text style={styles.dailyTop}>
                     {t('over.topRuns', { list: daily.top.map(formatNum).join(' · ') })}
                   </Text>
+                  {onDailyRanking && (
+                    <Pressable accessibilityRole="button" onPress={onDailyRanking} hitSlop={6} style={({ pressed }) => [styles.dailyRanking, pressed && { opacity: 0.7 }]}>
+                      <Text style={styles.dailyRankingText} numberOfLines={1}>
+                        {t('gc.today')} ›
+                      </Text>
+                    </Pressable>
+                  )}
                 </View>
               )}
             </View>
@@ -385,6 +395,16 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: UI.textDim,
     marginTop: 2,
+  },
+  dailyRanking: {
+    alignSelf: 'flex-start',
+    marginTop: 6,
+  },
+  dailyRankingText: {
+    fontFamily: FONT_DISPLAY,
+    fontSize: 13,
+    color: UI.gold,
+    textDecorationLine: 'underline',
   },
   missionsHeading: {
     fontFamily: FONT_DISPLAY,
