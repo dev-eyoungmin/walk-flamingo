@@ -1,7 +1,7 @@
 {
   "configVersion": 0,
   "apple": {
-    "version": "1.4.1",
+    "version": "1.5.0",
     "copyright": "© 2026 Wobbly Games",
     "release": {
       "automaticRelease": true
@@ -27,7 +27,7 @@
           "easy",
           "fun"
         ],
-        "releaseNotes": "• Optimized for iPhone Duo: play full screen on both the inner and outer displays\n• Menus and controls stay clear of the camera",
+        "releaseNotes": "• Winter Fest is here! Collect snowflakes on your walk to win a Santa hat, coins and the exclusive Frost skin (until Jan 7)\n• Game Center rankings: compete on today's course and for the longest walk\n• Replay your fall in slow motion and share the moment as a picture\n• Walk past 440 m for Lap 2: a wilder world with double rocks and bonus points\n• New accessory slot: wear hats, headphones and more on any skin",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "title": "Wobbly Flamingo: Balance Game",
@@ -94,7 +94,7 @@
           "endlos",
           "Tier"
         ],
-        "releaseNotes": "• Optimiert für das iPhone Duo: Vollbild auf dem inneren und dem äußeren Display\n• Menüs und Steuerung bleiben frei von der Kamera",
+        "releaseNotes": "• Das Winterfest ist da! Sammle Schneeflocken und gewinne eine Weihnachtsmütze, Münzen und den exklusiven Frost-Skin (bis 7. Januar)\n• Game-Center-Ranglisten: Miss dich auf der Tagesstrecke und beim längsten Spaziergang\n• Sieh dir deinen Sturz in Zeitlupe an und teile den Moment als Bild\n• Lauf über 440 m hinaus in Runde 2: eine wildere Welt mit Doppelsteinen und Bonuspunkten\n• Neuer Accessoire-Platz: Trag Mützen, Kopfhörer und mehr zu jedem Skin",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -161,7 +161,7 @@
           "birds",
           "wobby"
         ],
-        "releaseNotes": "• Optimized for iPhone Duo: play full screen on both the inner and outer displays\n• Menus and controls stay clear of the camera",
+        "releaseNotes": "• Winter Fest is here! Collect snowflakes on your walk to win a Santa hat, coins and the exclusive Frost skin (until Jan 7)\n• Game Center rankings: compete on today's course and for the longest walk\n• Replay your fall in slow motion and share the moment as a picture\n• Walk past 440 m for Lap 2: a wilder world with double rocks and bonus points\n• New accessory slot: wear hats, headphones and more on any skin",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -228,7 +228,7 @@
           "easy",
           "fun"
         ],
-        "releaseNotes": "• Optimized for iPhone Duo: play full screen on both the inner and outer displays\n• Menus and controls stay clear of the camera",
+        "releaseNotes": "• Winter Fest is here! Collect snowflakes on your walk to win a Santa hat, coins and the exclusive Frost skin (until Jan 7)\n• Game Center rankings: compete on today's course and for the longest walk\n• Replay your fall in slow motion and share the moment as a picture\n• Walk past 440 m for Lap 2: a wilder world with double rocks and bonus points\n• New accessory slot: wear hats, headphones and more on any skin",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -293,7 +293,7 @@
           "un toque",
           "fácil"
         ],
-        "releaseNotes": "• Optimizado para iPhone Duo: juega a pantalla completa en la pantalla interior y exterior\n• Los menús y controles ya no quedan bajo la cámara",
+        "releaseNotes": "• ¡Llega el Festival de Invierno! Recoge copos de nieve para ganar un gorro de Papá Noel, monedas y el skin exclusivo Escarcha (hasta el 7 de enero)\n• Clasificaciones de Game Center: compite en el recorrido del día y por el paseo más largo\n• Mira tu caída a cámara lenta y comparte el momento como imagen\n• Supera los 440 m para la Vuelta 2: un mundo más salvaje con rocas dobles y puntos extra\n• Nueva ranura de accesorios: lleva gorros, auriculares y más con cualquier skin",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -359,7 +359,7 @@
           "jump",
           "wobby"
         ],
-        "releaseNotes": "• Optimizado para iPhone Duo: juega a pantalla completa en la pantalla interior y exterior\n• Los menús y controles ya no quedan bajo la cámara",
+        "releaseNotes": "• ¡Llega el Festival de Invierno! Recoge copos de nieve para ganar un gorro de Papá Noel, monedas y el skin exclusivo Escarcha (hasta el 7 de enero)\n• Clasificaciones de Game Center: compite en el recorrido del día y por el paseo más largo\n• Mira tu caída a cámara lenta y comparte el momento como imagen\n• Supera los 440 m para la Vuelta 2: un mundo más salvaje con rocas dobles y puntos extra\n• Nueva ranura de accesorios: lleva gorros, auriculares y más con cualquier skin",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -423,7 +423,7 @@
           "pencher",
           "sans fin"
         ],
-        "releaseNotes": "• Optimisé pour l’iPhone Duo : plein écran sur l’écran intérieur comme extérieur\n• Les menus et commandes ne passent plus sous la caméra",
+        "releaseNotes": "• Le Festival d'hiver est là ! Ramasse des flocons pour gagner un bonnet de Père Noël, des pièces et le skin exclusif Givre (jusqu'au 7 janvier)\n• Classements Game Center : affronte les autres sur le parcours du jour et pour la plus longue balade\n• Revois ta chute au ralenti et partage le moment en image\n• Dépasse 440 m pour le Tour 2 : un monde plus sauvage avec des doubles rochers et des points bonus\n• Nouvel emplacement d'accessoire : porte bonnets, casque audio et plus avec n'importe quel skin",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -488,7 +488,7 @@
           "game seru",
           "asyik"
         ],
-        "releaseNotes": "• Dioptimalkan untuk iPhone Duo: layar penuh di layar dalam maupun luar\n• Menu dan kontrol tidak lagi tertutup kamera",
+        "releaseNotes": "• Festival Musim Dingin telah tiba! Kumpulkan kepingan salju untuk memenangkan topi Santa, koin, dan skin eksklusif Embun Beku (hingga 7 Januari)\n• Peringkat Game Center: bersaing di lintasan hari ini dan untuk jalan terjauh\n• Putar ulang jatuhmu dalam gerak lambat dan bagikan momennya sebagai gambar\n• Lewati 440 m untuk Putaran 2: dunia yang lebih liar dengan batu ganda dan poin bonus\n• Slot aksesori baru: pakai topi, headphone, dan lainnya di skin apa pun",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -551,7 +551,7 @@
           "gioco",
           "rosa"
         ],
-        "releaseNotes": "• Ottimizzato per iPhone Duo: gioca a schermo intero sul display interno ed esterno\n• Menu e comandi non finiscono più sotto la fotocamera",
+        "releaseNotes": "• Arriva il Festival d'inverno! Raccogli fiocchi di neve per vincere un cappello di Babbo Natale, monete e la skin esclusiva Brina (fino al 7 gennaio)\n• Classifiche Game Center: sfida tutti sul percorso del giorno e per la passeggiata più lunga\n• Rivedi la tua caduta al rallentatore e condividi il momento come immagine\n• Supera i 440 m per il Giro 2: un mondo più selvaggio con doppie rocce e punti bonus\n• Nuovo spazio accessori: indossa cappelli, cuffie e altro con qualsiasi skin",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -625,7 +625,7 @@
           "バード",
           "バランス感覚"
         ],
-        "releaseNotes": "• iPhone Duoに最適化：内側・外側どちらのディスプレイでも全画面でプレイ\n• メニューと操作ボタンがカメラに重ならないように",
+        "releaseNotes": "• ウィンターフェス開催！雪の結晶を集めてサンタ帽、コイン、限定スキン「フロスト」をゲット（1月7日まで）\n• Game Centerランキング：今日のコースと最長距離でみんなと競争\n• 転んだ瞬間をスローモーションで再生して、画像でシェア\n• 440mを越えると2周目へ：ダブル岩とボーナス得点のワイルドな世界\n• 新しいアクセサリー枠：帽子やヘッドホンなどをどのスキンにも装着",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -690,7 +690,7 @@
           "caminhar",
           "infinito"
         ],
-        "releaseNotes": "• Otimizado para iPhone Duo: tela cheia nas telas interna e externa\n• Menus e controles não ficam mais sob a câmera",
+        "releaseNotes": "• Chegou o Festival de Inverno! Colete flocos de neve para ganhar um gorro de Papai Noel, moedas e a skin exclusiva Geada (até 7 de janeiro)\n• Rankings do Game Center: dispute no percurso do dia e pela caminhada mais longa\n• Reveja sua queda em câmera lenta e compartilhe o momento como imagem\n• Passe dos 440 m para a Volta 2: um mundo mais selvagem com pedras duplas e pontos bônus\n• Novo espaço de acessórios: use gorros, fones de ouvido e mais com qualquer skin",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -753,7 +753,7 @@
           "комбо",
           "розовый"
         ],
-        "releaseNotes": "• Оптимизировано для iPhone Duo: полноэкранная игра на внутреннем и внешнем дисплее\n• Меню и кнопки больше не заходят под камеру",
+        "releaseNotes": "• Зимний фестиваль! Собирай снежинки и получи шапку Санты, монеты и эксклюзивный облик «Иней» (до 7 января)\n• Рейтинги Game Center: соревнуйся на сегодняшней трассе и за самую длинную прогулку\n• Пересмотри своё падение в замедленной съёмке и поделись моментом в виде картинки\n• Пройди дальше 440 м — Круг 2: более дикий мир с двойными камнями и бонусными очками\n• Новый слот аксессуаров: шапки, наушники и не только для любого облика",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -819,7 +819,7 @@
           "ออฟไลน์",
           "สมดุล"
         ],
-        "releaseNotes": "• ปรับให้เหมาะกับ iPhone Duo: เล่นเต็มจอได้ทั้งหน้าจอด้านในและด้านนอก\n• เมนูและปุ่มควบคุมไม่ถูกกล้องบังอีกต่อไป",
+        "releaseNotes": "• เทศกาลฤดูหนาวมาแล้ว! เก็บเกล็ดหิมะเพื่อรับหมวกซานต้า เหรียญ และสกินพิเศษ น้ำแข็ง (ถึง 7 ม.ค.)\n• อันดับ Game Center: แข่งกันในเส้นทางประจำวันและระยะเดินไกลที่สุด\n• ดูจังหวะล้มแบบสโลว์โมชันอีกครั้ง แล้วแชร์เป็นรูปภาพ\n• เดินเกิน 440 ม. เข้าสู่รอบที่ 2: โลกที่ดุเดือดขึ้นพร้อมหินคู่และคะแนนโบนัส\n• ช่องเครื่องประดับใหม่: สวมหมวก หูฟัง และอื่นๆ ได้กับทุกสกิน",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -882,7 +882,7 @@
           "trò chơi",
           "ngoại tuyến"
         ],
-        "releaseNotes": "• Tối ưu cho iPhone Duo: chơi toàn màn hình trên cả màn hình trong và ngoài\n• Menu và nút điều khiển không còn bị camera che",
+        "releaseNotes": "• Lễ hội Mùa đông đã đến! Thu thập bông tuyết để nhận mũ Ông già Noel, xu và skin độc quyền Băng Giá (đến 7/1)\n• Bảng xếp hạng Game Center: thi đấu trên đường đi hôm nay và cho quãng đi dài nhất\n• Xem lại cú ngã của bạn ở chế độ quay chậm và chia sẻ khoảnh khắc dưới dạng ảnh\n• Đi qua 440 m để vào Vòng 2: thế giới hoang dã hơn với đá đôi và điểm thưởng\n• Ô phụ kiện mới: đội mũ, đeo tai nghe và hơn thế nữa với mọi skin",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -965,7 +965,7 @@
           "平衡感",
           "休闲游戏"
         ],
-        "releaseNotes": "• 针对 iPhone Duo 优化：内屏和外屏均可全屏游玩\n• 菜单和操作按钮不再被摄像头遮挡",
+        "releaseNotes": "• 冬日庆典来啦！收集雪花赢取圣诞帽、金币和限定皮肤“冰霜”（截至1月7日）\n• Game Center 排行榜：在今日路线和最远步行中一较高下\n• 以慢动作重温摔倒瞬间，并以图片分享\n• 走过 440 米进入第 2 圈：双重落石与额外得分的狂野世界\n• 全新配饰栏：任何皮肤都能戴上帽子、耳机等配饰",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",
@@ -1047,7 +1047,7 @@
           "平衡感",
           "休閒遊戲"
         ],
-        "releaseNotes": "• 針對 iPhone Duo 最佳化：內螢幕與外螢幕皆可全螢幕遊玩\n• 選單與操作按鈕不再被相機遮擋",
+        "releaseNotes": "• 冬日慶典來了！收集雪花贏得聖誕帽、金幣和限定造型「冰霜」（至1月7日）\n• Game Center 排行榜：在今日路線和最遠步行中一較高下\n• 以慢動作重溫跌倒瞬間，並以圖片分享\n• 走過 440 公尺進入第 2 圈：雙重落石與額外得分的狂野世界\n• 全新配件欄：任何造型都能戴上帽子、耳機等配件",
         "marketingUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "supportUrl": "https://dev-eyoungmin.github.io/walk-flamingo/",
         "privacyPolicyUrl": "https://dev-eyoungmin.github.io/walk-flamingo/privacy-policy",

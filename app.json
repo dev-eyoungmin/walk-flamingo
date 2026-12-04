@@ -2,7 +2,7 @@
   "expo": {
     "name": "Wobby",
     "slug": "wobbly-flamingo",
-    "version": "1.4.1",
+    "version": "1.5.0",
     "orientation": "landscape",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -16,7 +16,7 @@
       "supportsTablet": true,
       "requireFullScreen": true,
       "bundleIdentifier": "com.wobbly.flamingo.game",
-      "buildNumber": "11",
+      "buildNumber": "12",
       "entitlements": {
         "com.apple.developer.game-center": true
       },
@@ -58,7 +58,7 @@
       },
       "edgeToEdgeEnabled": true,
       "package": "com.wobbly.flamingo.game",
-      "versionCode": 9
+      "versionCode": 10
     },
     "plugins": [
       "expo-font",
