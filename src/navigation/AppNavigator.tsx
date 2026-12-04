@@ -397,6 +397,9 @@ export const AppNavigator: React.FC = () => {
 
   const handleReplayFrozen = useCallback(() => setReplay((r) => (r === 'playing' ? 'frozen' : r)), []);
 
+  // A tap on the replay jumps to the freeze frame (onReplayFrozen then shows SHARE)
+  const handleReplaySkip = useCallback(() => canvasApi.current?.skipToFreeze(), []);
+
   // BACK puts the post-game state back, so CONTINUE still resumes the real run
   const handleReplayBack = useCallback(() => {
     canvasApi.current?.endReplay();
@@ -641,7 +644,8 @@ export const AppNavigator: React.FC = () => {
           onOpenUpgrades={() => setShowUpgrades(true)}
           upgradeBadge={upgradeBadge}
           onShare={handleShare}
-          onReplay={canvasApi.current ? handleReplay : undefined}
+          // Only a fall has a fall to replay: a cleared or timed-out stage ends standing
+          onReplay={canvasApi.current && !lastStats.stageWon && !lastStats.stageExpired ? handleReplay : undefined}
           metersShort={metersShort}
           bestMeters={run.bestMeters}
           doubleCoins={doubledCoins || doubleCoinsAmount(summary.coinsEarned)}
@@ -656,9 +660,9 @@ export const AppNavigator: React.FC = () => {
       )}
 
       {screen === 'gameover' && replay !== 'off' && (
-        // Over the play area only: the banner below stays uncovered
-        <View style={[styles.replay, { width, height: height - BANNER_HEIGHT }]} pointerEvents="box-none">
-          <ReplayOverlay frozen={replay === 'frozen'} onShare={handleReplayShare} onBack={handleReplayBack} />
+        // Over the play area only: the banner below (if any) stays uncovered
+        <View style={[styles.replay, { width, height: adsRemoved ? height : height - BANNER_HEIGHT }]} pointerEvents="box-none">
+          <ReplayOverlay frozen={replay === 'frozen'} onShare={handleReplayShare} onBack={handleReplayBack} onSkip={handleReplaySkip} />
         </View>
       )}
 

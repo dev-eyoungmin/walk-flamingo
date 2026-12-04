@@ -109,6 +109,22 @@ describe('fall replay', () => {
     expect(frame.gameOverSent).toBe(1);
   });
 
+  it('snapshot never copies the trace', () => {
+    const s = createSimState(cfg, MODE_PLAYING, 4);
+    s.trace = Array.from({ length: 2000 }, (_, i) => i);
+    const source = s.trace;
+    // Recording runs every frame on the UI thread: the trace must not even be sliced
+    const slice = jest.spyOn(source, 'slice');
+    const frame = snapshotSim(s);
+    expect(slice).not.toHaveBeenCalled();
+    slice.mockRestore();
+    expect(frame.trace.length).toBe(0);
+    expect(frame.trace).not.toBe(source);
+    expect(s.trace).toBe(source);
+    expect(s.trace.length).toBe(2000);
+    expect(s.trace[1999]).toBe(1999);
+  });
+
   it('freezeIndex picks the mid-fall frame', () => {
     const mid = 0.35 * PHYSICS.FALL_DURATION;
     const frame = (mode: number, fallT: number): SimState => ({ ...createSimState(cfg, mode, 1), fallT });

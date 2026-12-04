@@ -1,21 +1,26 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 import { t } from '../i18n';
 import { GameButton } from '../ui/GameButton';
 import { FONT_DISPLAY, UI } from '../ui/theme';
 import { useIosSideInsets } from '../hooks/useScreenDimensions';
 
 interface ReplayOverlayProps {
-  /** The replay holds on its freeze frame: show SHARE and BACK */
+  /** The replay holds on its freeze frame: SHARE appears next to BACK */
   frozen: boolean;
   onShare: () => void;
   onBack: () => void;
+  /** Jump to the freeze frame (a tap anywhere outside the buttons while playing) */
+  onSkip: () => void;
 }
 
 const BAR_H = 34;
 
-/** Cinematic frame over the fall replay: letterbox bars, a pulsing REPLAY tag, then SHARE / BACK. */
-export const ReplayOverlay: React.FC<ReplayOverlayProps> = ({ frozen, onShare, onBack }) => {
+/**
+ * Cinematic frame over the fall replay: letterbox bars, a pulsing REPLAY tag and BACK; SHARE joins
+ * BACK on the freeze frame. Tapping the picture skips ahead to the freeze frame.
+ */
+export const ReplayOverlay: React.FC<ReplayOverlayProps> = ({ frozen, onShare, onBack, onSkip }) => {
   const bars = useRef(new Animated.Value(0)).current;
   const pulse = useRef(new Animated.Value(1)).current;
   const buttons = useRef(new Animated.Value(0)).current;
@@ -41,6 +46,8 @@ export const ReplayOverlay: React.FC<ReplayOverlayProps> = ({ frozen, onShare, o
 
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
+      {/* Under everything else, so the buttons keep their own taps */}
+      {!frozen && <Pressable style={StyleSheet.absoluteFill} onPress={onSkip} accessible={false} />}
       <Animated.View style={[styles.bar, styles.top, slide(-BAR_H)]} pointerEvents="none" />
       <Animated.View style={[styles.bar, styles.bottom, slide(BAR_H)]} pointerEvents="none" />
 
@@ -49,12 +56,18 @@ export const ReplayOverlay: React.FC<ReplayOverlayProps> = ({ frozen, onShare, o
         <Text style={styles.tagText}>{t('replay.tag')}</Text>
       </Animated.View>
 
-      {frozen && (
-        <Animated.View style={[styles.actions, { opacity: buttons }]} pointerEvents="box-none">
+      <View style={styles.actions} pointerEvents="box-none">
+        {/* SHARE keeps its place while hidden so BACK never moves when it appears */}
+        <Animated.View
+          style={{ opacity: buttons }}
+          pointerEvents={frozen ? 'auto' : 'none'}
+          accessibilityElementsHidden={!frozen}
+          importantForAccessibility={frozen ? 'auto' : 'no-hide-descendants'}
+        >
           <GameButton label={t('replay.share')} size="md" color={UI.sky} shade={UI.skyDark} onPress={onShare} style={styles.action} />
-          <GameButton label={t('replay.back')} size="md" color={UI.slate} shade={UI.slateDark} onPress={onBack} style={styles.action} />
         </Animated.View>
-      )}
+        <GameButton label={t('replay.back')} size="md" color={UI.slate} shade={UI.slateDark} onPress={onBack} style={styles.action} />
+      </View>
     </View>
   );
 };

@@ -103,6 +103,8 @@ interface GameCanvasProps {
 export interface GameCanvasApi {
   /** Plays the last seconds before the fall in slow motion; false when there is nothing to show */
   startReplay(): boolean;
+  /** Jumps a playing replay to its freeze frame (onReplayFrozen follows) */
+  skipToFreeze(): void;
   /** Stops the replay and puts back the exact post-game state */
   endReplay(): void;
   /** The current canvas as an image */
@@ -345,6 +347,15 @@ export const GameCanvas = forwardRef<GameCanvasApi, GameCanvasProps>(function Ga
           playback.value = { on: 1, clock: 0, idx: -1, freeze: freezeIndex(frames), frozenSent: 0, frames, saved };
         })();
         return true;
+      },
+      skipToFreeze: () => {
+        if (!replaying.current) return;
+        runOnUI(() => {
+          'worklet';
+          // The frame callback shows the freeze frame next and reports it frozen
+          const pb = playback.value;
+          if (pb.on === 1) pb.clock = Math.max(pb.clock, (pb.freeze + 0.5) / REPLAY.FPS);
+        })();
       },
       endReplay: () => {
         if (!replaying.current) return;

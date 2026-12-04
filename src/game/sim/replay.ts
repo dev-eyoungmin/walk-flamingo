@@ -15,15 +15,23 @@ export function createReplayBuffer(): ReplayBuffer {
   return { frames: [], head: 0, len: 0, nextAt: 0 };
 }
 
-/** Exact deep copy of every field (SimState is flat: numbers and number arrays). */
-function cloneSim(s: SimState): SimState {
+/**
+ * Exact deep copy of every field (SimState is flat: numbers and number arrays). `withTrace` false
+ * leaves the trace out entirely (it grows all run long, so copying it every recorded frame adds up).
+ */
+function cloneSim(s: SimState, withTrace: boolean): SimState {
   'worklet';
   const src = s as unknown as Record<string, unknown>;
   const out: Record<string, unknown> = {};
   const keys = Object.keys(src);
   for (let i = 0; i < keys.length; i++) {
-    const v = src[keys[i]];
-    out[keys[i]] = Array.isArray(v) ? v.slice() : v;
+    const key = keys[i];
+    if (!withTrace && key === 'trace') {
+      out[key] = [];
+      continue;
+    }
+    const v = src[key];
+    out[key] = Array.isArray(v) ? v.slice() : v;
   }
   return out as unknown as SimState;
 }
@@ -34,8 +42,7 @@ function cloneSim(s: SimState): SimState {
  */
 export function snapshotSim(s: SimState): SimState {
   'worklet';
-  const out = cloneSim(s);
-  out.trace = [];
+  const out = cloneSim(s, false);
   out.fxLen = 0;
   out.gameOverSent = 1;
   return out;
@@ -75,11 +82,11 @@ export function freezeIndex(frames: SimState[]): number {
 /** Starts a playback: an exact copy of the live state to restore later, and the frames to show. */
 export function beginPlayback(buf: ReplayBuffer, s: SimState): { saved: SimState; frames: SimState[] } {
   'worklet';
-  return { saved: cloneSim(s), frames: orderedFrames(buf) };
+  return { saved: cloneSim(s, true), frames: orderedFrames(buf) };
 }
 
 /** Ends a playback: the state to put back (the post-game state, so Continue still works). */
 export function endPlayback(saved: SimState): SimState {
   'worklet';
-  return cloneSim(saved);
+  return cloneSim(saved, true);
 }
