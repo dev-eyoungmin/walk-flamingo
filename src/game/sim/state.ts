@@ -16,6 +16,7 @@ import {
   FEVER,
   TUT_HOLD_LEFT,
   TUT_OFF,
+  WINTER,
 } from './constants';
 import type { SimConfig } from './terrain';
 
@@ -124,6 +125,9 @@ export interface SimState {
   evLastType: number;
   // Obstacle: [active, kind, worldX, worldY, screenVx, vy, rot, resolved(0 no/1 hit/2 dodged), side]
   obs: number[];
+  /** Lap 2+ double rock: this rock event sends a second rock, and whether it is out */
+  evDouble: number;
+  evSecond: number;
   chProgress: number;
   chNeed: number;
   chResultT: number;
@@ -192,6 +196,10 @@ export interface SimState {
   // Zones
   biome: number;
   scrollStart: number;
+  /** Completed laps of all zones (0-based) */
+  lap: number;
+  /** Wild zone tint, 0..1 (eases in on lap 2+) */
+  wild: number;
 
   // Run summary (missions and analytics)
   challengesDone: number;
@@ -222,6 +230,11 @@ export interface SimState {
 
   /** Coin rain: time until the next coin drops */
   rainT: number;
+
+  // Winter Fest: 1 when snowflake tokens spawn, tokens collected, distance of the next one
+  winter: number;
+  flakes: number;
+  nextFlakeAt: number;
 
   // Effects outbox drained by the frame callback: pairs of [code, value]
   fx: number[];
@@ -361,6 +374,8 @@ export function createSimState(
     evCount: 0,
     evLastType: EVT_NONE,
     obs,
+    evDouble: 0,
+    evSecond: 0,
     chProgress: 0,
     chNeed: 0,
     chResultT: 0,
@@ -417,6 +432,8 @@ export function createSimState(
 
     biome: 0,
     scrollStart: options?.scrollX ?? 0,
+    lap: 0,
+    wild: 0,
 
     challengesDone: 0,
     fallEvent: -1,
@@ -439,6 +456,10 @@ export function createSimState(
     playStart: 0,
 
     rainT: 0,
+
+    winter: options?.winter ? 1 : 0,
+    flakes: 0,
+    nextFlakeAt: WINTER.FIRST_M,
 
     fx,
     fxLen: 0,

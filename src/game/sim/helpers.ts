@@ -1,4 +1,4 @@
-import { ANIM, CHICKS, FEVER, FLOAT_TEXT } from './constants';
+import { ANIM, CHICKS, FEVER, FLOAT_TEXT, LAP } from './constants';
 import { FX_CHICK_LOST } from './fx';
 import type { SimState } from './state';
 import { STORK_HIT_CIRCLES } from './storkGeometry';
@@ -74,11 +74,16 @@ export function shake(s: SimState, duration: number, magnitude: number): void {
   }
 }
 
-/** Everything that multiplies earned points: combo, fever, and baby flamingos. */
+/** Everything that multiplies earned points: combo, fever, baby flamingos and the lap bonus. */
 export function scoreMult(s: SimState): number {
   'worklet';
   const fever = s.feverT > 0 ? FEVER.SCORE_MULT : 1;
-  return s.combo * fever * (1 + CHICKS.SCORE_BONUS * s.chicks * (s.trait === 3 ? 2 : 1));
+  return (
+    s.combo *
+    fever *
+    (1 + CHICKS.SCORE_BONUS * s.chicks * (s.trait === 3 ? 2 : 1)) *
+    (1 + Math.min(LAP.SCORE_BONUS_MAX, LAP.SCORE_BONUS * s.lap))
+  );
 }
 
 /** World position of a stork hit circle after tilt. Writes into out[0..1]. */

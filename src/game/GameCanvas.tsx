@@ -186,6 +186,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       over = {
         perfects: s.perfects,
         golds: s.golds,
+        flakes: s.flakes,
         rescued: s.rescued,
         stage: s.stage,
         stageWon: s.stageWon > 0,

@@ -5,6 +5,7 @@ import {
   BOOST,
   CHL_STORM,
   COIN,
+  COIN_KIND_FLAKE,
   DIFFICULTY,
   ENV_GUST,
   ENV_QUAKE,
@@ -16,6 +17,7 @@ import {
   EVT_OBSTACLE,
   FLOAT_TEXT,
   ITEMS,
+  LAP,
   LAYOUT,
   MAX_STEPS_PER_FRAME,
   MILESTONES_M,
@@ -50,11 +52,12 @@ import {
 } from './constants';
 import { avoidanceWindow, regionalForce, spawnGold, updateAdventure } from './adventure';
 import { gullForce, updateEvents, updateObstacle } from './events';
-import { pullCoins, updateBiome, updateChicks, updateFever, updateFlap, updateItems } from './features';
+import { pullCoins, updateBiome, updateChicks, updateFever, updateFlap, updateItems, updateLap } from './features';
 import {
   FX_COIN,
   FX_COMBO_UP,
   FX_FALL,
+  FX_FLAKE,
   FX_GAME_OVER,
   FX_MILESTONE,
   FX_NEAR_MISS,
@@ -69,6 +72,7 @@ import { HIT_CIRCLE_COUNT, STORK } from './storkGeometry';
 import { SimConfig, terrainOffsetAt, terrainSlopeAt } from './terrain';
 import { approach, clamp, lerp, pushFx, randCoin, randWind, smooth01 } from './util';
 import { RANK_THRESHOLDS_M } from '../../lib/ranks';
+import { spawnFlake } from './winter';
 
 // ─── Difficulty curves (exported for tests and tuning) ─────────────────────────
 
@@ -168,21 +172,29 @@ function updateCoins(s: SimState, cfg: SimConfig, dt: number, canSpawn: boolean)
       const rr = r + coinR;
       if (dx * dx + dy * dy < rr * rr) {
         const value = Math.round(slots[b + 3] * scoreMult(s) * (s.trait === 1 ? 1.35 : 1));
+        const kind = slots[b + 5];
         slots[b] = 0;
         slots[b + 4] = COIN.COLLECT_ANIM;
-        s.coins += slots[b + 5] === 2 ? 5 : 1;
-        if (slots[b + 5] === 2) s.golds++;
+        s.coins += kind === 2 ? 5 : 1;
+        if (kind === 2) s.golds++;
         s.score += value;
-        s.coinChain = s.t - s.lastCoinAt <= COIN.CHAIN_WINDOW ? s.coinChain + 1 : 1;
-        s.lastCoinAt = s.t;
-        if (s.coinChain % COIN.CHAIN_BONUS_EVERY === 0) {
-          s.coins += COIN.CHAIN_BONUS;
-          addText(s, wx - s.scrollX, wy - s.camY - 10 * U, s.coinChain, TEXT_KIND_CHAIN);
-        } else {
+        if (kind === COIN_KIND_FLAKE) {
+          // Snowflakes count toward Winter Fest and stay out of coin chains
+          s.flakes++;
           addText(s, wx - s.scrollX, wy - s.camY, value, TEXT_KIND_COIN);
+          pushFx(s, FX_FLAKE, s.flakes);
+        } else {
+          s.coinChain = s.t - s.lastCoinAt <= COIN.CHAIN_WINDOW ? s.coinChain + 1 : 1;
+          s.lastCoinAt = s.t;
+          if (s.coinChain % COIN.CHAIN_BONUS_EVERY === 0) {
+            s.coins += COIN.CHAIN_BONUS;
+            addText(s, wx - s.scrollX, wy - s.camY - 10 * U, s.coinChain, TEXT_KIND_CHAIN);
+          } else {
+            addText(s, wx - s.scrollX, wy - s.camY, value, TEXT_KIND_COIN);
+          }
+          // The value is the chain length: each coin in a chain sounds a step higher
+          pushFx(s, FX_COIN, s.coinChain);
         }
-        // The value is the chain length: each coin in a chain sounds a step higher
-        pushFx(s, FX_COIN, s.coinChain);
         emote(s, ANIM.HAPPY_SHORT);
         break;
       }
@@ -617,9 +629,12 @@ export function stepSim(s: SimState, cfg: SimConfig, dt: number): void {
 
     const obstacleBusy = s.evType === EVT_OBSTACLE && s.evStage !== STAGE_IDLE;
     spawnGold(s, cfg, !obstacleBusy && !tutorial && !inGrace);
+    spawnFlake(s, cfg, !obstacleBusy && !tutorial && !inGrace);
     updateCoins(s, cfg, dt, !obstacleBusy && !tutorial);
     updateItems(s, cfg, dt, !obstacleBusy && !tutorial);
     updateBiome(s);
+    updateLap(s);
+    s.wild += ((s.lap >= 1 ? 1 : 0) - s.wild) * approach(dt, LAP.WILD_FADE);
     updateEvents(s, cfg, dt, effD, inGrace);
     updateEnvironment(s, dt);
     updateProgression(s);

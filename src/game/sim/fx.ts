@@ -34,3 +34,5 @@ export const FX_COIN_RAIN = 32;
 export const FX_PERFECT = 33;
 export const FX_RESCUE = 34;
 export const FX_STAGE_CLEAR = 35;
+export const FX_LAP = 36;
+export const FX_FLAKE = 37;

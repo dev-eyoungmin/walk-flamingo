@@ -9,13 +9,15 @@ import {
   ITEM_FEATHER,
   ITEM_MAGNET,
   ITEMS,
+  LAP,
   POPUP_BIOME,
   POPUP_CHICK,
   POPUP_FEVER,
   POPUP_ITEM,
+  POPUP_LAP,
   SCORE,
 } from './constants';
-import { FX_BIOME, FX_CHICK_JOIN, FX_FEVER_END, FX_FEVER_START, FX_FLAP, FX_ITEM } from './fx';
+import { FX_BIOME, FX_CHICK_JOIN, FX_FEVER_END, FX_FEVER_START, FX_FLAP, FX_ITEM, FX_LAP } from './fx';
 import { emote, partWorld, shake } from './helpers';
 import { awardPerfect } from './adventure';
 import type { SimState } from './state';
@@ -138,7 +140,8 @@ export function pullCoins(s: SimState, cfg: SimConfig, dt: number): void {
   const step = ITEMS.MAGNET_PULL_U * U * dt;
   for (let c = 0; c < COIN.MAX; c++) {
     const b = c * COIN.SLOT;
-    if (slots[b] < 0.5 || slots[b + 5] === 2) continue;
+    // Gold coins and snowflakes are never pulled
+    if (slots[b] < 0.5 || slots[b + 5] >= 2) continue;
     const dx = tx - slots[b + 1];
     if (dx < -ITEMS.MAGNET_RANGE_U * U || dx > 6 * U) continue;
     const dy = ty - slots[b + 2];
@@ -219,5 +222,19 @@ export function updateBiome(s: SimState): void {
     s.popT = ANIM.POPUP;
     emote(s, ANIM.HAPPY, ANIM.CHEER * 0.6);
     pushFx(s, FX_BIOME, b);
+  }
+}
+
+/** Every LAP.LENGTH_M the zones repeat in their wild variant: lap popup, sound and a cheer. */
+export function updateLap(s: SimState): void {
+  'worklet';
+  const lap = Math.floor(Math.max(0, s.meters) / LAP.LENGTH_M);
+  if (lap > s.lap) {
+    s.lap = lap;
+    s.popKind = POPUP_LAP;
+    s.popValue = lap + 1;
+    s.popT = ANIM.POPUP;
+    emote(s, ANIM.HAPPY_LONG, ANIM.CHEER);
+    pushFx(s, FX_LAP, lap + 1);
   }
 }

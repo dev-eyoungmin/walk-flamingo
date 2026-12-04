@@ -12,6 +12,7 @@ import {
   EVT_NONE,
   EVT_OBSTACLE,
   EVT_SPEED,
+  LAP,
   MODE_PLAYING,
   OBS_BRANCH,
   OBS_ROCK,
@@ -60,6 +61,8 @@ function pickEvent(s: SimState, effT: number): void {
   'worklet';
   let type = EVT_OBSTACLE;
   let sub = OBS_ROCK;
+  s.evDouble = 0;
+  s.evSecond = 0;
   // A scripted opening shows the game's range in the first 20 m: a hit to brace for, a coin
   // shower, a gust, then a branch — after that events are random
   if (s.evCount === 0) {
@@ -111,6 +114,10 @@ function pickEvent(s: SimState, effT: number): void {
   s.evType = type;
   s.evSub = sub;
   s.evDir = randEvent(s) < 0.5 ? -1 : 1;
+  // Lap 2+ only, so the first lap keeps its exact random sequence
+  if (s.lap >= 1 && type === EVT_OBSTACLE && sub === OBS_ROCK) {
+    s.evDouble = randEvent(s) < LAP.DOUBLE_ROCK_CHANCE ? 1 : 0;
+  }
   let warn: number = EVENTS.WARN_OBSTACLE;
   if (type === EVT_ENVIRONMENT) warn = EVENTS.WARN_ENVIRONMENT;
   else if (type === EVT_CHALLENGE) warn = EVENTS.WARN_CHALLENGE;
@@ -164,11 +171,11 @@ function activateEvent(s: SimState, cfg: SimConfig, effT: number): void {
       pushFx(s, FX_GUST, s.evDir);
     } else if (s.evSub === ENV_GUST) {
       s.evTimer = EVENTS.GUST_DURATION;
-      s.gustForce = lerp(EVENTS.GUST_FORCE_START, EVENTS.GUST_FORCE_END, late);
+      s.gustForce = lerp(EVENTS.GUST_FORCE_START, EVENTS.GUST_FORCE_END, late) * (s.lap >= 1 ? LAP.ENV_MULT : 1);
       pushFx(s, FX_GUST, s.evDir);
     } else if (s.evSub === ENV_QUAKE) {
       s.evTimer = EVENTS.QUAKE_DURATION;
-      s.quakeAmp = lerp(EVENTS.QUAKE_AMP_START, EVENTS.QUAKE_AMP_END, late);
+      s.quakeAmp = lerp(EVENTS.QUAKE_AMP_START, EVENTS.QUAKE_AMP_END, late) * (s.lap >= 1 ? LAP.ENV_MULT : 1);
       pushFx(s, FX_QUAKE, 0);
     } else {
       s.evTimer = EVENTS.ICE_DURATION;
@@ -231,10 +238,11 @@ function finishEvent(s: SimState, cfg: SimConfig, effT: number): void {
   s.evType = EVT_NONE;
   s.evTimer = 0;
   // The scripted opening follows on quickly so the first 20 m are busy
-  const gap =
+  let gap =
     s.evCount < EVENTS.OPENING_EVENTS
       ? EVENTS.OPENING_GAP
       : lerp(EVENTS.GAP_START, EVENTS.GAP_END, smooth01(effT / 150)) + randEvent(s) * EVENTS.GAP_RANDOM;
+  if (s.lap >= 1) gap *= LAP.GAP_MULT;
   s.evNextAt = Math.max(s.restUntil + 0.4, s.t + gap);
 }
 
@@ -488,7 +496,16 @@ export function updateEvents(s: SimState, cfg: SimConfig, dt: number, effT: numb
 
   // Active
   if (s.evType === EVT_OBSTACLE) {
-    if (s.obs[0] < 0.5 || s.evTimer <= 0) finishEvent(s, cfg, effT);
+    if (s.obs[0] < 0.5 || s.evTimer <= 0) {
+      if (s.evDouble && !s.evSecond) {
+        // Double rock: the second one comes from the other side within the same event
+        s.evSecond = 1;
+        s.evDir = -s.evDir;
+        activateEvent(s, cfg, effT);
+      } else {
+        finishEvent(s, cfg, effT);
+      }
+    }
     return;
   }
 

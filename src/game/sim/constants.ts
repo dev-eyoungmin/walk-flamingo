@@ -142,6 +142,20 @@ export const COIN = {
   CHAIN_BONUS: 2,
 } as const;
 
+/** Coin slot kind (`slots[b + 5]`): 0 normal, 1 big, 2 gold, 3 Winter Fest snowflake */
+export const COIN_KIND_FLAKE = 3;
+
+// ─── Winter Fest snowflake tokens ───────────────────────────────────────────
+export const WINTER = {
+  FIRST_M: 12,
+  /** Meters between snowflakes: GAP_M + random * GAP_RANGE_M */
+  GAP_M: 30,
+  GAP_RANGE_M: 8,
+  POINTS: 30,
+  /** Height above the ground, stork units */
+  HEIGHT_U: 15,
+} as const;
+
 // ─── Floating texts ─────────────────────────────────────────────────────────
 export const TEXT_KIND_COIN = 0;
 export const TEXT_KIND_BONUS = 1;
@@ -297,6 +311,22 @@ export const BIOMES = {
   SNOW_SPEED_MULT: 0.92,
 } as const;
 
+// ─── Laps (one lap = every zone once) ───────────────────────────────────────
+export const LAP = {
+  LENGTH_M: 440,
+  /** Score multiplier bonus per lap, capped */
+  SCORE_BONUS: 0.1,
+  SCORE_BONUS_MAX: 0.3,
+  /** Lap 2+: share of rock events that send a second rock from the other side */
+  DOUBLE_ROCK_CHANCE: 0.5,
+  /** Lap 2+: gust force and quake amplitude multiplier */
+  ENV_MULT: 1.15,
+  /** Lap 2+: gap between events multiplier */
+  GAP_MULT: 0.9,
+  /** Time constant of the wild zone tint crossfade, seconds */
+  WILD_FADE: 2,
+} as const;
+
 // ─── Fever ──────────────────────────────────────────────────────────────────
 export const FEVER = {
   /** Seconds at max combo needed to start fever */
@@ -404,6 +434,7 @@ export const POPUP_FEVER = 5;
 export const POPUP_ITEM = 6;
 export const POPUP_CHICK = 7;
 export const POPUP_BEST = 8;
+export const POPUP_LAP = 9;
 
 // ─── Personal best marker ───────────────────────────────────────────────────
 export const BEST = {
