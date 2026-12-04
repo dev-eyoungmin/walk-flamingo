@@ -1,2 +1,3 @@
 CFBundleDisplayName = "Wobby";
 CFBundleName = "Wobby";
+NSPhotoLibraryAddUsageDescription = "Wobby จะบันทึกภาพรีเพลย์ลงในคลังรูปภาพเมื่อคุณเลือก “บันทึกภาพ”";

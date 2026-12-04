@@ -1,2 +1,3 @@
 CFBundleDisplayName = "Wobby";
 CFBundleName = "Wobby";
+NSPhotoLibraryAddUsageDescription = "Wobby lưu ảnh phát lại vào thư viện ảnh của bạn khi bạn chọn Lưu hình ảnh.";

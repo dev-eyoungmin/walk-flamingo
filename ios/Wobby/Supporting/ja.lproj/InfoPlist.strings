@@ -1,2 +1,3 @@
 CFBundleDisplayName = "Wobby";
 CFBundleName = "Wobby";
+NSPhotoLibraryAddUsageDescription = "「画像を保存」を選ぶと、Wobbyがリプレイ画像を写真ライブラリに保存します。";

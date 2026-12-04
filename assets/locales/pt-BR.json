@@ -1,6 +1,7 @@
 {
   "ios": {
     "CFBundleDisplayName": "Wobby",
-    "CFBundleName": "Wobby"
+    "CFBundleName": "Wobby",
+    "NSPhotoLibraryAddUsageDescription": "O Wobby salva a imagem do seu replay na sua fototeca quando você escolhe Salvar Imagem."
   }
 }

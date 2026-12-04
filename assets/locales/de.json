@@ -1,6 +1,7 @@
 {
   "ios": {
     "CFBundleDisplayName": "Wobby",
-    "CFBundleName": "Wobby"
+    "CFBundleName": "Wobby",
+    "NSPhotoLibraryAddUsageDescription": "Wobby sichert dein Replay-Bild in deiner Fotomediathek, wenn du „Bild sichern“ wählst."
   }
 }

@@ -1,6 +1,7 @@
 {
   "ios": {
     "CFBundleDisplayName": "Wobby",
-    "CFBundleName": "Wobby"
+    "CFBundleName": "Wobby",
+    "NSPhotoLibraryAddUsageDescription": "當你選擇「儲存影像」時，Wobby 會將重播圖片儲存到你的照片圖庫。"
   }
 }

@@ -1,6 +1,7 @@
 {
   "ios": {
     "CFBundleDisplayName": "Wobby",
-    "CFBundleName": "Wobby"
+    "CFBundleName": "Wobby",
+    "NSPhotoLibraryAddUsageDescription": "Wobby сохраняет картинку повтора в твою медиатеку, когда ты выбираешь «Сохранить изображение»."
   }
 }

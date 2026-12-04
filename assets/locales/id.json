@@ -1,6 +1,7 @@
 {
   "ios": {
     "CFBundleDisplayName": "Wobby",
-    "CFBundleName": "Wobby"
+    "CFBundleName": "Wobby",
+    "NSPhotoLibraryAddUsageDescription": "Wobby menyimpan gambar replay ke perpustakaan foto saat kamu memilih Simpan Gambar."
   }
 }

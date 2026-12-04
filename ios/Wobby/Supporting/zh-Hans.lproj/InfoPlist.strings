@@ -1,2 +1,3 @@
 CFBundleDisplayName = "Wobby";
 CFBundleName = "Wobby";
+NSPhotoLibraryAddUsageDescription = "当你选择“存储图像”时，Wobby 会将回放图片存储到你的照片图库。";

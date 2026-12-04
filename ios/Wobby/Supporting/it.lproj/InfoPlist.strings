@@ -1,2 +1,3 @@
 CFBundleDisplayName = "Wobby";
 CFBundleName = "Wobby";
+NSPhotoLibraryAddUsageDescription = "Wobby salva l’immagine del replay nella tua libreria foto quando scegli Salva immagine.";

@@ -1,6 +1,7 @@
 {
   "ios": {
     "CFBundleDisplayName": "Wobby",
-    "CFBundleName": "Wobby"
+    "CFBundleName": "Wobby",
+    "NSPhotoLibraryAddUsageDescription": "Wobby จะบันทึกภาพรีเพลย์ลงในคลังรูปภาพเมื่อคุณเลือก “บันทึกภาพ”"
   }
 }

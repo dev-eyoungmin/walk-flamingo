@@ -1,2 +1,3 @@
 CFBundleDisplayName = "Wobby";
 CFBundleName = "Wobby";
+NSPhotoLibraryAddUsageDescription = "Wobby guarda la imagen de tu repetición en tu fototeca cuando eliges Guardar imagen.";
