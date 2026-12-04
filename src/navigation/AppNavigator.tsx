@@ -34,6 +34,7 @@ import { anyUpgradeAffordable, runParamsFor } from '../lib/upgrades';
 import { ROOKIE } from '../game/sim/constants';
 import { getRank } from '../lib/ranks';
 import { rentableSkins, SKIN_PRICES } from '../lib/skins';
+import { accessoriesFromSkins, AccessoryId, resolveAccessory, WornAccessory } from '../lib/accessories';
 import { REVIEW_URL, STORE_URL } from '../lib/storeLinks';
 import { formatNum, t } from '../i18n';
 import { REMOVE_ADS_ID } from '../lib/shop';
@@ -118,6 +119,7 @@ export const AppNavigator: React.FC = () => {
     progress,
     recordRun,
     buySkin,
+    buyAccessory,
     buyUpgrade,
     consumeBalloon,
     claimDailyGift,
@@ -128,7 +130,17 @@ export const AppNavigator: React.FC = () => {
     refreshDay,
     loaded: progressLoaded,
   } = useProgress();
-  const { activeSkin, selectSkin, loaded: skinLoaded } = useSkin(progress.ownedSkins);
+  const { activeSkin, selectSkin, worn, setWorn, loaded: skinLoaded } = useSkin(progress.ownedSkins);
+  // Signature accessories of skins bought or earned this session count as owned right away
+  // (the save only folds them into ownedAccessories when it is next loaded)
+  const ownedAccessories = useMemo(
+    () => [...new Set([...progress.ownedAccessories, ...accessoriesFromSkins(progress.ownedSkins)])],
+    [progress.ownedAccessories, progress.ownedSkins],
+  );
+  const effectiveSkin = useMemo(
+    () => ({ ...activeSkin, accessory: resolveAccessory(worn, activeSkin, ownedAccessories) ?? undefined }),
+    [activeSkin, worn, ownedAccessories],
+  );
   const { play: playSfx } = useSfx();
   const handleFx = useGameFeedback(playSfx, setMusicRate);
   const { queueReview } = useReviewPrompt(screen === 'gameover');
@@ -357,15 +369,27 @@ export const AppNavigator: React.FC = () => {
 
   const handleBuySkin = useCallback(
     (skinId: string) => {
-      if (buySkin(skinId, SKIN_PRICES[skinId] ?? 0)) selectSkin(skinId, true);
+      // Achievement and event skins have no price and are never for sale
+      const price = SKIN_PRICES[skinId];
+      if (price !== undefined && buySkin(skinId, price)) selectSkin(skinId, true);
     },
     [buySkin, selectSkin],
   );
+
+  const handleBuyAccessory = useCallback(
+    (id: AccessoryId) => {
+      if (buyAccessory(id)) setWorn(id);
+    },
+    [buyAccessory, setWorn],
+  );
+
+  const handleWearAccessory = useCallback((w: WornAccessory) => setWorn(w), [setWorn]);
 
   const handleEquipSkin = useCallback((skinId: string) => selectSkin(skinId, true), [selectSkin]);
 
   const handleRentSkin = useCallback(
     (skinId: string) => {
+      if (SKIN_PRICES[skinId] === undefined) return;
       showRewarded(() => {
         noteAdWatched();
         selectSkin(skinId);
@@ -490,7 +514,7 @@ export const AppNavigator: React.FC = () => {
         resumeId={resumeId}
         boost={run.boost}
         bestScore={runBestScore}
-        skin={activeSkin}
+        skin={effectiveSkin}
         courseSeed={run.courseSeed}
         ghostTrace={run.courseSeed === null ? undefined : ghost?.trace}
         flapButton={run.flapButton}
@@ -561,6 +585,10 @@ export const AppNavigator: React.FC = () => {
           onBuy={handleBuySkin}
           onEquip={handleEquipSkin}
           onRent={handleRentSkin}
+          worn={worn}
+          ownedAccessories={ownedAccessories}
+          onBuyAccessory={handleBuyAccessory}
+          onWearAccessory={handleWearAccessory}
           onOpenShop={openShop}
           onClose={() => setShowSkins(false)}
         />

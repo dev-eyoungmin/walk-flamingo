@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Circle, Group, Path, RoundedRect, Skia, SkPath, usePathValue } from '@shopify/react-native-skia';
+import { Circle, Group, Oval, Path, RoundedRect, Skia, SkPath, usePathValue } from '@shopify/react-native-skia';
 import type { SkinAccessory } from '../../lib/skins';
 import type { StorkPose } from './StorkRenderer';
 
@@ -27,6 +27,10 @@ function scaled(U: number, cmds: (string | number)[]): SkPath {
   return p;
 }
 
+/** Head center in U (STORK.HEAD_X / HEAD_Y): the anchor for hats that wrap the head */
+const HEAD_X = 4.3;
+const HEAD_Y = -15.8;
+
 /**
  * Skin accessories. Drawn inside the stork's neck/head group, so coordinates are hip-relative
  * and they follow the head's motion automatically.
@@ -44,6 +48,31 @@ export const StorkAccessory: React.FC<Props> = ({ type, U, pose }) => {
         'M', 0, 0, 'C', -0.8, -1.5, -2.4, -1.3, -2.3, 0, 'C', -2.4, 1.3, -0.8, 1.5, 0, 0, 'Z',
         'M', 0, 0, 'C', 0.8, -1.5, 2.4, -1.3, 2.3, 0, 'C', 2.4, 1.3, 0.8, 1.5, 0, 0, 'Z',
       ]),
+      // Hats below are head-centered (head radius 3.2) and tilted back by their group
+      santaCone: scaled(U, [
+        'M', 2.6, -2.3,
+        'C', 2.4, -4.6, 1.6, -6.6, 0.0, -6.9,
+        'C', -1.6, -7.1, -2.9, -6.3, -3.5, -5.4,
+        'C', -2.6, -5.5, -1.9, -5.0, -2.0, -4.2,
+        'C', -2.1, -3.4, -2.5, -2.8, -2.6, -2.3,
+        'Z',
+      ]),
+      beanieDome: scaled(U, ['M', -2.9, -2.2, 'C', -2.9, -5.7, 2.9, -5.7, 2.9, -2.2, 'Z']),
+      beanieStripe: scaled(U, ['M', -2.6, -3.3, 'Q', 0, -4.0, 2.6, -3.3]),
+      beanieRibs: scaled(U, [
+        'M', -2.2, -2.6, 'L', -2.2, -1.9,
+        'M', -1.1, -2.6, 'L', -1.1, -1.9,
+        'M', 0, -2.6, 'L', 0, -1.9,
+        'M', 1.1, -2.6, 'L', 1.1, -1.9,
+        'M', 2.2, -2.6, 'L', 2.2, -1.9,
+      ]),
+      topCrown: scaled(U, ['M', -1.8, -2.8, 'L', -2.0, -6.6, 'Q', 0, -6.9, 2.0, -6.6, 'L', 1.8, -2.8, 'Z']),
+      topBand: scaled(U, ['M', -1.85, -3.0, 'L', -1.9, -3.9, 'L', 1.9, -3.9, 'L', 1.85, -3.0, 'Z']),
+      topShine: scaled(U, ['M', -1.2, -4.3, 'L', -1.35, -6.1]),
+      partyCone: scaled(U, ['M', -2.0, -2.6, 'Q', 0, -2.0, 2.0, -2.6, 'L', 0.3, -8.2, 'Z']),
+      partyStripes: scaled(U, ['M', -3, -3.4, 'L', 3, -4.2, 'M', -3, -5.0, 'L', 3, -5.8, 'M', -3, -6.6, 'L', 3, -7.4]),
+      // Headphones (hip-relative): the band rises from the near cup over the top of the head
+      phoneBand: scaled(U, ['M', 2.9, -15.6, 'C', 2.4, -17.6, 2.6, -19.1, 3.5, -19.6, 'Q', 4.1, -19.9, 4.8, -19.7]),
     };
   }, [U]);
 
@@ -150,17 +179,94 @@ export const StorkAccessory: React.FC<Props> = ({ type, U, pose }) => {
     );
   }
 
-  // Scarf: band wraps the lower neck, two tails flutter behind
-  return (
-    <Group>
-      <Path path={scarfTails} color="#E84A5F" />
-      <Path path={scarfTails} color={OUTLINE} style="stroke" strokeWidth={ow} strokeJoin="round" />
-      <Group transform={[{ translateX: 3.9 * U }, { translateY: -8.0 * U }, { rotate: 0.4 }]}>
-        <RoundedRect x={-1.9 * U} y={-0.8 * U} width={3.8 * U} height={1.6 * U} r={0.7 * U} color="#E84A5F" />
-        <RoundedRect x={-1.0 * U} y={-0.8 * U} width={0.5 * U} height={1.6 * U} r={0.1 * U} color="#FFFFFF" />
-        <RoundedRect x={0.5 * U} y={-0.8 * U} width={0.5 * U} height={1.6 * U} r={0.1 * U} color="#FFFFFF" />
-        <RoundedRect x={-1.9 * U} y={-0.8 * U} width={3.8 * U} height={1.6 * U} r={0.7 * U} color={OUTLINE} style="stroke" strokeWidth={ow} />
+  if (type === 'santa') {
+    // Red cone with a white brim; the tip and pompom droop back over the tuft
+    return (
+      <Group transform={[{ translateX: HEAD_X * U }, { translateY: HEAD_Y * U }, { rotate: -0.35 }]}>
+        <Path path={art.santaCone} color="#E53945" />
+        <Path path={art.santaCone} color={OUTLINE} style="stroke" strokeWidth={ow} strokeJoin="round" />
+        <RoundedRect x={-3.0 * U} y={-2.9 * U} width={6.0 * U} height={1.2 * U} r={0.6 * U} color="#FFFFFF" />
+        <RoundedRect x={-3.0 * U} y={-2.9 * U} width={6.0 * U} height={1.2 * U} r={0.6 * U} color={OUTLINE} style="stroke" strokeWidth={ow} />
+        <Circle cx={-3.5 * U} cy={-5.4 * U} r={0.75 * U} color="#FFFFFF" />
+        <Circle cx={-3.5 * U} cy={-5.4 * U} r={0.75 * U} color={OUTLINE} style="stroke" strokeWidth={ow * 0.8} />
       </Group>
-    </Group>
-  );
+    );
+  }
+
+  if (type === 'beanie') {
+    // Knit dome with a light stripe, a ribbed band and a pom on top
+    return (
+      <Group transform={[{ translateX: HEAD_X * U }, { translateY: HEAD_Y * U }, { rotate: -0.3 }]}>
+        <Circle cx={0} cy={-4.9 * U} r={0.9 * U} color="#FFF4E0" />
+        <Circle cx={0} cy={-4.9 * U} r={0.9 * U} color={OUTLINE} style="stroke" strokeWidth={ow * 0.8} />
+        <Path path={art.beanieDome} color="#4DB6E8" />
+        <Path path={art.beanieStripe} color="#FFF4E0" style="stroke" strokeWidth={U * 0.55} strokeCap="round" />
+        <Path path={art.beanieDome} color={OUTLINE} style="stroke" strokeWidth={ow} strokeJoin="round" />
+        <RoundedRect x={-3.1 * U} y={-2.8 * U} width={6.2 * U} height={1.1 * U} r={0.5 * U} color="#2F8FC4" />
+        <Path path={art.beanieRibs} color={OUTLINE} style="stroke" strokeWidth={ow * 0.6} strokeCap="round" opacity={0.35} />
+        <RoundedRect x={-3.1 * U} y={-2.8 * U} width={6.2 * U} height={1.1 * U} r={0.5 * U} color={OUTLINE} style="stroke" strokeWidth={ow} />
+      </Group>
+    );
+  }
+
+  if (type === 'headphones') {
+    // Outlined band over the head, one cup over the cheek/ear area behind the eye
+    return (
+      <Group>
+        <Path path={art.phoneBand} color={OUTLINE} style="stroke" strokeWidth={U * 1.0} strokeCap="round" />
+        <Path path={art.phoneBand} color="#4A5068" style="stroke" strokeWidth={U * 0.45} strokeCap="round" />
+        <Oval x={1.85 * U} y={-16.05 * U} width={2.1 * U} height={2.7 * U} color="#4A5068" />
+        <Oval x={1.85 * U} y={-16.05 * U} width={2.1 * U} height={2.7 * U} color={OUTLINE} style="stroke" strokeWidth={ow} />
+        <Circle cx={2.9 * U} cy={-14.7 * U} r={0.55 * U} color="#5EE6C9" />
+        <Circle cx={2.9 * U} cy={-14.7 * U} r={0.55 * U} color={OUTLINE} style="stroke" strokeWidth={ow * 0.6} />
+      </Group>
+    );
+  }
+
+  if (type === 'tophat') {
+    // Black hat with a red band, perched and tilted back
+    return (
+      <Group transform={[{ translateX: HEAD_X * U }, { translateY: HEAD_Y * U }, { rotate: -0.3 }]}>
+        <Path path={art.topCrown} color="#24202C" />
+        <Path path={art.topBand} color="#E0344F" />
+        <Path path={art.topShine} color="rgba(255,255,255,0.28)" style="stroke" strokeWidth={U * 0.35} strokeCap="round" />
+        <Path path={art.topCrown} color={OUTLINE} style="stroke" strokeWidth={ow} strokeJoin="round" />
+        <RoundedRect x={-2.9 * U} y={-3.1 * U} width={5.8 * U} height={0.75 * U} r={0.35 * U} color="#24202C" />
+        <RoundedRect x={-2.9 * U} y={-3.1 * U} width={5.8 * U} height={0.75 * U} r={0.35 * U} color={OUTLINE} style="stroke" strokeWidth={ow} />
+      </Group>
+    );
+  }
+
+  if (type === 'partyhat') {
+    // Striped cone with a pom on the tip
+    return (
+      <Group transform={[{ translateX: HEAD_X * U }, { translateY: HEAD_Y * U }, { rotate: -0.2 }]}>
+        <Path path={art.partyCone} color="#FFC93C" />
+        <Group clip={art.partyCone}>
+          <Path path={art.partyStripes} color="#9B6BFF" style="stroke" strokeWidth={U * 0.7} />
+        </Group>
+        <Path path={art.partyCone} color={OUTLINE} style="stroke" strokeWidth={ow} strokeJoin="round" />
+        <Circle cx={0.3 * U} cy={-8.2 * U} r={0.8 * U} color="#FF6F9C" />
+        <Circle cx={0.3 * U} cy={-8.2 * U} r={0.8 * U} color={OUTLINE} style="stroke" strokeWidth={ow * 0.8} />
+      </Group>
+    );
+  }
+
+  if (type === 'scarf') {
+    // Band wraps the lower neck, two tails flutter behind
+    return (
+      <Group>
+        <Path path={scarfTails} color="#E84A5F" />
+        <Path path={scarfTails} color={OUTLINE} style="stroke" strokeWidth={ow} strokeJoin="round" />
+        <Group transform={[{ translateX: 3.9 * U }, { translateY: -8.0 * U }, { rotate: 0.4 }]}>
+          <RoundedRect x={-1.9 * U} y={-0.8 * U} width={3.8 * U} height={1.6 * U} r={0.7 * U} color="#E84A5F" />
+          <RoundedRect x={-1.0 * U} y={-0.8 * U} width={0.5 * U} height={1.6 * U} r={0.1 * U} color="#FFFFFF" />
+          <RoundedRect x={0.5 * U} y={-0.8 * U} width={0.5 * U} height={1.6 * U} r={0.1 * U} color="#FFFFFF" />
+          <RoundedRect x={-1.9 * U} y={-0.8 * U} width={3.8 * U} height={1.6 * U} r={0.7 * U} color={OUTLINE} style="stroke" strokeWidth={ow} />
+        </Group>
+      </Group>
+    );
+  }
+
+  return null;
 };

@@ -1,4 +1,4 @@
-import { accessoriesFromSkins, resolveAccessory, skinsWithAccessory } from './accessories';
+import { accessoriesFromSkins, parseWorn, resolveAccessory, skinsWithAccessory } from './accessories';
 import { SKINS } from './skins';
 
 const skin = (id: string) => SKINS.find((s) => s.id === id)!;
@@ -18,5 +18,14 @@ describe('accessories', () => {
 
   it('lists skins that come with an accessory', () => {
     expect(skinsWithAccessory('shades')).toEqual(['midnight', 'neon']);
+  });
+
+  it('validates the stored worn choice', () => {
+    expect(parseWorn('none')).toBe('none');
+    expect(parseWorn('signature')).toBe('signature');
+    expect(parseWorn('tophat')).toBe('tophat');
+    expect(parseWorn('jetpack')).toBe('signature');
+    expect(parseWorn(null)).toBe('signature');
+    expect(parseWorn(42)).toBe('signature');
   });
 });

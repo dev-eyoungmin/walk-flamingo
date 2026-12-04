@@ -1,20 +1,32 @@
 import { useState, useEffect, useCallback } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DEFAULT_SKIN, loadActiveSkin, unlockSkin, SkinPalette } from '../lib/skins';
+import { parseWorn, WornAccessory } from '../lib/accessories';
+
+const WORN_KEY = '@wobby_worn_accessory';
 
 interface UseSkinResult {
   activeSkin: SkinPalette;
   /** Wear a skin; `permanent` for owned skins, otherwise a 24h rental */
   selectSkin: (skinId: string, permanent?: boolean) => Promise<void>;
+  /** Accessory choice applied to every skin */
+  worn: WornAccessory;
+  setWorn: (w: WornAccessory) => Promise<void>;
   loaded: boolean;
 }
 
 export function useSkin(ownedSkins?: string[]): UseSkinResult {
   const [activeSkin, setActiveSkin] = useState<SkinPalette>(DEFAULT_SKIN);
+  const [worn, setWornState] = useState<WornAccessory>('signature');
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    loadActiveSkin().then((skin) => {
+    const wornLoad = AsyncStorage.getItem(WORN_KEY)
+      .then(parseWorn)
+      .catch(() => 'signature' as const);
+    Promise.all([loadActiveSkin(), wornLoad]).then(([skin, w]) => {
       setActiveSkin(skin);
+      setWornState(w);
       setLoaded(true);
     });
   }, []);
@@ -31,5 +43,10 @@ export function useSkin(ownedSkins?: string[]): UseSkinResult {
     setActiveSkin(skin);
   }, []);
 
-  return { activeSkin, selectSkin, loaded };
+  const setWorn = useCallback(async (w: WornAccessory): Promise<void> => {
+    setWornState(w);
+    await AsyncStorage.setItem(WORN_KEY, w).catch(() => undefined);
+  }, []);
+
+  return { activeSkin, selectSkin, worn, setWorn, loaded };
 }

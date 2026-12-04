@@ -56,3 +56,10 @@ export function resolveAccessory(worn: WornAccessory, skin: SkinPalette, owned: 
 export function skinsWithAccessory(id: AccessoryId): string[] {
   return SKINS.filter((s) => s.accessory === id).map((s) => s.id);
 }
+
+/** Validates a stored worn choice; anything unknown falls back to the skin's signature. */
+export function parseWorn(raw: unknown): WornAccessory {
+  if (raw === 'signature' || raw === 'none') return raw;
+  const def = ACCESSORIES.find((a) => a.id === raw);
+  return def ? def.id : 'signature';
+}
