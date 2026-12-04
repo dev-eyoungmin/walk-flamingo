@@ -204,10 +204,10 @@ export const GroundRenderer: React.FC<Props> = React.memo(({ sim, cfg }) => {
   });
 
   const rain = useDerivedValue(() => (sim.value.weather === WEATHER_RAIN ? sim.value.weatherAmt : 0));
-  const colors0 = useDerivedValue(() => biomeColors(0, sim.value.dayT, rain.value));
-  const colors1 = useDerivedValue(() => biomeColors(1, sim.value.dayT, rain.value));
-  const colors2 = useDerivedValue(() => biomeColors(2, sim.value.dayT, rain.value));
-  const colors3 = useDerivedValue(() => biomeColors(3, sim.value.dayT, rain.value));
+  const colors0 = useDerivedValue(() => biomeColors(0, sim.value.dayT, rain.value, sim.value.wild));
+  const colors1 = useDerivedValue(() => biomeColors(1, sim.value.dayT, rain.value, sim.value.wild));
+  const colors2 = useDerivedValue(() => biomeColors(2, sim.value.dayT, rain.value, sim.value.wild));
+  const colors3 = useDerivedValue(() => biomeColors(3, sim.value.dayT, rain.value, sim.value.wild));
   const colors = [colors0, colors1, colors2, colors3];
 
   const ice = useDerivedValue(() => sim.value.iceAmt * 0.8);

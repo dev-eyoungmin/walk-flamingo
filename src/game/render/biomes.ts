@@ -2,7 +2,7 @@ import { Skia, SkPath } from '@shopify/react-native-skia';
 import { BIOMES, MODE_ATTRACT } from '../sim/constants';
 import type { SimState } from '../sim/state';
 import { SimConfig, terrainOffsetAt } from '../sim/terrain';
-import { dayWeights } from './palette';
+import { dayWeights, WILD_MIX, WILD_RGB } from './palette';
 
 // ─── Colors ────────────────────────────────────────────────────────────────────
 
@@ -47,8 +47,8 @@ const KEYS: readonly string[] = BIOME_COLOR_KEYS;
 
 export type BiomeColors = Record<BiomeColorKey, string>;
 
-/** Ground/scenery colors for one biome at a time of day, dimmed by rain. */
-export function biomeColors(biome: number, dayT: number, rain: number): BiomeColors {
+/** Ground/scenery colors for one biome at a time of day, dimmed by rain and graded by the wild lap tint (0..1). */
+export function biomeColors(biome: number, dayT: number, rain: number, wild = 0): BiomeColors {
   'worklet';
   const w = [0, 0, 0, 0];
   dayWeights(dayT, w);
@@ -61,13 +61,19 @@ export function biomeColors(biome: number, dayT: number, rain: number): BiomeCol
     lb += LIGHT[v * 3 + 2] * w[v];
   }
   const dim = 1 - 0.15 * rain;
+  const m = WILD_MIX * wild;
   const out: Record<string, string> = {};
   for (let k = 0; k < KEY_COUNT; k++) {
     const i = (biome * KEY_COUNT + k) * 3;
-    const r = Math.round(BIOME_RGB[i] * lr * dim);
-    const g = Math.round(BIOME_RGB[i + 1] * lg * dim);
-    const b = Math.round(BIOME_RGB[i + 2] * lb * dim);
-    out[KEYS[k]] = `rgb(${r},${g},${b})`;
+    let r = BIOME_RGB[i] * lr * dim;
+    let g = BIOME_RGB[i + 1] * lg * dim;
+    let b = BIOME_RGB[i + 2] * lb * dim;
+    if (m > 0) {
+      r += (WILD_RGB[0] - r) * m;
+      g += (WILD_RGB[1] - g) * m;
+      b += (WILD_RGB[2] - b) * m;
+    }
+    out[KEYS[k]] = `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`;
   }
   return out as BiomeColors;
 }

@@ -18,6 +18,8 @@ export const HUD = {
   challengeClear: t('hud.challengeClear'),
   missed: t('hud.missed'),
   flag: t('hud.flag'),
+  lap: t('hud.lap'),
+  lapLabel: t('hud.lapLabel'),
 
   rock: t('evt.rock'),
   branch: t('evt.branch'),

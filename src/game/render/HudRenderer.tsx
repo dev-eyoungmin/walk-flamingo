@@ -37,6 +37,7 @@ import {
   POPUP_CHICK,
   POPUP_FEVER,
   POPUP_ITEM,
+  POPUP_LAP,
   POPUP_MILESTONE,
   POPUP_RANK,
   POPUP_SHIELD,
@@ -405,6 +406,7 @@ export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, s
     if (k === POPUP_FEVER) return HUD.feverPop;
     if (k === POPUP_ITEM) return s.popValue === ITEM_MAGNET ? HUD.magnet : s.popValue === ITEM_FEATHER ? HUD.feather : HUD.balloon;
     if (k === POPUP_CHICK) return fill(HUD.chick, { n: Math.round(s.popValue * CHICKS.SCORE_BONUS * 100) });
+    if (k === POPUP_LAP) return fill(HUD.lap, { n: s.popValue });
     return HUD.shield;
   });
   const popLabel = useDerivedValue<string>(() => {
@@ -416,6 +418,7 @@ export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, s
     if (k === POPUP_FEVER) return HUD.feverLabel;
     if (k === POPUP_ITEM) return HUD.itemLabel;
     if (k === POPUP_CHICK) return HUD.chickLabel;
+    if (k === POPUP_LAP) return HUD.lapLabel;
     return HUD.shieldLabel;
   });
   const popCx = W * 0.74;
@@ -437,6 +440,7 @@ export const HudRenderer: React.FC<Props> = React.memo(({ sim, cfg, bestScore, s
     if (k === POPUP_MILESTONE || k === POPUP_ITEM || k === POPUP_BEST) return '#FFE14D';
     if (k === POPUP_BIOME) return '#9EE7FF';
     if (k === POPUP_CHICK) return '#FFFFFF';
+    if (k === POPUP_LAP) return '#C9B8FF';
     return '#7FDBFF';
   });
 

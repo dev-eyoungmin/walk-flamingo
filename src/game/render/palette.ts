@@ -110,8 +110,14 @@ function toCss(r: number, g: number, b: number, a: number): string {
   return `rgba(${Math.round(r)},${Math.round(g)},${Math.round(b)},${Math.round(a * 1000) / 1000})`;
 }
 
-/** Compute the full palette for a day position, darkened by rain. */
-export function computePalette(dayT: number, weather: number, weatherAmt: number): Palette {
+/** Lap 2+ "wild" grade: every color drifts toward this cool violet by up to WILD_MIX. */
+export const WILD_RGB: readonly number[] = [110, 90, 200];
+export const WILD_MIX = 0.28;
+/** Extra sky saturation at full wild */
+const WILD_SKY_SAT = 0.18;
+
+/** Compute the full palette for a day position, darkened by rain and graded by the wild lap tint (0..1). */
+export function computePalette(dayT: number, weather: number, weatherAmt: number, wild = 0): Palette {
   'worklet';
   const w = [0, 0, 0, 0];
   dayWeights(dayT, w);
@@ -147,6 +153,19 @@ export function computePalette(dayT: number, weather: number, weatherAmt: number
         g = g + (gray * 0.82 - g) * k2;
         b = b + (gray * 0.9 - b) * k2;
       }
+    }
+    if (wild > 0) {
+      if (key === 'skyTop' || key === 'skyMid' || key === 'skyBottom') {
+        const gray = (r + g + b) / 3;
+        const sat = 1 + WILD_SKY_SAT * wild;
+        r = Math.min(255, Math.max(0, gray + (r - gray) * sat));
+        g = Math.min(255, Math.max(0, gray + (g - gray) * sat));
+        b = Math.min(255, Math.max(0, gray + (b - gray) * sat));
+      }
+      const m = WILD_MIX * wild;
+      r += (WILD_RGB[0] - r) * m;
+      g += (WILD_RGB[1] - g) * m;
+      b += (WILD_RGB[2] - b) * m;
     }
     out[key] = toCss(r, g, b, a);
     const skyIndex = key === 'skyTop' ? 0 : key === 'skyMid' ? 1 : key === 'skyBottom' ? 2 : -1;

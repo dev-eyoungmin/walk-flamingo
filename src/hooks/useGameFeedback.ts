@@ -36,6 +36,8 @@ import {
   FX_GULL_LAND,
   FX_GULL_SHOO,
   FX_TUTORIAL_STEP,
+  FX_LAP,
+  FX_FLAKE,
 } from '../game/sim/fx';
 
 const impact = (style: Haptics.ImpactFeedbackStyle) => Haptics.impactAsync(style).catch(() => undefined);
@@ -78,8 +80,14 @@ export function useGameFeedback(playSfx: (name: SfxName) => void, setMusicRate?:
           playSfx('challengeFail');
           break;
         case FX_BIOME:
+        case FX_LAP:
           playSfx('challengeStart');
           impact(Haptics.ImpactFeedbackStyle.Medium);
+          break;
+        case FX_FLAKE:
+          // playSfx has no rate control, so the snowflake reuses the plain coin sound
+          playSfx('coinCollect');
+          impact(Haptics.ImpactFeedbackStyle.Light);
           break;
         case FX_COIN: {
           // value = position in the pickup chain; every 5th pays bonus coins

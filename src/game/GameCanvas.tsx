@@ -293,7 +293,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
   const palette = useDerivedValue(() => {
     const s = sim.value;
-    return computePalette(s.dayT, s.weather, s.weatherAmt);
+    return computePalette(s.dayT, s.weather, s.weatherAmt, s.wild);
   });
 
   const shake = useDerivedValue(() => {

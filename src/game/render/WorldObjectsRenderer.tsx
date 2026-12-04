@@ -7,6 +7,7 @@ import {
   BIOME_MEADOW,
   BIOME_SNOW,
   COIN,
+  COIN_KIND_FLAKE,
   EVENTS,
   ITEM_BALLOON,
   ITEM_FEATHER,
@@ -40,7 +41,7 @@ export const CoinRenderer: React.FC<Props> = React.memo(({ sim, cfg }) => {
     const spin = Math.abs(Math.cos(s.t * 4));
     for (let c = 0; c < COIN.MAX; c++) {
       const b = c * COIN.SLOT;
-      if (slots[b] < 0.5) continue;
+      if (slots[b] < 0.5 || slots[b + 5] === COIN_KIND_FLAKE) continue;
       const x = slots[b + 1] - s.scrollX;
       if (x < -R * 2 || x > cfg.width + R * 2) continue;
       const bob = Math.sin(s.t * 3 + slots[b + 1] * 0.01) * U * 0.3;
@@ -71,6 +72,29 @@ export const CoinRenderer: React.FC<Props> = React.memo(({ sim, cfg }) => {
         const d = i % 2 ? r * 0.5 : r;
         if (!i) p.moveTo(x + Math.cos(a)*d, y + Math.sin(a)*d);
         else p.lineTo(x + Math.cos(a)*d, y + Math.sin(a)*d);
+      }
+      p.close();
+    }
+  });
+  // Winter Fest snowflake: a slowly turning six-armed star, the same size as a gold coin
+  const flake = usePathValue((p) => {
+    'worklet';
+    const s = sim.value;
+    const slots = s.coinSlots;
+    const r = R * 1.2;
+    for (let c = 0; c < COIN.MAX; c++) {
+      const b = c * COIN.SLOT;
+      if (slots[b] < 0.5 || slots[b + 5] !== COIN_KIND_FLAKE) continue;
+      const x = slots[b + 1] - s.scrollX;
+      if (x < -R * 2 || x > cfg.width + R * 2) continue;
+      const bob = Math.sin(s.t * 3 + slots[b + 1] * 0.01) * U * 0.3;
+      const y = slots[b + 2] - s.camY + bob;
+      const rot = s.t * 1.2 + slots[b + 1] * 0.01;
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2 + rot - Math.PI / 2;
+        const d = i % 2 ? r * 0.42 : r;
+        if (i === 0) p.moveTo(x + Math.cos(a) * d, y + Math.sin(a) * d);
+        else p.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d);
       }
       p.close();
     }
@@ -108,6 +132,8 @@ export const CoinRenderer: React.FC<Props> = React.memo(({ sim, cfg }) => {
       <Path path={inner} color="#FFD23F" />
       <Path path={outer} color="#7A4B00" style="stroke" strokeWidth={U * 0.28} />
       <Path path={shine} color="rgba(255,255,255,0.75)" />
+      <Path path={flake} color="#FFFFFF" />
+      <Path path={flake} color="#4A7FC1" style="stroke" strokeWidth={U * 0.28} strokeJoin="round" />
       <Path path={sparkle} color="#FFF2A8" />
     </Group>
   );

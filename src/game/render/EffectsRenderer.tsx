@@ -168,7 +168,8 @@ export const WorldEffectsRenderer: React.FC<Props> = React.memo(({ sim, palette,
   const snowfall = usePathValue((p) => {
     'worklet';
     const s = sim.value;
-    const amt = s.weather === WEATHER_SNOW ? s.weatherAmt : 0;
+    // Winter Fest runs keep a light festive snowfall even without snow weather (visual only)
+    const amt = Math.max(s.weather === WEATHER_SNOW ? s.weatherAmt : 0, s.winter ? 0.35 : 0);
     if (amt < 0.02) return;
     const count = Math.floor(70 * amt);
     for (let i = 0; i < count; i++) {
